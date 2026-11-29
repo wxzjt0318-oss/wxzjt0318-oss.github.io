@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-11-27T16:44:37.799Z",
+  "generatedAt": "2026-11-29T12:47:59.120Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 214272,
+    "subject_id": 1103,
     "type": 2,
-    "ep_status": 0,
-    "updated_at": "2017-07-12",
+    "ep_status": 12,
+    "updated_at": "2007-07-08",
     "subject": {
-      "id": 214272,
-      "name": "欢迎来到实力至上主义的教室",
-      "name_cn": "欢迎来到实力至上主义的教室",
-      "date": "2017-07-12",
+      "id": 1103,
+      "name": "零之使魔 双月骑士",
+      "name_cn": "零之使魔 双月骑士",
+      "date": "2007-07-08",
       "eps": 12,
-      "short_summary": "这个社会是否平等呢。真正的“实力”是什么——。 东京都高度育成高等学校。那是宣扬彻底的实力至上主义，以升学率·就业率100%而引以为豪的升学学校。升入那里，被分配到1年D班的绫小路清隆，却发现学校与实力至上主义的招牌相反，学生每个月会得到相当于10万日元、与现金同等价值的分数，在授课和生活态度方面也贯彻放任主义。在梦幻般的高中生活当中，不断地挥金如土、过着自甘堕落日子的同班同学们。但，不久他就得知了学校系统的真面目，并被打入绝望的深渊……！ 来自吊车尾聚集的D班的少年少女们所发现的，是世界的矛盾，还是正当的实力社会？",
+      "short_summary": "被卷入异世界的才人，一直寻找着回到原来世界的方法。终于有一天，他遇到了能够回到日本的千年一遇的好机会，但是，才人为了拯救陷入危机的主人露依斯，果断地放弃了这个机会留了下来，最终依然选择作为贫乳的使魔生活下去。 　　路易丝认同了才人作为自己一个人的使魔！？虽然过的是成为狗狗，被鞭子伺候的生活，但才人对路易丝的调教依然逆来顺受，静静地享受着鞭子呼啦呼啦的声音。一旦触碰到了御主人样路易丝的禁忌之处，就会遭到了严重的惩罚。这样平和的日子会一直持续下去么……",
       "tags": [
         {
-          "name": "校园"
+          "name": "钉宫理惠"
+        },
+        {
+          "name": "零之使魔"
+        },
+        {
+          "name": "傲娇"
+        },
+        {
+          "name": "J.C.STAFF"
+        },
+        {
+          "name": "后宫"
         },
         {
           "name": "轻小说改"
-        },
-        {
-          "name": "2017年7月"
-        },
-        {
-          "name": "装逼"
-        },
-        {
-          "name": "TV"
-        },
-        {
-          "name": "智斗"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/87/01/214272_vlcWz.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/87/01/214272_vlcWz.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/87/01/214272_vlcWz.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/aa/ce/1103_Gc1uq.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/87/01/214272_vlcWz.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "欢迎来到实力至上主义的教室",
+      "title": "零之使魔 双月骑士",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/87/01/214272_vlcWz.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "欢迎来到实力至上主义的教室",
+      "title": "零之使魔 双月骑士",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/87/01/214272_vlcWz.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "欢迎来到实力至上主义的教室",
+      "title": "零之使魔 双月骑士",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-214272.md",
-  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
+  "outputPath": "/agent/repos/wxzjt0318-oss.github.io/src/content/posts/bangumi-1103.md",
+  "statePath": "/agent/repos/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
