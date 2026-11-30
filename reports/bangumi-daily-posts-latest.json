@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-11-29T12:47:59.120Z",
+  "generatedAt": "2026-11-30T18:04:58.296Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 1103,
+    "subject_id": 278826,
     "type": 2,
-    "ep_status": 12,
-    "updated_at": "2007-07-08",
+    "ep_status": 13,
+    "updated_at": "2020-07-08",
     "subject": {
-      "id": 1103,
-      "name": "零之使魔 双月骑士",
-      "name_cn": "零之使魔 双月骑士",
-      "date": "2007-07-08",
-      "eps": 12,
-      "short_summary": "被卷入异世界的才人，一直寻找着回到原来世界的方法。终于有一天，他遇到了能够回到日本的千年一遇的好机会，但是，才人为了拯救陷入危机的主人露依斯，果断地放弃了这个机会留了下来，最终依然选择作为贫乳的使魔生活下去。 　　路易丝认同了才人作为自己一个人的使魔！？虽然过的是成为狗狗，被鞭子伺候的生活，但才人对路易丝的调教依然逆来顺受，静静地享受着鞭子呼啦呼啦的声音。一旦触碰到了御主人样路易丝的禁忌之处，就会遭到了严重的惩罚。这样平和的日子会一直持续下去么……",
+      "id": 278826,
+      "name": "Re：从零开始的异世界生活 第二季",
+      "name_cn": "Re：从零开始的异世界生活 第二季",
+      "date": "2020-07-08",
+      "eps": 13,
+      "short_summary": "我一定会拯救你的。 打倒了担任「怠惰」的魔女教大罪司教，贝特鲁吉乌斯·罗曼尼康帝后，菜月昴和爱蜜莉雅又再度相遇了。在跨越了痛苦的诀别，两人终于和解，而新的篇章却又开始了。 超乎想象九死一生的危机，以及冷酷无情的现实。少年将再次起身，面对残酷的命运。",
       "tags": [
         {
-          "name": "钉宫理惠"
-        },
-        {
-          "name": "零之使魔"
-        },
-        {
-          "name": "傲娇"
-        },
-        {
-          "name": "J.C.STAFF"
-        },
-        {
-          "name": "后宫"
+          "name": "异世界"
         },
         {
           "name": "轻小说改"
+        },
+        {
+          "name": "WHITEFOX"
+        },
+        {
+          "name": "奇幻"
+        },
+        {
+          "name": "2020年7月"
+        },
+        {
+          "name": "TV"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/aa/ce/1103_Gc1uq.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/16/79/278826_w85gd.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/16/79/278826_w85gd.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/16/79/278826_w85gd.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/16/79/278826_w85gd.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "零之使魔 双月骑士",
+      "title": "Re：从零开始的异世界生活 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/16/79/278826_w85gd.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "零之使魔 双月骑士",
+      "title": "Re：从零开始的异世界生活 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/aa/ce/1103_Gc1uq.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/16/79/278826_w85gd.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "零之使魔 双月骑士",
+      "title": "Re：从零开始的异世界生活 第二季",
       "score": 80
     }
   ],
-  "outputPath": "/agent/repos/wxzjt0318-oss.github.io/src/content/posts/bangumi-1103.md",
-  "statePath": "/agent/repos/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
+  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-278826.md",
+  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
 }
