@@ -12,6 +12,9 @@ const postsCollection = defineCollection({
 		updatedAt: z.date().optional(),
 		pinned: z.boolean().optional().default(false),
 		draft: z.boolean().optional().default(false),
+		/** 未列出：不进任何列表/聚合入口（首页、归档、系列、标签、RSS、搜索、sitemap），
+		 *  页面照常生成，直链仍可访问。与 draft 的区别见 docs/hidden-posts.md。 */
+		hidden: z.boolean().optional().default(false),
 		comment: z.boolean().optional().default(true),
 		description: z.string().optional().default(""),
 		image: z.string().optional().default(""),
@@ -68,14 +71,6 @@ const postsCollection = defineCollection({
 		author: z.string().optional().default(""),
 		sourceLink: z.string().optional().default(""),
 		licenseName: z.string().optional().default(""),
-
-		/* For internal use */
-		prevUrl: z.string().optional(),
-		nextUrl: z.string().optional(),
-		prevTitle: z.string().default(""),
-		prevSlug: z.string().default(""),
-		nextTitle: z.string().default(""),
-		nextSlug: z.string().default(""),
 	}),
 });
 

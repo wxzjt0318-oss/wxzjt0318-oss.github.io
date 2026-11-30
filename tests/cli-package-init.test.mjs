@@ -7,8 +7,10 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	readdirSync,
 	readFileSync,
 	rmSync,
+	symlinkSync,
 	writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
@@ -16,6 +18,7 @@ import { tmpdir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -66,6 +69,11 @@ function createFixture({
 
 	copyFileSync(cliSource, join(packageRoot, "bin/cli.mjs"));
 	copyFileSync(rangeSource, join(packageRoot, "bin/version-range.mjs"));
+	cpSync(
+		findPackageRoot(require.resolve("yaml"), "yaml"),
+		join(packageRoot, "node_modules/yaml"),
+		{ recursive: true },
+	);
 	if (includeJsoncParser) {
 		const jsoncParserRoot = findPackageRoot(
 			require.resolve("jsonc-parser"),
@@ -168,6 +176,48 @@ function createFixture({
 	};
 }
 
+test("init rejects invalid manifest fields before scaffolding or updating", (t) => {
+	for (const [args, field] of [
+		[[], "scripts"],
+		[["--update"], "dependencies"],
+		[["--force"], "devDependencies"],
+	]) {
+		const fixture = createFixture();
+		t.after(() => fixture.cleanup());
+		const manifest = join(fixture.project, "package.json");
+		const pkg = JSON.parse(readFileSync(manifest, "utf8"));
+		pkg[field] = "invalid";
+		const source = JSON.stringify(pkg);
+		writeFileSync(manifest, source);
+		if (args.length) mkdirSync(join(fixture.project, "shirones"));
+		const before = readdirSync(fixture.project, { recursive: true });
+		const result = fixture.runCli(["init", ...args]);
+		assert.equal(result.status, 1, result.stderr);
+		assert.ok(
+			result.stderr.includes(`package.json ${field} must be an object`),
+		);
+		assert.deepEqual(readdirSync(fixture.project, { recursive: true }), before);
+		assert.equal(readFileSync(manifest, "utf8"), source);
+	}
+});
+
+test("init leaves custom assets and starter-looking files outside the project alone", (t) => {
+	const fixture = createFixture();
+	t.after(() => fixture.cleanup());
+	const custom = join(fixture.project, "src/assets/astro.svg");
+	const shared = join(fixture.project, "..", "shared");
+	mkdirSync(dirname(custom), { recursive: true });
+	mkdirSync(shared);
+	writeFileSync(custom, "<svg>custom</svg>");
+	writeFileSync(join(shared, "index.astro"), "Welcome");
+	symlinkSync(shared, join(fixture.project, "src/pages"), "junction");
+	const result = fixture.runInit();
+	assert.equal(result.status, 0, result.stderr);
+	assert.equal(readFileSync(custom, "utf8"), "<svg>custom</svg>");
+	assert.equal(readFileSync(join(shared, "index.astro"), "utf8"), "Welcome");
+	assert.ok(!existsSync(join(fixture.project, ".shirones-backup")));
+});
+
 test("init creates a new ESM package manifest for an empty project", (t) => {
 	const fixture = createFixture({
 		createPackageJson: false,
@@ -243,11 +293,9 @@ test("init --update recognizes pnpm YAML keys with inline comments", (t) => {
 	writeFileSync(
 		workspaceFile,
 		[
-			"allowBuilds: # retain the pnpm 11 comment",
-			"  esbuild: set this to true or false",
-			"  custom-native: true",
-			"onlyBuiltDependencies: # retain the pnpm 10 comment",
-			"  - custom-native",
+			"'allowBuilds': { 'esbuild': set this to true or false, custom-native: true } # retain approvals",
+			"'onlyBuiltDependencies': &legacy [custom-native] # retain legacy list",
+			"other: *legacy",
 			"",
 		].join("\n"),
 	);
@@ -255,17 +303,15 @@ test("init --update recognizes pnpm YAML keys with inline comments", (t) => {
 	const updated = fixture.runCli(["init", "--update"]);
 	assert.equal(updated.status, 0, updated.stderr);
 	const workspace = readFileSync(workspaceFile, "utf8");
-	assert.equal((workspace.match(/^allowBuilds:/gm) ?? []).length, 1);
-	assert.equal((workspace.match(/^onlyBuiltDependencies:/gm) ?? []).length, 1);
-	assert.match(workspace, /^allowBuilds: # retain the pnpm 11 comment$/m);
-	assert.match(workspace, /^ {2}esbuild: true$/m);
-	assert.match(workspace, /^ {2}sharp: true$/m);
-	assert.match(workspace, /^ {2}custom-native: true$/m);
-	assert.match(
-		workspace,
-		/^onlyBuiltDependencies: # retain the pnpm 10 comment$/m,
-	);
-	assert.match(workspace, /^ {2}- custom-native$/m);
+	assert.deepEqual(parse(workspace), {
+		allowBuilds: { esbuild: true, sharp: true, "custom-native": true },
+		onlyBuiltDependencies: ["custom-native"],
+		other: ["custom-native"],
+	});
+	assert.match(workspace, /# retain approvals/);
+	assert.match(workspace, /# retain legacy list/);
+	assert.match(workspace, /&legacy/);
+	assert.match(workspace, /\*legacy/);
 
 	const repeated = fixture.runCli(["init", "--update"]);
 	assert.equal(repeated.status, 0, repeated.stderr);

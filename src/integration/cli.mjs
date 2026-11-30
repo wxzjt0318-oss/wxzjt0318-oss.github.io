@@ -15,17 +15,28 @@
  */
 
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import {
 	cp,
+	lstat,
 	mkdir,
 	readdir,
 	readFile,
+	realpath,
 	rename,
 	writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import {
+	basename,
+	dirname,
+	isAbsolute,
+	join,
+	relative,
+	resolve,
+	sep,
+} from "node:path";
 import { fileURLToPath } from "node:url";
 // Shared with `src/integration/verify-peers.ts`. See `version-range.mjs`
 // for why it is a `.mjs` and not a `.ts`.
@@ -257,48 +268,68 @@ async function ensurePnpmWorkspace() {
 	}
 
 	const original = await readFile(file, "utf8");
-	let lines = original.split("\n");
-
-	const allowIndex = lines.findIndex((line) =>
-		/^allowBuilds:\s*(?:#.*)?$/.test(line),
-	);
-	if (allowIndex === -1) {
-		lines = [
-			...lines.join("\n").trimEnd().split("\n"),
-			"",
-			...allowBlock.split("\n"),
-		];
-	} else {
-		// Rewrite the whole indented block so placeholders become `true`.
-		let end = allowIndex + 1;
-		while (end < lines.length && /^\s+\S/.test(lines[end])) end += 1;
-		const existing = lines.slice(allowIndex + 1, end);
-		const kept = existing.filter((line) => {
-			const name = line.trim().split(":")[0];
-			return !BUILT_DEPENDENCIES.includes(name);
-		});
-		lines = [
-			...lines.slice(0, allowIndex + 1),
-			...BUILT_DEPENDENCIES.map((dep) => `  ${dep}: true`),
-			...kept,
-			...lines.slice(end),
-		];
+	const { isAlias, isMap, isSeq, parseDocument } = await import("yaml");
+	const document = parseDocument(original);
+	if (document.errors.length) throw document.errors[0];
+	if (document.contents === null) document.contents = document.createNode({});
+	if (!isMap(document.contents))
+		throw new Error("pnpm-workspace.yaml must contain a mapping");
+	if (document.get("allowBuilds") == null) document.set("allowBuilds", {});
+	const map = document.get("allowBuilds");
+	if (!isMap(map))
+		throw new Error("pnpm-workspace.yaml allowBuilds must be a mapping");
+	let changed = false;
+	for (const dependency of BUILT_DEPENDENCIES) {
+		if (map.get(dependency) === true) continue;
+		map.set(dependency, true);
+		changed = true;
 	}
-
-	if (!lines.some((line) => /^onlyBuiltDependencies:\s*(?:#.*)?$/.test(line))) {
-		lines = [
-			...lines.join("\n").trimEnd().split("\n"),
-			...onlyBlock.split("\n"),
-		];
+	const legacyList = document.get("onlyBuiltDependencies");
+	if (legacyList == null) {
+		document.set("onlyBuiltDependencies", BUILT_DEPENDENCIES);
+		changed = true;
+	} else if (
+		!isSeq(isAlias(legacyList) ? legacyList.resolve(document) : legacyList)
+	) {
+		throw new Error(
+			"pnpm-workspace.yaml onlyBuiltDependencies must be a sequence",
+		);
 	}
-
-	const next = `${lines.join("\n").trimEnd()}\n`;
-	if (next === original) {
+	if (!changed) {
 		log.skip("pnpm-workspace.yaml already configured");
 		return;
 	}
+	const next = document.toString({ lineWidth: 0 });
+	const verified = parseDocument(next);
+	if (verified.errors.length) throw verified.errors[0];
+	verified.toJS();
 	await writeFile(file, next, "utf8");
 	log.ok("pnpm-workspace.yaml");
+}
+
+async function readProjectManifest() {
+	let source;
+	try {
+		source = await readFile(join(CWD, "package.json"), "utf8");
+	} catch (error) {
+		if (error.code === "ENOENT") return null;
+		throw error;
+	}
+	let pkg;
+	try {
+		pkg = JSON.parse(source);
+	} catch (error) {
+		throw new Error(`Invalid package.json: ${error.message}`);
+	}
+	const isObject = (value) =>
+		value !== null && typeof value === "object" && !Array.isArray(value);
+	if (!isObject(pkg)) throw new Error("package.json must contain an object");
+	for (const key of ["scripts", "dependencies", "devDependencies"]) {
+		if (pkg[key] != null && !isObject(pkg[key])) {
+			throw new Error(`package.json ${key} must be an object`);
+		}
+	}
+	return pkg;
 }
 
 async function ensurePackageJson(
@@ -312,7 +343,8 @@ async function ensurePackageJson(
 	// A completely empty directory has no package.json at all. Write a minimal
 	// one so a single `pnpm install` pulls in astro, the theme and its peer
 	// dependencies — no `pnpm create astro` starter needed beforehand.
-	if (!existsSync(pkgPath)) {
+	const pkg = await readProjectManifest();
+	if (!pkg) {
 		const version = await readPackageVersion();
 		const dependencies = {
 			astro: peers.astro ?? "^7.0.0",
@@ -343,7 +375,6 @@ async function ensurePackageJson(
 		return [packageName, ...Object.keys(dependencies)];
 	}
 
-	const pkg = JSON.parse(await readFile(pkgPath, "utf8"));
 	pkg.scripts ??= {};
 	pkg.dependencies ??= {};
 	pkg.devDependencies ??= {};
@@ -1136,21 +1167,42 @@ async function ensureAstroConfig(packageName, { force }) {
  * theme's own layout. None of it is content the user wrote, but we move rather
  * than delete.
  */
+const STARTER_ASSET_DIGESTS = new Map([
+	[
+		"src/assets/astro.svg",
+		"f6acc666531071302a93230b4d36ada513eb3743e5550e136caffb3bb6c50105",
+	],
+	[
+		"src/assets/background.svg",
+		"a2c94dccaf7921a18dcacdbc39137955c827d60befc9490fdbc838fc090ecd84",
+	],
+]);
+
 async function clearStarterFiles() {
 	const suspects = [
 		"src/pages/index.astro",
 		"src/components/Welcome.astro",
 		"src/layouts/Layout.astro",
-		"src/assets/astro.svg",
-		"src/assets/background.svg",
+		...STARTER_ASSET_DIGESTS.keys(),
 	];
 
+	const projectRoot = await realpath(CWD);
 	const moved = [];
 	for (const relativePath of suspects) {
 		const file = join(CWD, relativePath);
 		if (!existsSync(file)) continue;
+		if (!(await lstat(file)).isFile()) continue;
+		const actual = relative(projectRoot, await realpath(file));
+		if (actual === ".." || actual.startsWith(`..${sep}`) || isAbsolute(actual))
+			continue;
 
-		if (relativePath.endsWith(".astro")) {
+		const starterDigest = STARTER_ASSET_DIGESTS.get(relativePath);
+		if (starterDigest) {
+			const digest = createHash("sha256")
+				.update((await readFile(file, "utf8")).replaceAll("\r\n", "\n"))
+				.digest("hex");
+			if (digest !== starterDigest) continue;
+		} else {
 			const contents = await readFile(file, "utf8");
 			const isStarter =
 				contents.includes("Welcome") || contents.includes("astro.build");
@@ -1635,12 +1687,14 @@ async function init(args) {
 	// Validate user JSONC before any scaffold or backup changes, so a malformed
 	// config cannot leave the project half-initialised.
 	await validateExistingTsConfig();
+	const initialized = existsSync(join(CWD, CONTENT_ROOT)) && !force;
+	if (!initialized || apply) await readProjectManifest();
 
 	// Already initialised? Report drift from the template instead of
 	// re-scaffolding; `--update` repairs the safe bits (never overwrites the
 	// user's files). `--public` on its own only re-adds static assets;
 	// combined with `--update` it does both.
-	if (existsSync(join(CWD, CONTENT_ROOT)) && !force) {
+	if (initialized) {
 		if (restorePublic && !apply) {
 			await restorePublicAssets();
 			return;
