@@ -27,14 +27,16 @@ export function resolveUmamiOptions(config: UmamiConfig): ResolvedUmamiOptions {
 	if (!config.enable) {
 		return null;
 	}
-	const shareUrl = config.shareUrl?.trim();
-	if (!shareUrl) {
+	const shareUrl = config.shareUrl?.trim() || undefined;
+	const websiteId = config.websiteId?.trim() || undefined;
+	const scriptUrl = config.scriptUrl?.trim() || undefined;
+	if (!shareUrl && !(websiteId && scriptUrl)) {
 		return null;
 	}
 	return {
 		shareUrl,
-		websiteId: config.websiteId?.trim() || undefined,
-		scriptUrl: config.scriptUrl?.trim() || undefined,
+		websiteId,
+		scriptUrl,
 	};
 }
 
