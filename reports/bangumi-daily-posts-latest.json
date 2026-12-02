@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-02T02:45:57.019Z",
+  "generatedAt": "2026-12-02T19:03:39.300Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 277554,
+    "subject_id": 296195,
     "type": 2,
-    "ep_status": 11,
-    "updated_at": "2021-01-10",
+    "ep_status": 25,
+    "updated_at": "2020-01-01",
     "subject": {
-      "id": 277554,
-      "name": "无职转生～到了异世界就拿出真本事～",
-      "name_cn": "无职转生～到了异世界就拿出真本事～",
-      "date": "2021-01-10",
-      "eps": 11,
-      "short_summary": "“我要在这个异世界拿出真本事！” 34岁童贞且无职的家里蹲男子，在父母的葬礼当天被赶出家门后，在路上被一辆卡车所撞死。意识清醒后，他发现自己居然作为一个刚出生的婴儿转生到了剑与魔法的异世界！像废物一样活过了前世的男子，发誓要作为少年·鲁迪乌斯在异世界以认真的态度好好活下去！ 等待着鲁迪乌斯的是，与娇小魔术师、有着精灵长耳又很男孩子气的美少女、凶暴的傲娇大小姐以及其他性格各异的人们之间的邂逅，当然也还有残酷的冒险与战斗。 新的人生就要开始了！“人生重来型”幻想冒险谭，在此开幕！",
+      "id": 296195,
+      "name": "Re：从零开始的异世界生活 新编集版",
+      "name_cn": "Re：从零开始的异世界生活 新编集版",
+      "date": "2020-01-01",
+      "eps": 25,
+      "short_summary": "2016年に放送されたTVアニメ『Re:ゼロから始める異世界生活』が新たに1時間番組として放送決定！ 新規カットを追加し、1時間番組として再編集を行った《新編集版》となる『Re:ゼロから始める異世界生活』は2020年1月1日(水)よりAT-X、TOKYO MX、BS11ほかにて放送スタート。",
       "tags": [
         {
           "name": "异世界"
@@ -21,51 +21,51 @@
           "name": "轻小说改"
         },
         {
-          "name": "后宫"
+          "name": "WHITEFOX"
         },
         {
-          "name": "2021年1月"
+          "name": "2020年1月"
         },
         {
           "name": "奇幻"
         },
         {
-          "name": "穿越"
+          "name": "TV"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/72/ef/296195_n0KqL.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/72/ef/296195_n0KqL.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/72/ef/296195_n0KqL.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/8b/00/277554_z999u.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/72/ef/296195_n0KqL.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "无职转生～到了异世界就拿出真本事～",
+      "title": "Re：从零开始的异世界生活 新编集版",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/72/ef/296195_n0KqL.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "无职转生～到了异世界就拿出真本事～",
+      "title": "Re：从零开始的异世界生活 新编集版",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/8b/00/277554_z999u.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/72/ef/296195_n0KqL.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "无职转生～到了异世界就拿出真本事～",
+      "title": "Re：从零开始的异世界生活 新编集版",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-277554.md",
-  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
+  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-296195.md",
+  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
 }
