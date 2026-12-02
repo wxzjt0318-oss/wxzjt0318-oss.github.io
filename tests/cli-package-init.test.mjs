@@ -249,6 +249,11 @@ test("an existing tsconfig parser failure occurs before init mutates the project
 		tsconfig: `{"compilerOptions": {}}\n`,
 	});
 	t.after(() => fixture.cleanup());
+	// Shadow any copy hoisted above the OS temp directory so this fixture's
+	// missing dependency is deterministic on every machine, not just CI.
+	mkdirSync(join(fixture.root, "node_modules", "jsonc-parser"), {
+		recursive: true,
+	});
 
 	const result = fixture.runInit();
 	assert.notEqual(result.status, 0);
