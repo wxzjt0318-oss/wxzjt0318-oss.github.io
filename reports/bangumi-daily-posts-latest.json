@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-30T18:04:58.296Z",
+  "generatedAt": "2026-12-02T02:45:57.019Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 278826,
+    "subject_id": 277554,
     "type": 2,
-    "ep_status": 13,
-    "updated_at": "2020-07-08",
+    "ep_status": 11,
+    "updated_at": "2021-01-10",
     "subject": {
-      "id": 278826,
-      "name": "Re：从零开始的异世界生活 第二季",
-      "name_cn": "Re：从零开始的异世界生活 第二季",
-      "date": "2020-07-08",
-      "eps": 13,
-      "short_summary": "我一定会拯救你的。 打倒了担任「怠惰」的魔女教大罪司教，贝特鲁吉乌斯·罗曼尼康帝后，菜月昴和爱蜜莉雅又再度相遇了。在跨越了痛苦的诀别，两人终于和解，而新的篇章却又开始了。 超乎想象九死一生的危机，以及冷酷无情的现实。少年将再次起身，面对残酷的命运。",
+      "id": 277554,
+      "name": "无职转生～到了异世界就拿出真本事～",
+      "name_cn": "无职转生～到了异世界就拿出真本事～",
+      "date": "2021-01-10",
+      "eps": 11,
+      "short_summary": "“我要在这个异世界拿出真本事！” 34岁童贞且无职的家里蹲男子，在父母的葬礼当天被赶出家门后，在路上被一辆卡车所撞死。意识清醒后，他发现自己居然作为一个刚出生的婴儿转生到了剑与魔法的异世界！像废物一样活过了前世的男子，发誓要作为少年·鲁迪乌斯在异世界以认真的态度好好活下去！ 等待着鲁迪乌斯的是，与娇小魔术师、有着精灵长耳又很男孩子气的美少女、凶暴的傲娇大小姐以及其他性格各异的人们之间的邂逅，当然也还有残酷的冒险与战斗。 新的人生就要开始了！“人生重来型”幻想冒险谭，在此开幕！",
       "tags": [
         {
           "name": "异世界"
@@ -21,51 +21,51 @@
           "name": "轻小说改"
         },
         {
-          "name": "WHITEFOX"
+          "name": "后宫"
+        },
+        {
+          "name": "2021年1月"
         },
         {
           "name": "奇幻"
         },
         {
-          "name": "2020年7月"
-        },
-        {
-          "name": "TV"
+          "name": "穿越"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/16/79/278826_w85gd.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/16/79/278826_w85gd.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/16/79/278826_w85gd.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/16/79/278826_w85gd.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/8b/00/277554_z999u.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "Re：从零开始的异世界生活 第二季",
+      "title": "无职转生～到了异世界就拿出真本事～",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/16/79/278826_w85gd.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/8b/00/277554_z999u.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "Re：从零开始的异世界生活 第二季",
+      "title": "无职转生～到了异世界就拿出真本事～",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/16/79/278826_w85gd.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/8b/00/277554_z999u.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "Re：从零开始的异世界生活 第二季",
+      "title": "无职转生～到了异世界就拿出真本事～",
       "score": 80
     }
   ],
-  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-278826.md",
-  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-277554.md",
+  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
