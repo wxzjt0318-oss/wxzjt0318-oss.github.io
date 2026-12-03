@@ -11,14 +11,14 @@ pubDate: 2026-04-08
 published: 2026-04-08
 pinned: false
 alias: "farming-life-in-another-world"
-image: "https://cdn-us.imgs.moe/2026/04/08/16e5537c1ff45f5dc500c3813cbba7ea.jpg"
+image: "https://www.tv-tokyo.co.jp/anime/nonbiri-nouka/images/t_kv3_3.jpg"
 ---
 
 > 只想安安静静种地的男人，手里那把锄头，其实是一杆神枪。
 
 说实话，第一次点开《异世界悠闲农家》的时候，我是抱着“看两集就弃”的心态的。异世界转生、神赐外挂、身边越来越多的美少女——这些标签我已经见过太多了。可看到第三集，我发现自己在认真关心一件事：**火乐今年的番茄收成怎么样了？**
 
-![异世界悠闲农家封面](https://cdn-us.imgs.moe/2026/04/08/16e5537c1ff45f5dc500c3813cbba7ea.jpg)
+![《异世界悠闲农家》第一季视觉图](https://www.tv-tokyo.co.jp/anime/nonbiri-nouka/images/t_kv3_3.jpg)
 *异世界悠闲农家*
 
 这部作品几乎没有主线危机。没有要打倒的魔王，没有要拯救的王国，主角每天的工作就是翻地、播种、盖房子、给新来的居民分配住处。可正是这种“什么都不急”的节奏，让它在一众打打杀杀的异世界作品里，成了一个让人想住进去的地方。

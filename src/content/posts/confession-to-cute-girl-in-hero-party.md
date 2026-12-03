@@ -11,14 +11,14 @@ pubDate: 2026-01-19
 published: 2026-01-19
 pinned: false
 alias: "confession-to-cute-girl-in-hero-party"
-image: https://cdn-us.imgs.moe/2026/01/19/1920f5375f02d8ae9b3a289b5c43f370.jpg
+image: "https://www.bs11.jp/anime/img/yuukawa_main.jpg"
 ---
 
 > "明明是敌人，却想用最认真、最温柔的方式告诉你——我喜欢你。"
 
 说实话，这个标题一看就知道是那种甜到掉牙又有点沙雕的恋爱喜剧——"身为魔族的我想向勇者小队的可爱女孩告白"，光是脑补一下画面就觉得好笑了。但真正追下去之后发现，这部作品在搞笑之外，其实藏着一挺正的三观。
 
-![封面](https://cdn-us.imgs.moe/2026/01/19/34e6b9efcad6b2d5272f87669eb01a6.webp)
+![《身为魔族的我想向勇者小队的可爱女孩告白》动画宣传图](https://cimg.kgl-systems.io/camion/files/dengeki/47294/af3ccdd27d2000e3f9255a7e3e2c48800.jpg?x=1280)
 
 ## 原作信息
 
@@ -26,7 +26,7 @@ image: https://cdn-us.imgs.moe/2026/01/19/1920f5375f02d8ae9b3a289b5c43f370.jpg
 - **体裁**：轻小说改编漫画（并有动画等衍生）
 - **题材标签**：异世界转生 / 魔族与勇者 / 敌对阵营恋爱 / 群像喜剧
 
-![角色海报1](https://cdn-us.imgs.moe/2026/01/19/1f9e52a245744ead4d7dccfa1e2f2495.jpg)
+![阳树的官方角色图](https://cimg.kgl-systems.io/camion/files/dengeki/47294/a156005c5baf40ff51a327f1c34f2975b.jpg?x=1280)
 
 ## 女主角人物特写：塞西莉亚（CV：花泽香菜）
 
@@ -59,7 +59,7 @@ image: https://cdn-us.imgs.moe/2026/01/19/1920f5375f02d8ae9b3a289b5c43f370.jpg
 - **雷文（剑士→骑士团长，CV：村濑步）**：沉默寡言、多用笔谈；秩序感强，暗线伏笔来源
 - **哈比涅丝 / 迪狜 / 西科（阳树旧部）**：从魔族侧见证阳树的人格魅力，兼具搞笑与推进功能，帮助阳树融入人类社会
 
-![角色海报2](https://cdn-us.imgs.moe/2026/01/19/4a35be38d22340715b9d64d5d41b1aca.jpg)
+![塞西莉亚的官方角色图](https://cimg.kgl-systems.io/camion/files/dengeki/47294/ad0096ec6c83575373e3a21d129ff8fef.jpg?x=1280)
 
 ## 剧情简介（漫画主线节奏）
 

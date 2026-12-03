@@ -11,7 +11,7 @@ pubDate: 2026-03-24
 published: 2026-03-24
 pinned: false
 alias: "tsukimichi-moonlit-fantasy"
-image: https://cdn-us.imgs.moe/2026/03/24/07a829183c341cbf9c7fa1f02e6d1e86.jpg
+image: "https://tsukimichi.com/1st/wp-content/themes/tsukimichi-main/_assets/images/top/visual/pc.jpg"
 ---
 
 > 被女神嫌弃"太丑"而抛弃，却在异世界与非人种族缔结羁绊，开启逆袭传奇。
@@ -136,7 +136,7 @@ image: https://cdn-us.imgs.moe/2026/03/24/07a829183c341cbf9c7fa1f02e6d1e86.jpg
 
 #### 深澄真（深澄真，みすみ まこと，Makoto Misumi）
 
-![深澄真](https://cdn-us.imgs.moe/2026/03/24/5c99c803926f1de60cfd9ae4465b7102.jpg)
+![深澄真的官方角色立绘](https://tsukimichi.com/1st/wp-content/themes/tsukimichi-main/_assets/images/pages/char/main/char_001_pc.png)
 
 | 项目 | 内容 |
 |------|------|

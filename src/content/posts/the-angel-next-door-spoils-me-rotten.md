@@ -11,7 +11,7 @@ pubDate: 2026-04-05
 published: 2026-04-05
 pinned: false
 alias: "the-angel-next-door-spoils-me-rotten"
-image: https://cdn-us.imgs.moe/2026/04/05/4462b4b2e735a35281f1659608649dc6.jpg
+image: "https://www.bs4.jp/otonarino-tenshisama/images/cx3lg8le02qshayv1vpk4yo6wej0zq.jpg"
 ---
 
 > "当孤独的天使遇见堕落的少年，一场关于家的温暖故事就此展开。"
@@ -61,7 +61,7 @@ image: https://cdn-us.imgs.moe/2026/04/05/4462b4b2e735a35281f1659608649dc6.jpg
 
 ### 椎名真昼 —— 石见舞菜香（いわみ まなか）
 
-![角色插图1](https://cdn-us.imgs.moe/2026/04/05/38c734a9ccf07e54c999521839fb5eea.jpg)
+![椎名真昼的官方角色立绘](https://dengekionline.com/images/PEei/Y8WE/yxSs/KHcX/aIKuTssAKnRnXQFu2RGMWzkM9nVVeGZlunSqBBYZpIt9G4Vn9WC9XSWdNoNB60asqUQ9dF1FtfYvjLLj_main.jpg)
 
 **声优档案：**
 - 出生日期：1998年4月30日
@@ -129,7 +129,7 @@ image: https://cdn-us.imgs.moe/2026/04/05/4462b4b2e735a35281f1659608649dc6.jpg
 
 ### 椎名真昼 —— 渴望温暖的天使少女
 
-![角色插图2](https://cdn-us.imgs.moe/2026/04/05/c3a6de5d5b19c6b02170d26beefaa6b5.jpg)
+![椎名真昼的动画宣传插画](https://dengekionline.com/images/VqMe/Y4z0/et0Z/bdAr/VTJhcOO5uGYldTKuVnTU652IVFGFABVXGehpuLGA8kkHnA3xJgtK6uKt6LNSQrC133AidSNsCCOGimAH_main.jpg)
 
 **基本设定：**
 - 就读于同一所高中的美少女，全校公认的第一美人
@@ -283,8 +283,6 @@ image: https://cdn-us.imgs.moe/2026/04/05/4462b4b2e735a35281f1659608649dc6.jpg
 | 家庭议题 | 通过真昼的身世探讨"家"的真正含义 |
 
 ## 五、第二季官方播放周期表
-
-![角色插图3](https://cdn-us.imgs.moe/2026/04/05/e1fc902c59fe7cbe9a206fa5b077a880.jpg)
 
 ### 基本信息
 

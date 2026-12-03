@@ -11,7 +11,7 @@ pubDate: 2026-03-19
 published: 2026-03-19
 pinned: false
 alias: "call-of-the-night"
-image: https://cdn-us.imgs.moe/2026/03/19/36397a41fbc0b62e403c9647a7281859.jpg
+image: "https://yofukashi-no-uta.com/1st/img/home/visual_05.jpg"
 ---
 
 > "当失眠的夜晚成为相遇的契机，那吸血鬼的世界便向你敞开了大门。"
@@ -24,7 +24,7 @@ image: https://cdn-us.imgs.moe/2026/03/19/36397a41fbc0b62e403c9647a7281859.jpg
 - **体裁**：漫画原作（已经动画化了哦）
 - **题材标签**：吸血鬼 / 奇幻恋爱 / 青春成长 / 夜晚美学 / 甜系向
 
-![作品插图1](https://cdn-us.imgs.moe/2026/03/19/7d252c4d27a43c443ff07cba5c01f388.webp)
+![《彻夜之歌》第一季夜景宣传图](https://yofukashi-no-uta.com/1st/img/home/visual_04.jpg)
 
 ## 女主角人物特写：七草荠（七草ナズナ）（CV：雨宫天）
 
@@ -56,7 +56,7 @@ image: https://cdn-us.imgs.moe/2026/03/19/36397a41fbc0b62e403c9647a7281859.jpg
 
 - **特长**：擅长装睡，还有从荠那里学来的按摩技术
 
-![作品插图2](https://cdn-us.imgs.moe/2026/03/19/46477735e307fdb76d83dc8b8389e01c.jpg)
+![《彻夜之歌》第一季角色宣传图](https://yofukashi-no-uta.com/1st/img/home/visual_02.jpg)
 
 ## 主要剧情（漫画主线节奏）
 

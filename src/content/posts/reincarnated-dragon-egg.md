@@ -11,7 +11,7 @@ pubDate: 2026-03-24
 published: 2026-03-24
 pinned: false
 alias: "reincarnated-dragon-egg"
-image: https://cdn-us.imgs.moe/2026/03/24/aa9b9ebc75afdee647dbe1fd6eaf7787.webp
+image: "https://doratama-anime.com/core_sys/images/main/home/kv05.png"
 ---
 
 > 嘴上喊着"目标是最强"，手上却对每个敌人心慈手软——这颗龙蛋的"最强之路"，怕是走偏了。
@@ -36,7 +36,7 @@ image: https://cdn-us.imgs.moe/2026/03/24/aa9b9ebc75afdee647dbe1fd6eaf7787.webp
 | **册数** | 16册（连载中） |
 | **连载状态** | 连载中 |
 
-![轻小说插图](https://cdn-us.imgs.moe/2026/03/24/2d616c0c2ea2120613f0924a0b5ceaa7.webp)
+![《转生成为龙蛋》轻小说原作宣传图](https://magazine.jp.square-enix.com/sqexnovel/series/detail/tenseishitara/images/main.jpg)
 
 从2015年开始在"成为小说家吧"上连载，到现在已经出了16卷还没完结——这个体量在异世界网文里算是中规中矩。值得注意的是，第13卷开始出版社从EARTH STAR换成了史克威尔艾尼克斯，这在轻小说界算是"升级"了，至少说明销量过得去，不然大厂也不会接手。
 
@@ -95,7 +95,7 @@ image: https://cdn-us.imgs.moe/2026/03/24/aa9b9ebc75afdee647dbe1fd6eaf7787.webp
 
 ### 伊露希亚（イルシア）
 
-![伊露希亚](https://cdn-us.imgs.moe/2026/03/24/36b969b646007be20466fff8b7bcfb28.webp)
+![伊露希亚的官方角色图](https://doratama-anime.com/core_sys/images/contents/00000005/base/l3.png)
 
 | 项目 | 内容 |
 |------|------|
@@ -122,7 +122,7 @@ image: https://cdn-us.imgs.moe/2026/03/24/aa9b9ebc75afdee647dbe1fd6eaf7787.webp
 
 ### 黑蜥蜴（黒蜥蜴）
 
-![黑蜥蜴](https://cdn-us.imgs.moe/2026/03/24/c469ad626f3fc13a357d99ca27f427ab.webp)
+![黑蜥蜴的官方角色图](https://doratama-anime.com/core_sys/images/contents/00000013/base/l3.png)
 
 | 项目 | 内容 |
 |------|------|
@@ -146,7 +146,7 @@ image: https://cdn-us.imgs.moe/2026/03/24/aa9b9ebc75afdee647dbe1fd6eaf7787.webp
 
 ### 米莉亚·米蕾雅尼婭（ミリア・ミレアニア）
 
-![米莉亚](https://cdn-us.imgs.moe/2026/03/24/088e9d19f8a1897782eb4110cbd4b24b.webp)
+![米莉亚的官方角色图](https://doratama-anime.com/core_sys/images/contents/00000007/base/l3.png)
 
 | 项目 | 内容 |
 |------|------|
