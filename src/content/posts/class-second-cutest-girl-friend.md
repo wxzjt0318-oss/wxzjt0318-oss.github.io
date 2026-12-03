@@ -11,7 +11,7 @@ draft: false
 pubDate: 2026-04-11
 pinned: false
 alias: "class-second-cutest-girl-friend"
-image: https://cdn-us.imgs.moe/2026/04/11/0f6669354405b33d716219cfb0393910.jpg
+image: "https://kuranika.asmik-ace.co.jp/assets/img/top/kv3.jpg"
 ---
 
 > "距离不近吗，朝凪小姐？"
@@ -68,7 +68,7 @@ image: https://cdn-us.imgs.moe/2026/04/11/0f6669354405b33d716219cfb0393910.jpg
 
 #### 朝凪海（cv：石见舞菜香）
 
-![朝凪海](https://cdn-us.imgs.moe/2026/04/11/c05c59c9f02db9752aff9477377fb9a9.webp)
+![朝凪海的官方角色立绘](https://kuranika.asmik-ace.co.jp/assets/img/chara/chara02_stand.png)
 
 | 项目 | 内容 |
 |:----:|:----:|
@@ -76,7 +76,7 @@ image: https://cdn-us.imgs.moe/2026/04/11/0f6669354405b33d716219cfb0393910.jpg
 | **配音** | 石见舞菜香 |
 | **称号** | 班上第二可爱的女孩子 |
 
-![朝凪海日常](https://cdn-us.imgs.moe/2026/04/11/6856b9bbda4af09efb9e78fa49489159.jpg)
+![动画场面：朝凪海](https://kuranika.asmik-ace.co.jp/assets/img/story/ep02/img02.jpg)
 
 转学生，不知道怎么交朋友的高中生。与海气味相合，交到了第一个朋友——真树。
 
@@ -114,7 +114,7 @@ image: https://cdn-us.imgs.moe/2026/04/11/0f6669354405b33d716219cfb0393910.jpg
 
 ### 第一幕：孤独的相遇
 
-![朝凪海](https://cdn-us.imgs.moe/2026/04/11/cf50c92aaeab20c939f21dd613300659.png)
+![动画第一话：书架旁的朝凪海](https://kuranika.asmik-ace.co.jp/assets/img/story/ep01/img05.jpg)
 
 四月，樱花纷飞的季节。
 
@@ -141,8 +141,6 @@ image: https://cdn-us.imgs.moe/2026/04/11/0f6669354405b33d716219cfb0393910.jpg
 真树愣住了，怀疑自己是不是听错了。这个「班上第二可爱的女孩子」竟然邀请自己去她家？
 
 ### 第三幕：朋友的存在
-
-![聊天记录](https://cdn-us.imgs.moe/2026/04/11/87f3bb7f95c2ce8b851801c58742b57f.jpg)
 
 第一次来到海的家里，真树被眼前的景象惊呆了——到处都是漫画、杂志、游戏碟片，简直就是一个二次元的宝库。
 

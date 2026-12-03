@@ -11,7 +11,7 @@ pubDate: 2026-02-16
 published: 2026-02-16
 pinned: false
 alias: "dreamer-boy-realist"
-image: "https://cdn-us.imgs.moe/2026/02/06/f51eb66603307097ba65268b108f7532.webp"
+image: "https://yumemirudanshi.com/img/home/visual_02.jpg?2"
 ---
 
 > "当美梦被突如其来的足球戳破，那现实成为了你抉择喜欢的方式～"
@@ -334,8 +334,7 @@ image: "https://cdn-us.imgs.moe/2026/02/06/f51eb66603307097ba65268b108f7532.webp
 
 ## 九、女主图集
 
-![夏川爱华](https://cdn-us.imgs.moe/2026/02/06/caea977665fe0cde4dc8b12a0a196132.jpg)
-![夏川爱华](https://cdn-us.imgs.moe/2026/02/06/7ba14bee1e0e0f1cdd4ba258431f7327.webp)
+![夏川爱华的动画宣传图](https://yumemirudanshi.com/img/home/visual_01.jpg?2)
 
 ---
 

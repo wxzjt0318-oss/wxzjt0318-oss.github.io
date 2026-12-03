@@ -12,14 +12,14 @@ published: 2026-03-08
 updated: 2026-10-31
 pinned: false
 alias: "hell-mode-gamer-in-isekai"
-image: "https://cdn-us.imgs.moe/2026/03/08/dc8a85ed2bc531703cb5b06ce7ad62dd.jpg"
+image: "https://hellmode-anime.com/wp/wp-content/themes/hellmode/images/kv1.webp"
 ---
 
 > 没有攻略本，没有讨论区，经验值要别人的一百倍——这才是他想要的游戏。
 
 说实话，异世界转生题材看到现在，“开局就无敌”早就让人有点腻了。《地狱模式》的宣传语说得很直白：“从一开始就是最强的主角早就过时了！？”——它反其道而行，给主角的不是外挂，而是**一百倍的经验值需求**。
 
-![地狱模式场景](https://cdn-us.imgs.moe/2026/03/08/9c2fd86aff2f2d38367eb4590156be84.jpg)
+![《地狱模式》第一季先导视觉图](https://hellmode-anime.com/wp/wp-content/themes/hellmode/images/kv0.webp)
 
 主角山田健一是个35岁、单身、没女友的上班族，讨厌一切“没挑战性的游戏”，一直在找一款能玩上十年以上的游戏。他选了最高难度“地狱模式”，转生成了异世界农奴家的孩子亚莲。没有攻略本，没有网络讨论区，连升一级都难如登天——而这，恰恰是他最想要的。看一个真正的“肝帝”在异世界一点点刷出自己的路，有一种别的异世界作品给不了的踏实感。
 
@@ -110,7 +110,7 @@ image: "https://cdn-us.imgs.moe/2026/03/08/dc8a85ed2bc531703cb5b06ce7ad62dd.jpg"
 
 # 四、角色解析
 
-![地狱模式角色](https://cdn-us.imgs.moe/2026/03/08/4f43a034618210d9c672d63885db704a.jpg)
+![《地狱模式》主角亚莲的官方角色图](https://hellmode-anime.com/wp/wp-content/themes/hellmode/images/chara-pic01-1.webp)
 
 ## 4.1 亚莲：真正的“肝帝”
 

@@ -11,7 +11,7 @@ pubDate: 2026-01-19
 published: 2026-01-19
 pinned: false
 alias: "jack-of-all-trades-kicked-from-hero-party"
-image: https://cdn-us.imgs.moe/2026/01/19/9facd1ecd3004a9de3ff0cc75145ad27.jpg
+image: "https://img.sunrise-inc.co.jp/images/datacard/601_main.jpg"
 ---
 
 > "当'泛而不精'学会把每一项平均都叠到极致，世界就会称之为——万能。"
@@ -43,7 +43,7 @@ image: https://cdn-us.imgs.moe/2026/01/19/9facd1ecd3004a9de3ff0cc75145ad27.jpg
 - 索菲亚·克罗蒂尔：立花日菜
 - 赛尔玛·克罗蒂尔：大西沙织
 
-![作品插图1](https://cdn-us.imgs.moe/2026/01/19/a4de1bb5f55055cd41fbbf78d6507bd3.jpg)
+![动画制作公司公开的作品先导视觉图](https://studio42.co.jp/wp-content/uploads/2025/04/image-2.png)
 
 ## 女主角人物特写
 
@@ -71,8 +71,6 @@ image: https://cdn-us.imgs.moe/2026/01/19/9facd1ecd3004a9de3ff0cc75145ad27.jpg
 | **能力底色** | 身体素质与魔术"平均值"广谱覆盖，擅长把凡人可习得的技艺全部吃透，并以此叠加形成"体系化优势"。 |
 | **性格核心** | 坚韧自省、责任优先、低调务实；面对不公评语不自怨自艾，选择用结果和创新回答。 |
 | **成长路径** | 从"被迫转职的全能辅助"到"回归剑士+赋予术原创魔术"的混合流，形成常识外的战斗力；目标明确——成为"万能者"。 |
-
-![作品插图2](https://cdn-us.imgs.moe/2026/01/19/6cba05cec51d24fde3fa3a535368175b.jpg)
 
 ## 主要剧情（漫画主线节奏）
 

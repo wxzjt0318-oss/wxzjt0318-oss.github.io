@@ -11,7 +11,7 @@ pubDate: 2026-03-20
 published: 2026-03-20T12:00:00
 pinned: false
 alias: "you-and-i-are-polar-opposites"
-image: https://cdn-us.imgs.moe/2026/03/20/baaa7a7adbacf44fcf7f2aca52cf07de.jpg
+image: "https://sh-anime.shochiku.co.jp/seihantai_anime/common3/images/v3_top_fv_kv02.jpg"
 ---
 
 > "正相反的两个人，却意外地相互吸引——这就是命运最有趣的玩笑。"
@@ -37,7 +37,7 @@ image: https://cdn-us.imgs.moe/2026/03/20/baaa7a7adbacf44fcf7f2aca52cf07de.jpg
 
 作品以"性格截然相反的两人"为核心设定，讲述了元气满满的女生铃木实优与文静内敛的男生谷悠介如何在日常相处中逐渐发现彼此的魅力，最终走到一起的甜蜜故事。
 
-![铃木与谷的日常](https://cdn-us.imgs.moe/2026/03/20/17a6b28993d447e43d2d9011f2ad38fd.jpg)
+![动画第一话中的铃木实优](https://sh-anime.shochiku.co.jp/seihantai_anime/wordpress/wp-content/uploads/96db95667699a6e9f2bfb113549b8bc5.jpg)
 
 ## 核心主题：对立与吸引
 
@@ -180,7 +180,7 @@ image: https://cdn-us.imgs.moe/2026/03/20/baaa7a7adbacf44fcf7f2aca52cf07de.jpg
 | **与其他角色的关系** | 对铃木和谷的关系保持着理解和支持的态度 |
 | **感情线** | 与学校的美术老师有着一段低调的办公室恋情。两人在工作中互相支持，逐渐产生了感情。虽然他们没有公开关系，但学生们都能感受到他们之间的默契和温暖。 |
 
-![甜蜜的互动瞬间](https://cdn-us.imgs.moe/2026/03/20/79626a7b211c336d49f5b0e0aaf2bca3.jpg)
+![动画第二话中的铃木实优](https://sh-anime.shochiku.co.jp/seihantai_anime/wordpress/wp-content/uploads/b3932b28b9a778bdea63d728bffe5264.jpg)
 
 ## 剧情脉络：从对立到相爱的旅程
 

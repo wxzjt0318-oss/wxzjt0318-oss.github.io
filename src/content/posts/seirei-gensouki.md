@@ -11,7 +11,7 @@ pubDate: 2026-03-08
 published: 2026-03-08
 pinned: false
 alias: "seirei-gensouki"
-image: https://cdn-us.imgs.moe/2026/03/08/08892fae43ac915431ac802ac0556f5d.jpg
+image: "https://seireigensouki.com/1st/wp-content/themes/seirei_honban/assets/img/common/ogp.jpg"
 ---
 
 > "跨越时空的记忆，交织着命运的齿轮，少年的冒险由此展开。"
@@ -20,7 +20,7 @@ image: https://cdn-us.imgs.moe/2026/03/08/08892fae43ac915431ac802ac0556f5d.jpg
 
 更戳我的是，这部作品里几乎每个重要角色都和"前世"有关——同一场巴士事故里一起丧命的三个人，被勇者召唤波及而来的青梅竹马，还有藏在千年前那场神魔战争背后的真相。前世与今生像两条缠在一起的线，越往后读越能感受到作者埋线的耐心。
 
-![精灵幻想记场景](https://cdn-us.imgs.moe/2026/03/08/5317b9d555eeb4d173106e0326e5216e.jpg)
+![动画第一话中的利欧](https://seireigensouki.com/1st/wp-content/uploads/2021/06/story-ss1.jpg)
 *剑与魔法的世界里，一个背负着两段人生的少年*
 
 # 一、作者北山结莉与原作的诞生
@@ -93,8 +93,8 @@ image: https://cdn-us.imgs.moe/2026/03/08/08892fae43ac915431ac802ac0556f5d.jpg
 
 还有一个细节：那场巴士事故里，和春人一起丧命的还有曾受他帮助的小学生**远藤凉音**，以及一位和他说过话的高中生**源立夏**。这两个人，后来也都转生到了这个世界。前世的一场事故，把三个人的命运同时推进了新的人生，这种"命运的齿轮"感，正是这部作品最迷人的地方。
 
-![精灵幻想记角色](https://cdn-us.imgs.moe/2026/03/08/e1b568a030d168bea4793949ce19f891.jpg)
-*前世与今生交织的人物群像*
+![动画第一话中的天川春人](https://seireigensouki.com/1st/wp-content/uploads/2021/06/story-ss2.jpg)
+*天川春人（动画第一话剧照）*
 
 ---
 
@@ -306,8 +306,8 @@ image: https://cdn-us.imgs.moe/2026/03/08/08892fae43ac915431ac802ac0556f5d.jpg
 
 如果你只看过动画，这一段应该是你对这部作品印象最深的高潮之一。我个人觉得，这也是全作最"浪漫"的一幕——不是英雄救美，而是一个人终于愿意为自己的心意做一次选择。
 
-![命运的相遇](https://cdn-us.imgs.moe/2026/03/24/1fdc05949a7d975151a667d0f3c26a90.jpg)
-*命运的相遇——瑟莉亚与利欧*
+![利欧带瑟莉亚离开婚礼会场](https://seireigensouki.com/1st/wp-content/uploads/2021/09/12_210629_0011.jpg)
+*利欧带瑟莉亚离开婚礼会场（动画剧照）*
 
 ## 5.5 第五阶段：阿曼多与王都（原作第6–10卷）
 
@@ -384,7 +384,7 @@ image: https://cdn-us.imgs.moe/2026/03/08/08892fae43ac915431ac802ac0556f5d.jpg
 
 她最打动我的地方，是婚礼前后的那份挣扎：她不是不爱利欧，而是太清楚自己身为贵族的责任。最后说出"请你绑架我"的那一刻，是她这辈子第一次为自己做选择。
 
-![瑟莉亚·库列尔](https://cdn-us.imgs.moe/2026/03/24/e4e508e8a21ad44484533228a302c918.webp)
+![瑟莉亚·库列尔的官方角色立绘](https://seireigensouki.com/1st/wp-content/themes/seirei_honban/assets/img/page/chara-pic02.png)
 *瑟莉亚·库列尔——贝尔托姆王国的天才讲师*
 
 关于瑟莉亚，我之前专门写过一篇更详细的人物解析：[《瑟莉亚是我的天使❤》](/posts/celia-is-my-angel/)，感兴趣的朋友可以去看看。
@@ -482,5 +482,5 @@ image: https://cdn-us.imgs.moe/2026/03/08/08892fae43ac915431ac802ac0556f5d.jpg
 
 就像它最初的那个标题一样：**在这个世界与你相遇**。
 
-![瑟莉亚的温柔一瞥](https://cdn-us.imgs.moe/2025/12/22/aa2f43267ae2d8ea1573174cab5b933a.jpg)
+![瑟莉亚主题相册插图](/images/albums/celia/07.webp)
 *在这个世界与你相遇——这大概就是一切的答案*

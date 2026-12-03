@@ -12,7 +12,7 @@ published: 2025-11-20
 updated: 2026-11-05
 pinned: true
 alias: "celia-is-my-angel"
-image: https://cdn-us.imgs.moe/2025/12/22/d511c1b860b2a660b26330d39e4ca0ad.jpg
+image: "/images/albums/celia/cover.webp"
 ---
 
 > "不必回头，我一直在你身后。"
@@ -71,7 +71,7 @@ image: https://cdn-us.imgs.moe/2025/12/22/d511c1b860b2a660b26330d39e4ca0ad.jpg
 
 然而，被称为"天才"的人，往往也是最孤单的人。一个十二岁就站上讲台的女孩，和同龄人之间隔着学识，和同事之间又隔着年龄；她一头扎进研究里，就会连周围的一切都看不见。在学院的那些年里，她看着一届又一届学生来了又走，自己却始终一个人守着地下室里的那盏灯——直到遇见那个改变她命运的少年，利欧。
 
-![瑟莉亚·库列尔](https://cdn-us.imgs.moe/2026/03/24/e4e508e8a21ad44484533228a302c918.webp)
+![瑟莉亚·库列尔](/images/albums/celia/04.webp)
 *瑟莉亚·库列尔 —— 贝尔托姆王国的天才讲师*
 
 ---
@@ -176,8 +176,8 @@ image: https://cdn-us.imgs.moe/2025/12/22/d511c1b860b2a660b26330d39e4ca0ad.jpg
 
 换了发色，换了名字，可那份温柔的气质，是藏不住的。
 
-![瑟莉亚的温柔一瞥](https://cdn-us.imgs.moe/2025/12/22/aa2f43267ae2d8ea1573174cab5b933a.jpg)
-*静谧时刻里的温柔注视*
+![金发化名时期的瑟莉亚](https://seireigensouki.com/1st/wp-content/uploads/2021/07/03_210608_0017.jpg)
+*金发化名时期的瑟莉亚（动画剧照）*
 
 ---
 
@@ -189,7 +189,7 @@ image: https://cdn-us.imgs.moe/2025/12/22/d511c1b860b2a660b26330d39e4ca0ad.jpg
 
 五年的相处时光，让两人之间建立了超越师徒的深厚羁绊。
 
-![命运的相遇](https://cdn-us.imgs.moe/2026/03/24/1fdc05949a7d975151a667d0f3c26a90.jpg)
+![利欧与瑟莉亚相遇的动画场面](https://seireigensouki.com/1st/wp-content/uploads/2021/06/story-ss3.jpg)
 *命运的相遇 —— 瑟莉亚与利欧*
 
 **【原著场景：雨中的温柔】**
@@ -356,8 +356,8 @@ image: https://cdn-us.imgs.moe/2025/12/22/d511c1b860b2a660b26330d39e4ca0ad.jpg
 
 这一刻，她不再是"顺从的娃娃"。她第一次，为自己做了一个选择。
 
-![静谧时刻里的陪伴](https://cdn-us.imgs.moe/2025/12/22/729813820feaee3361f941cfbd514a5e.jpg)
-*静谧时刻里的陪伴*
+![婚礼出逃时的瑟莉亚与利欧](https://seireigensouki.com/1st/wp-content/uploads/2021/09/12_210629_0019.jpg)
+*婚礼出逃中的瑟莉亚与利欧（动画剧照）*
 
 ### 6.6 出逃之后：从"被守护的人"到"并肩的人"
 
@@ -383,7 +383,7 @@ image: https://cdn-us.imgs.moe/2025/12/22/d511c1b860b2a660b26330d39e4ca0ad.jpg
 
 师徒、知己、守护者与被守护者——后来，守护的方向也悄悄反了过来。瑟莉亚与利欧的关系，从来不能用一个词来定义。她是他的引路人，也是他心灵的港湾；两人之间的情感克制而深沉，在无声中传递着最真挚的关怀。
 
-![瑟莉亚与利欧](https://cdn-us.imgs.moe/2026/03/24/fbb7656169a5d31866eb6d7527159bc7.jpg)
+![动画中的瑟莉亚与利欧](https://seireigensouki.com/1st/wp-content/uploads/2021/09/11_210629_0022.jpg)
 *瑟莉亚与利欧 —— 跨越身份的羁绊*
 
 **【原著场景：被拯救后的感动】**
@@ -506,7 +506,7 @@ image: https://cdn-us.imgs.moe/2025/12/22/d511c1b860b2a660b26330d39e4ca0ad.jpg
 
 > 🌸 **彩蛋二**：瑟莉亚的名字「Celia」源自拉丁语，常被解释为"天上的"或"神圣的"；而她的姓氏「Claire」在法语中意为"明亮、清澈"。两个名字组合在一起，仿佛预示着她就是那个"照亮黑暗的天使"——这正是利欧在绝望中遇见她时的感受。
 
-![瑟莉亚的微笑](https://cdn-us.imgs.moe/2026/03/24/df33a703c39653b827fe8dcd84369ed8.webp)
+![微笑的瑟莉亚](/images/albums/celia/05.webp)
 *那温柔的微笑，是治愈心灵的力量*
 
 ---
