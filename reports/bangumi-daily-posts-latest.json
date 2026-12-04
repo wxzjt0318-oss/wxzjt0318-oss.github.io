@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-02T19:03:39.300Z",
+  "generatedAt": "2026-12-04T14:57:07.007Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 296195,
+    "subject_id": 211027,
     "type": 2,
-    "ep_status": 25,
-    "updated_at": "2020-01-01",
+    "ep_status": 0,
+    "updated_at": "2018-01-09",
     "subject": {
-      "id": 296195,
-      "name": "Re：从零开始的异世界生活 新编集版",
-      "name_cn": "Re：从零开始的异世界生活 新编集版",
-      "date": "2020-01-01",
-      "eps": 25,
-      "short_summary": "2016年に放送されたTVアニメ『Re:ゼロから始める異世界生活』が新たに1時間番組として放送決定！ 新規カットを追加し、1時間番組として再編集を行った《新編集版》となる『Re:ゼロから始める異世界生活』は2020年1月1日(水)よりAT-X、TOKYO MX、BS11ほかにて放送スタート。",
+      "id": 211027,
+      "name": "OVERLORD 第二季",
+      "name_cn": "OVERLORD 第二季",
+      "date": "2018-01-09",
+      "eps": 13,
+      "short_summary": "时为2138年。曾卷起一大风潮的虚拟现实体感型网络游戏《YGGDRASIL》即将迎来停服。 玩家飞鼠在曾经以同伴和荣华自傲的根据地纳萨力克地下大坟墓，独自一人安静等待着那一刻。 但，发生了结束时间已过却没有登出的异常事态。 NPC们以自己的意志行动，不止如此，纳萨力克之外展开了从未见过的异世界。 飞鼠为了寻找过去的同伴， 以公会名安兹·乌尔·恭自称，决定在异世界扬名立万。 他与宣誓绝对忠诚的部下一同，向新的地域进军。 将世界收于掌中的死之支配者，于此再临！！",
       "tags": [
         {
-          "name": "异世界"
+          "name": "骨傲天"
         },
         {
           "name": "轻小说改"
         },
         {
-          "name": "WHITEFOX"
+          "name": "2018年1月"
         },
         {
-          "name": "2020年1月"
+          "name": "MADHouse"
         },
         {
-          "name": "奇幻"
+          "name": "穿越"
         },
         {
-          "name": "TV"
+          "name": "异世界"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/72/ef/296195_n0KqL.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/72/ef/296195_n0KqL.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/72/ef/296195_n0KqL.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/0f/01/211027_669oE.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/0f/01/211027_669oE.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/0f/01/211027_669oE.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/72/ef/296195_n0KqL.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/0f/01/211027_669oE.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "Re：从零开始的异世界生活 新编集版",
+      "title": "OVERLORD 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/72/ef/296195_n0KqL.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/0f/01/211027_669oE.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "Re：从零开始的异世界生活 新编集版",
+      "title": "OVERLORD 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/72/ef/296195_n0KqL.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/0f/01/211027_669oE.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "Re：从零开始的异世界生活 新编集版",
+      "title": "OVERLORD 第二季",
       "score": 80
     }
   ],
-  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-296195.md",
-  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-211027.md",
+  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
