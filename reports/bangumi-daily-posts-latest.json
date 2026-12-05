@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-04T14:57:07.007Z",
+  "generatedAt": "2026-12-05T15:43:37.316Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 211027,
-    "type": 2,
+    "subject_id": 524707,
+    "type": 1,
     "ep_status": 0,
-    "updated_at": "2018-01-09",
+    "updated_at": "2025-07-07",
     "subject": {
-      "id": 211027,
-      "name": "OVERLORD 第二季",
-      "name_cn": "OVERLORD 第二季",
-      "date": "2018-01-09",
-      "eps": 13,
-      "short_summary": "时为2138年。曾卷起一大风潮的虚拟现实体感型网络游戏《YGGDRASIL》即将迎来停服。 玩家飞鼠在曾经以同伴和荣华自傲的根据地纳萨力克地下大坟墓，独自一人安静等待着那一刻。 但，发生了结束时间已过却没有登出的异常事态。 NPC们以自己的意志行动，不止如此，纳萨力克之外展开了从未见过的异世界。 飞鼠为了寻找过去的同伴， 以公会名安兹·乌尔·恭自称，决定在异世界扬名立万。 他与宣誓绝对忠诚的部下一同，向新的地域进军。 将世界收于掌中的死之支配者，于此再临！！",
+      "id": 524707,
+      "name": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
+      "name_cn": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
+      "date": "2025-07-07",
+      "eps": 12,
+      "short_summary": "「勝ち取るんだ最高の学園生活を！」  ぼっちな中学生時代から変わるため、高校デビューを果たした甘織れな子。しかし根が陰キャ気質のせいで、憧れの陽キャ生活に馴染めず窒息寸前に…。  現役モデルの完璧美少女、王塚真唯 優しくてふわふわ天使の、瀬名紫陽花 いつもクールな黒髪美人、琴紗月 賑やかなムードメーカー、小柳香穂 憧れの人たちに近づくために、きょうもがんばる甘織れな子。 だったはずが──。  「君に恋をしてしまったんだ…」 「待って！　友達どこいった！？」  友達？　恋人？　 揺れ動く気持ちの間で、笑い、悩み、そして進め！　乙女たち。 ノンストップ・青春ガールズラブコメディ、ここに開幕！ [中文简介] 「我要赢得最棒的校园生活！」 为了摆脱孤单的国中生活，甘织玲奈子在高中成功华丽出道。然而因为天生个性阴沉的关系，让她无法适应梦寐以求的阳角生活。 现役模特儿的完美美少女－「王冢真唯」 温柔得像软绵绵的天使－「濑名紫阳花」 总是冷静沉着的黑发美女－「琴纱月」 活泼开朗的开心果－「小柳香穗」 为了靠近憧憬的人们，甘织玲奈子今天也努力不懈。 ──本该如此。 「我已经喜欢上妳了……」 「等一下！…",
       "tags": [
         {
-          "name": "骨傲天"
+          "name": "百合"
         },
         {
-          "name": "轻小说改"
+          "name": "后宫"
         },
         {
-          "name": "2018年1月"
+          "name": "校园"
         },
         {
-          "name": "MADHouse"
+          "name": "喜剧"
         },
         {
-          "name": "穿越"
+          "name": "恋爱"
         },
         {
-          "name": "异世界"
+          "name": "2025年7月"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/0f/01/211027_669oE.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/0f/01/211027_669oE.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/0f/01/211027_669oE.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/ae/03/524707_1quxk.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/ae/03/524707_1quxk.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/ae/03/524707_1quxk.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/0f/01/211027_669oE.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/ae/03/524707_1quxk.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "OVERLORD 第二季",
+      "title": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/0f/01/211027_669oE.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/ae/03/524707_1quxk.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "OVERLORD 第二季",
+      "title": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/0f/01/211027_669oE.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/ae/03/524707_1quxk.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "OVERLORD 第二季",
+      "title": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-211027.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-524707.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
