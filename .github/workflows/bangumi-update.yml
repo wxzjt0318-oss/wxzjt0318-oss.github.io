@@ -1,14 +1,14 @@
 name: Update Bangumi Data
 
 on:
-  # UTC 06:17 = 北京时间 14:17。避开整点：GitHub 定时任务在整点积压最严重，常被推迟数小时。
+  # UTC 11:00 = 北京时间 19:00。GitHub Actions 定时排队可能推迟实际启动。
   # 推到 main 的文章是 draft: true 的资料稿（正文带 <!-- shirone:auto-draft -->）。
   # 生产构建不收录这类文章，所以这次部署只更新番剧快照，资料稿不会先上线。
   # 长文改写去掉标记并把 draft 改回 false、合并进 main 之后，访客才看得到。
   # 提交后由下方「Trigger deploy」步骤显式触发 deploy.yml——用 GITHUB_TOKEN 推送的提交
   # 不会触发其他工作流的 on.push，过去只能靠 deploy.yml 的每日兜底重建碰运气。
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "0 11 * * *"
   workflow_dispatch:
     inputs:
       clear_cache:
