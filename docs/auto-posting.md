@@ -23,7 +23,7 @@
 
 文章与站内长文同一骨架（`scripts/wiki/longform-layout.mjs`）：开篇导言 → 封面 → 一、作品基本信息（表格）→ 二、剧情简介 → 三、动画制作与声优（制作阵容表 + 声优表）→ 四、主要角色 → 五、系列作品（自动链接站内同系列文章）→ 总结 → 参考资料。只使用 Bangumi / 萌娘百科 / 维基百科给出的事实，日文段落一律不进正文，不写空泛的套话。
 
-这一版是**资料稿**：正文末尾带 `<!-- shirone:auto-draft -->`，frontmatter 为 `draft: true`。它会进 `main`，但生产构建不收录草稿，也不收录仍带该标记的文章，所以不会以已发布形态出现在站点上。每天约 20:47（北京时间）的「长文改写」找到带标记的文章，改写成带个人语气的深度长文（引言、分类、标签一并重写），去掉标记并把 `draft` 改回 `false`。合并进 `main` 之后的部署，访客才看得到。流程与时刻表见 [`docs/longform-rewrite.md`](./longform-rewrite.md)。
+这一版是**资料稿**：正文末尾带 `<!-- shirone:auto-draft -->`，frontmatter 为 `draft: true`。它会进 `main`，但生产构建不收录草稿，也不收录仍带该标记的文章，所以不会以已发布形态出现在站点上。每天 20:00（北京时间）的「长文改写」确认当轮产稿完成、找到带标记的草稿后，改写成带个人语气的深度长文（引言、分类、标签一并重写），去掉标记并把 `draft` 改回 `false`。合并进 `main` 之后的部署，访客才看得到。流程与时刻表见 [`docs/longform-rewrite.md`](./longform-rewrite.md)。
 
 数据来源优先级：
 
@@ -92,7 +92,7 @@
 
 ### 1. 全自动（默认，无需操作）
 
-GitHub Actions 每天北京时间 14:17 运行 `bangumi-update.yml`（cron `17 6 * * *` UTC。GitHub 的定时任务常会推迟，晚到几小时也正常）：
+GitHub Actions 每天北京时间 19:00 主触发 `bangumi-update.yml`，19:17 非整点兜底（UTC cron `0 11 * * *`、`17 11 * * *`）。两次串行，启动时若当天已有 Bangumi 稿件就跳过，不重复刷新或写稿：
 
 ```text
 anime:sync 刷新快照 → generate-bangumi-post 生成 1 篇资料稿（draft: true）→ 提交到 main → 显式触发 deploy.yml
@@ -100,7 +100,7 @@ anime:sync 刷新快照 → generate-bangumi-post 生成 1 篇资料稿（draft:
 
 这次部署会更新番剧快照。资料稿因为 `draft: true`，并且正文带 `<!-- shirone:auto-draft -->`，不会进入生产构建，也就不会出现在首页、文章页、归档、标签、RSS、sitemap 或 llms.txt。北京时间 16:00 的部署兜底（cron `0 8 * * *` UTC）同样是生产构建，也不会把资料稿带上线。
 
-随后（北京时间约 20:47）长文改写把仓库里所有仍带标记的资料稿改写成深度长文：去掉标记，`draft` 改回 `false`，合并进 `main` 之后的部署才对访客可见。发文若晚于 20:47，资料稿会稍后以草稿进入 `main`，下一轮改写再处理；中间不会出现「资料稿先上线、改写没接上」。改写任务不要调用 `workflow_dispatch` 去触发本工作流（云端代理没有 `actions:write`，会 403）。见 [`docs/longform-rewrite.md`](./longform-rewrite.md)。
+北京时间 20:00 检查当轮资料稿是否已进 `main`，就绪后开始改写；未到稿则约 22:00 复查。跨午夜到稿保留原文章日期。改写去掉资料稿标记并将 `draft` 改回 `false`，检查通过后合并、核对线上部署。改写任务不调用 `workflow_dispatch` 触发本工作流。见 [长文改写流程](./longform-rewrite.md)。
 
 在仓库 **Actions → Update Bangumi Data → Run workflow** 可以由人手动触发；
 勾选 `clear_cache` 会先清空快照再重新抓取（数据异常时用）。云端改写代理不要走这条手动触发。
