@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-05T15:43:37.316Z",
+  "generatedAt": "2026-12-06T19:04:16.246Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 524707,
+    "subject_id": 555445,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2025-07-07",
+    "updated_at": "2026-01-08",
     "subject": {
-      "id": 524707,
-      "name": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
-      "name_cn": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
-      "date": "2025-07-07",
+      "id": 555445,
+      "name": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
+      "name_cn": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
+      "date": "2026-01-08",
       "eps": 12,
-      "short_summary": "「勝ち取るんだ最高の学園生活を！」  ぼっちな中学生時代から変わるため、高校デビューを果たした甘織れな子。しかし根が陰キャ気質のせいで、憧れの陽キャ生活に馴染めず窒息寸前に…。  現役モデルの完璧美少女、王塚真唯 優しくてふわふわ天使の、瀬名紫陽花 いつもクールな黒髪美人、琴紗月 賑やかなムードメーカー、小柳香穂 憧れの人たちに近づくために、きょうもがんばる甘織れな子。 だったはずが──。  「君に恋をしてしまったんだ…」 「待って！　友達どこいった！？」  友達？　恋人？　 揺れ動く気持ちの間で、笑い、悩み、そして進め！　乙女たち。 ノンストップ・青春ガールズラブコメディ、ここに開幕！ [中文简介] 「我要赢得最棒的校园生活！」 为了摆脱孤单的国中生活，甘织玲奈子在高中成功华丽出道。然而因为天生个性阴沉的关系，让她无法适应梦寐以求的阳角生活。 现役模特儿的完美美少女－「王冢真唯」 温柔得像软绵绵的天使－「濑名紫阳花」 总是冷静沉着的黑发美女－「琴纱月」 活泼开朗的开心果－「小柳香穗」 为了靠近憧憬的人们，甘织玲奈子今天也努力不懈。 ──本该如此。 「我已经喜欢上妳了……」 「等一下！…",
+      "short_summary": "明明能力值为零，却因为神谕而被选进勇者小队的芙兰姆，唯一拥有的是至今细节尚未明朗，名为「翻转」的能力。虽在战斗中毫无意外地完全派不上用场，她仍不气馁努力为小队奉献。 然而，队中一位赫赫有名的天才贤者吉恩却看她不顺眼，不只动不动就找碴，最后甚至硬是把她卖给奴隶商人。芙兰姆在那里被当作废物受尽折磨，最后还因为娱乐目的，即将沦为怪物的大餐。 芙兰姆面前有两个被安排好的选项。一个是拿起商人为了戏弄她而准备，会使装备者丧命的「诅咒大剑」，或是就这样被怪物啃咬而死。 ──当她选择反抗到最后之时，她的人生将会「翻转」。 [简介原文] 能力値ゼロという身でありながら、神のお告げにより勇者パーティに選ばれてしまったフラム。唯一持っているのは“反転”という未だ詳細が分からないスキルだけ。案の定、戦闘では全く役に立たなかったが、それでもめげずにパーティのためにと健気に働く。 そんな彼女を、天才として名高い賢者のジーンは疎ましく思い、ことあるごとにいびり続け、ついには強引に奴隷商へ売り払ってしまう。そこでも無能として虐げられるフラムは、挙げ句に余興としてモンスターの餌食になろうとしていた。 フラムに用意された…",
       "tags": [
         {
           "name": "百合"
         },
         {
-          "name": "后宫"
+          "name": "2026年1月"
         },
         {
-          "name": "校园"
+          "name": "TV"
         },
         {
-          "name": "喜剧"
+          "name": "战斗"
         },
         {
-          "name": "恋爱"
+          "name": "轻小说改"
         },
         {
-          "name": "2025年7月"
+          "name": "猎奇"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/ae/03/524707_1quxk.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/ae/03/524707_1quxk.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/ae/03/524707_1quxk.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/42/f9/555445_YBxml.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/42/f9/555445_YBxml.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/42/f9/555445_YBxml.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/ae/03/524707_1quxk.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/42/f9/555445_YBxml.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
+      "title": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/ae/03/524707_1quxk.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/42/f9/555445_YBxml.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
+      "title": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/ae/03/524707_1quxk.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/42/f9/555445_YBxml.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "我们不可能成为恋人！绝对不行。 (※似乎可行？)",
+      "title": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-524707.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-555445.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
