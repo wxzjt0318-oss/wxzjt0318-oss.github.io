@@ -1,7 +1,7 @@
 name: Update Bangumi Data
 
 on:
-  # UTC 11:00 = 北京时间 19:00。GitHub Actions 定时排队可能推迟实际启动。
+  # 北京时间 19:00 为主触发，19:17 非整点兜底。GitHub 定时可能延迟或漏触发。
   # 推到 main 的文章是 draft: true 的资料稿（正文带 <!-- shirone:auto-draft -->）。
   # 生产构建不收录这类文章，所以这次部署只更新番剧快照，资料稿不会先上线。
   # 长文改写去掉标记并把 draft 改回 false、合并进 main 之后，访客才看得到。
@@ -9,6 +9,7 @@ on:
   # 不会触发其他工作流的 on.push，过去只能靠 deploy.yml 的每日兜底重建碰运气。
   schedule:
     - cron: "0 11 * * *"
+    - cron: "17 11 * * *"
   workflow_dispatch:
     inputs:
       clear_cache:
@@ -25,7 +26,8 @@ permissions:
 
 concurrency:
   group: "bangumi-update"
-  cancel-in-progress: true
+  # 主触发和兜底共享同一组，后到的运行不能取消正在产稿的运行。
+  cancel-in-progress: false
 
 env:
   TZ: "Asia/Shanghai"
@@ -33,16 +35,41 @@ env:
 jobs:
   update-bangumi-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # 定时触发排队期间可能已经有另一轮提交了草稿；启动后读取最新 main。
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.ref }}
+
+      - name: Check whether today's scheduled draft already exists
+        if: github.event_name == 'schedule'
+        id: daily-draft
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readdirSync, readFileSync } from 'node:fs';
+
+          const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+          const posts = 'src/content/posts';
+          const existing = readdirSync(posts, { withFileTypes: true }).find((file) => {
+            if (!file.isFile() || !/^bangumi-\d+\.md$/.test(file.name)) return false;
+            const head = readFileSync(`${posts}/${file.name}`, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];
+            const published = head?.match(/^published:[ \t]*(.+)$/m)?.[1].trim().replace(/^['"]|['"]$/g, '');
+            return published === today;
+          });
+          if (existing) console.log(`已存在 ${today} 的 Bangumi 文章 ${existing.name}，跳过定时产稿。`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `exists=${Boolean(existing)}\n`);
+          NODE
 
       - name: Setup pnpm
+        if: steps.daily-draft.outputs.exists != 'true'
         uses: pnpm/action-setup@v4
         with:
           run_install: false
 
       - name: Setup Node.js
+        if: steps.daily-draft.outputs.exists != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 26.13.0
@@ -50,6 +77,7 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
+        if: steps.daily-draft.outputs.exists != 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Clear anime snapshots
@@ -60,16 +88,19 @@ jobs:
 
       # 刷新番剧快照（provider 与 userId 读自 src/config/animeConfig.ts）。
       - name: Sync anime snapshots
+        if: steps.daily-draft.outputs.exists != 'true'
         run: pnpm anime:sync --provider bangumi
 
       # 生成每日追番资料稿。脚本固定写 draft: true，并忽略 BANGUMI_POST_REVIEW_MODE。
       # 不要用仓库变量把资料稿改回已发布：晚到的定时运行也不能先把资料稿部署上线。
       - name: Generate daily anime post
+        if: steps.daily-draft.outputs.exists != 'true'
         run: pnpm generate-bangumi-post
         env:
           BANGUMI_POSTS_PER_RUN: 1
 
       - name: Commit changes
+        if: steps.daily-draft.outputs.exists != 'true'
         id: commit
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"

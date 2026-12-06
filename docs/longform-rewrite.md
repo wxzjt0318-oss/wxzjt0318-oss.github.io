@@ -2,17 +2,17 @@
 
 每日自动发文（[`docs/auto-posting.md`](./auto-posting.md)）只产出**资料稿**：结构与站内长文一致、只含 Bangumi / 萌娘百科 / 维基百科的事实，正文末尾带 `<!-- shirone:auto-draft -->`，frontmatter 为 `draft: true`。本流程把资料稿改写成带个人语气的深度长文，并重写引言、分类、标签，去掉资料稿标记，把 `draft` 改回 `false`，最后合并上线。
 
-它由定时任务每天执行一次（北京时间约 20:47；Claude Code 或 Cursor 云端代理都按本文执行）。也可以手动让代理「按 docs/longform-rewrite.md 改写资料稿」。不调用付费 API。
+它由定时任务每天执行一次（北京时间 20:00，确认当轮产稿完成后才改写）。也可以手动让代理「按 docs/longform-rewrite.md 改写资料稿」。不调用付费 API。
 
 ## 时间与发布闸门
 
 | 时刻（北京时间） | 谁在跑 | 访客能看到什么 |
 | --- | --- | --- |
-| 14:17，cron `17 6 * * *` UTC。GitHub 定时经常推迟数小时，晚 4–7 小时也正常 | `.github/workflows/bangumi-update.yml` | 番剧快照和 **1 篇资料稿**推到 `main`。资料稿是 `draft: true`。随后触发的部署只更新快照。生产构建不收录 `draft: true`，也不收录正文仍带 `<!-- shirone:auto-draft -->` 的文章 |
+| 19:00 主触发、19:17 兜底（UTC `0 11 * * *`、`17 11 * * *`）；GitHub 定时可能延迟 | `.github/workflows/bangumi-update.yml` | 番剧快照和 **1 篇资料稿**推到 `main`。资料稿是 `draft: true`。随后触发的部署只更新快照。生产构建不收录 `draft: true`，也不收录正文仍带 `<!-- shirone:auto-draft -->` 的文章 |
 | 16:00，cron `0 8 * * *` UTC | `.github/workflows/deploy.yml` 兜底重建 | 再次生产构建。资料稿仍然不会出现在首页、文章页、归档、标签、RSS、sitemap 或 llms.txt |
-| 约 20:47 | 本长文改写任务 | 改写仓库里**所有**仍带资料稿标记的文章，不限 `published` 是不是今天。`scripts/wiki/assemble-longform.mjs` 去掉标记并把 `draft` 写成 `false`。PR squash 合并进 `main` 之后的部署，访客才看得到长文 |
+| 20:00 | 本长文改写任务 | 确认当轮产稿成功且 `main` 已收到带标记的 `draft: true` 资料稿后改写；跨午夜到稿保留原 `published`。`scripts/wiki/assemble-longform.mjs` 去掉标记并把 `draft` 写成 `false`。PR squash 合并进 `main` 之后的部署，访客才看得到长文 |
 
-GitHub 发文可能晚于 20:47。遇到这种情况**不要**触发「Update Bangumi Data」（`bangumi-update.yml` 的 `workflow_dispatch`）。云端代理没有 `actions:write`，调用会 403；而且也不需要。晚到的资料稿仍以草稿进入 `main`，不会先上线。下一轮约 20:47 的改写会扫到它。发文脚本每天只留一篇（当天已有 `bangumi-*.md`，含草稿，就跳过），迟到的定时运行不会重复发文。
+20:00 若产稿未完成，约 22:00 复查，必要时按当前任务规则继续补查。晚到的资料稿仍以草稿进入 `main`，不会提前上线。改写任务不触发产稿工作流。19:00 和 19:17 共用一条产稿工作流并串行执行；当天已有 `bangumi-*.md` 时跳过定时产稿。合并后核对 Pages 部署与线上文章。
 
 ## 一、操作步骤
 
