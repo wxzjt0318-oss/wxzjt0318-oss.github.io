@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"provider": "bangumi",
-	"fetchedAt": "2026-12-08T00:19:38.318Z",
+	"fetchedAt": "2026-12-08T22:13:16.831Z",
 	"accountRef": "1180323",
 	"items": [
 		{
@@ -18,7 +18,7 @@
 				"校园"
 			],
 			"progress": {
-				"watched": 3,
+				"watched": 5,
 				"total": 12
 			},
 			"cover": "https://lain.bgm.tv/r/800/pic/cover/l/39/84/634708_NnWAS.jpg",
@@ -29,7 +29,7 @@
 				"start": "2026-10-06",
 				"end": ""
 			},
-			"updatedAt": "2026-12-07T17:55:03.000Z",
+			"updatedAt": "2026-12-08T17:27:29.000Z",
 			"identity": {
 				"provider": "bangumi",
 				"subjectId": "634708"
@@ -137,8 +137,8 @@
 				"恋爱",
 				"2026年7月",
 				"校园",
-				"TV",
 				"projectNo.9",
+				"TV",
 				"轻小说改"
 			],
 			"progress": {
@@ -622,8 +622,8 @@
 				"2017年7月",
 				"轻小说改",
 				"后宫",
-				"音乐",
-				"TV"
+				"TV",
+				"音乐"
 			],
 			"progress": {
 				"watched": 3,
@@ -3027,8 +3027,8 @@
 			"genres": [
 				"搞笑",
 				"A-1Pictures",
-				"2016年10月",
 				"日常",
+				"2016年10月",
 				"漫画改",
 				"TV"
 			],
@@ -3758,8 +3758,8 @@
 			"genres": [
 				"2026年10月",
 				"轻小说改",
-				"TV",
 				"奇幻",
+				"TV",
 				"穿越",
 				"SILVERLINK."
 			],
@@ -4312,8 +4312,8 @@
 			"rating": 5.2,
 			"year": "2025",
 			"genres": [
-				"2025年10月",
 				"恋爱",
+				"2025年10月",
 				"漫画改",
 				"TV",
 				"喜剧",
@@ -4377,8 +4377,8 @@
 				"原创",
 				"A-1Pictures",
 				"恋爱",
-				"2022年7月",
 				"战斗",
+				"2022年7月",
 				"丸戸史明"
 			],
 			"progress": {
@@ -5268,7 +5268,7 @@
 		{
 			"title": "青春猪头少年不会梦到圣诞服女郎",
 			"status": "planned",
-			"rating": 6.9,
+			"rating": 6.8,
 			"year": "2025",
 			"genres": [
 				"恋爱",
