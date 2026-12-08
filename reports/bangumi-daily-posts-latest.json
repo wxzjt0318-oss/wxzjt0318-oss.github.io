@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-06T19:04:16.246Z",
+  "generatedAt": "2026-12-08T00:19:51.849Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 555445,
+    "subject_id": 549654,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-01-08",
+    "updated_at": "2026-01-05",
     "subject": {
-      "id": 555445,
-      "name": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
-      "name_cn": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
-      "date": "2026-01-08",
+      "id": 549654,
+      "name": "和青梅竹马之间不会有恋爱喜剧",
+      "name_cn": "和青梅竹马之间不会有恋爱喜剧",
+      "date": "2026-01-05",
       "eps": 12,
-      "short_summary": "明明能力值为零，却因为神谕而被选进勇者小队的芙兰姆，唯一拥有的是至今细节尚未明朗，名为「翻转」的能力。虽在战斗中毫无意外地完全派不上用场，她仍不气馁努力为小队奉献。 然而，队中一位赫赫有名的天才贤者吉恩却看她不顺眼，不只动不动就找碴，最后甚至硬是把她卖给奴隶商人。芙兰姆在那里被当作废物受尽折磨，最后还因为娱乐目的，即将沦为怪物的大餐。 芙兰姆面前有两个被安排好的选项。一个是拿起商人为了戏弄她而准备，会使装备者丧命的「诅咒大剑」，或是就这样被怪物啃咬而死。 ──当她选择反抗到最后之时，她的人生将会「翻转」。 [简介原文] 能力値ゼロという身でありながら、神のお告げにより勇者パーティに選ばれてしまったフラム。唯一持っているのは“反転”という未だ詳細が分からないスキルだけ。案の定、戦闘では全く役に立たなかったが、それでもめげずにパーティのためにと健気に働く。 そんな彼女を、天才として名高い賢者のジーンは疎ましく思い、ことあるごとにいびり続け、ついには強引に奴隷商へ売り払ってしまう。そこでも無能として虐げられるフラムは、挙げ句に余興としてモンスターの餌食になろうとしていた。 フラムに用意された…",
+      "short_summary": "昵称「英雄」的界世之介是个高一男生，现在单身没女友。最爱的就是恋爱喜剧，尤其是「和青梅竹马谈恋爱的恋爱喜剧」，简直看得欲罢不能。 这样的英雄，眼下最大的烦恼，就是两个青梅竹马「汐」和「灯」实在太可爱了！然而，英雄也很清楚一件事……那就是：「现实中的青梅竹马，是不会变成恋爱喜剧的。」但是，当事人「汐」和「灯」的心意，其实全都指向英雄……！ 全员女主角都是青梅竹马！ 让人心急如焚、又纠结得要命，但同时又让人看得心头一热！ 「最新世代的青梅竹马恋爱喜剧」，正式开幕！ [简介原文] 高校生男子・えーゆーの悩み。それは、二人の幼馴染「しお」と「あかり」が可愛すぎること! 向こうにその気はないのに、俺だけがオトナになった二人をエッチな目で見てるなんてバレたら…ハズすぎる! 一方、実は二人もえーゆーのことが…!? ヒロイン全員、幼馴染!! じれったい! ややこしい!! けど幼馴染って超最高っ!!! 高校生男子・えーゆーの悩み。それは、二人の幼馴染「しお」と「あかり」が可愛すぎること! 向こうにその気はないのに、俺だけがオトナになった二人をエッチな目で見てるなんてバレたら…ハズすぎる! 一方、実は二人…",
       "tags": [
         {
-          "name": "百合"
+          "name": "恋爱"
+        },
+        {
+          "name": "校园"
         },
         {
           "name": "2026年1月"
         },
         {
+          "name": "后宫"
+        },
+        {
+          "name": "漫画改"
+        },
+        {
           "name": "TV"
-        },
-        {
-          "name": "战斗"
-        },
-        {
-          "name": "轻小说改"
-        },
-        {
-          "name": "猎奇"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/42/f9/555445_YBxml.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/42/f9/555445_YBxml.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/42/f9/555445_YBxml.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/c9/03/549654_I8IY6.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/c9/03/549654_I8IY6.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/c9/03/549654_I8IY6.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/42/f9/555445_YBxml.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/c9/03/549654_I8IY6.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
+      "title": "和青梅竹马之间不会有恋爱喜剧",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/42/f9/555445_YBxml.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/c9/03/549654_I8IY6.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
+      "title": "和青梅竹马之间不会有恋爱喜剧",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/42/f9/555445_YBxml.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/c9/03/549654_I8IY6.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "「凭你也想讨伐魔王？」被勇者小队逐出队伍，只好在王都自在过活",
+      "title": "和青梅竹马之间不会有恋爱喜剧",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-555445.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-549654.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
