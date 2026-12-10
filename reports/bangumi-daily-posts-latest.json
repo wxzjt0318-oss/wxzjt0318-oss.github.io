@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-08T22:13:41.108Z",
+  "generatedAt": "2026-12-10T01:17:45.965Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 467930,
+    "subject_id": 520642,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2025-07-05",
+    "updated_at": "2026-01-08",
     "subject": {
-      "id": 467930,
-      "name": "青春猪头少年不会梦到圣诞服女郎",
-      "name_cn": "青春猪头少年不会梦到圣诞服女郎",
-      "date": "2025-07-05",
-      "eps": 13,
-      "short_summary": "思春期症候群―― 不安定な精神状態によって引き起こされると噂の不思議現象。 高校時代に様々な思春期症候群を発症した少女たちに出会ってきた “梓川咲太”も大学生になった。 国民的人気女優であり、恋人の“桜島麻衣”と共に 金沢八景にある大学に進学した彼は、 校内で季節外れのミニスカサンタを見つけた。 驚いた。わたしのこと見えてるんだ。 どこかで聞いたような台詞。 思春期症候群をプレゼントしていると話すミニスカサンタは、咲太に告げる。 ……わたしはね、霧島透子って言うの ＳＮＳで流行する予知夢、正体不明のネットシンガー、ポルターガイスト、 謎めく現象と共に、心揺れる少女たちとの不可思議な物語が再び始まる。 思春期は終わらない―― [中文简介] 思春期症候群── 据说这是一种由不安定的精神状态引发的不可思议现象。 在高中时期与许多出现思春期症候群的少女们相遇的「梓川咲太」，如今也成为大学生了。咲太与国民级人气女演员、同时也是他的恋人的「樱岛麻衣」都考上了位于金泽八景的大学。他在校园内，发现了一名穿着不合时节的迷你裙圣诞女郎。 「真让人惊讶。原来你看得见我啊。」 她说出了这句似曾相识的台词。声称…",
+      "id": 520642,
+      "name": "厄里斯的圣杯",
+      "name_cn": "厄里斯的圣杯",
+      "date": "2026-01-08",
+      "eps": 12,
+      "short_summary": "不起眼的子爵千金康士坦丝·葛莱尔（康妮）除了诚实之外没有其他优点。这天，她被未婚夫的出轨对象设计陷害，顿时被逼入绝境。在主谋要给她定罪的时候，康妮向四周投去求助的目光——别说替她辩护的人了，就连知晓真相的人也都选择冷眼旁观。 然而就在这时，绝望的康妮耳畔突然传来了一声低语：「我来救你」。这声音的主人，竟是十年前被处刑的公爵千金，被称作「绝世恶女」的斯卡蕾特·卡斯蒂尔。 本不该相遇的二人，就此相逢。命运的齿轮开始转动。 随后，一场席卷整个贵族社会的巨大阴谋逐渐浮出水面——。 [简介原文] 誠実だけが取り柄の地味な子爵令嬢、コンスタンス・グレイルは、婚約者の浮気相手の策略に 嵌められてしまい窮地に立たされていた。 断罪が行われようとする最中、コニーは助けを求めて周りを見渡すも、 自身を庇う者はおろか真実を知る者にすら見放されてしまう。 しかし突然、絶望するコニーの耳元で「助けてあげる」とささやく声が....。 その声の主は、10年前に処刑された公爵令嬢で、稀代の悪女、スカーレット・カスティエルであった。 出会うはずのない2人。そして、回り始める歯車。 やがて、貴族社会を取り巻く巨大な陰謀が…",
       "tags": [
         {
-          "name": "恋爱"
+          "name": "2026年1月"
         },
         {
-          "name": "校园"
-        },
-        {
-          "name": "CloverWorks"
-        },
-        {
-          "name": "2025年7月"
+          "name": "TV"
         },
         {
           "name": "轻小说改"
         },
         {
-          "name": "青春猪头少年系列"
+          "name": "恶役"
+        },
+        {
+          "name": "悬疑"
+        },
+        {
+          "name": "苇PRODUCTION"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/d3/a3/467930_jH4s4.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/d3/a3/467930_jH4s4.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/d3/a3/467930_jH4s4.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/db/7c/520642_65rzc.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/db/7c/520642_65rzc.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/db/7c/520642_65rzc.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/d3/a3/467930_jH4s4.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/db/7c/520642_65rzc.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "青春猪头少年不会梦到圣诞服女郎",
+      "title": "厄里斯的圣杯",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/d3/a3/467930_jH4s4.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/db/7c/520642_65rzc.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "青春猪头少年不会梦到圣诞服女郎",
+      "title": "厄里斯的圣杯",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/d3/a3/467930_jH4s4.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/db/7c/520642_65rzc.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "青春猪头少年不会梦到圣诞服女郎",
+      "title": "厄里斯的圣杯",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-467930.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-520642.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
