@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"provider": "bangumi",
-	"fetchedAt": "2026-12-10T01:17:30.136Z",
+	"fetchedAt": "2026-12-11T04:04:09.999Z",
 	"accountRef": "1180323",
 	"items": [
 		{
@@ -18,7 +18,7 @@
 				"校园"
 			],
 			"progress": {
-				"watched": 5,
+				"watched": 6,
 				"total": 12
 			},
 			"cover": "https://lain.bgm.tv/r/800/pic/cover/l/39/84/634708_NnWAS.jpg",
@@ -29,7 +29,7 @@
 				"start": "2026-10-06",
 				"end": ""
 			},
-			"updatedAt": "2026-12-08T17:27:29.000Z",
+			"updatedAt": "2026-12-10T02:23:33.000Z",
 			"identity": {
 				"provider": "bangumi",
 				"subjectId": "634708"
@@ -137,8 +137,8 @@
 				"恋爱",
 				"2026年7月",
 				"校园",
-				"projectNo.9",
 				"TV",
+				"projectNo.9",
 				"轻小说改"
 			],
 			"progress": {
@@ -284,8 +284,8 @@
 			"year": "2026",
 			"genres": [
 				"后宫",
-				"2026年7月",
 				"异世界",
+				"2026年7月",
 				"轻小说改",
 				"TV",
 				"机战"
@@ -2294,7 +2294,7 @@
 				"2023年4月",
 				"奇幻",
 				"漫改",
-				"TV"
+				"漫画改"
 			],
 			"progress": {
 				"watched": 0,
@@ -2964,8 +2964,8 @@
 			"year": "2026",
 			"genres": [
 				"恋爱",
-				"2026年1月",
 				"偶像",
+				"2026年1月",
 				"J.C.STAFF",
 				"漫画改",
 				"TV"
@@ -3088,8 +3088,8 @@
 				"搞笑",
 				"WORKING",
 				"轻喜剧",
-				"A-1Pictures",
 				"2011年10月",
+				"A-1Pictures",
 				"TV"
 			],
 			"progress": {
@@ -10239,8 +10239,8 @@
 			"genres": [
 				"恋爱",
 				"2025年7月",
-				"漫画改",
 				"萝莉",
+				"漫画改",
 				"日常",
 				"TV"
 			],

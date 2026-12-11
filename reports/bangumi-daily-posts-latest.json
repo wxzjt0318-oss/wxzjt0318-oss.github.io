@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-10T01:17:45.965Z",
+  "generatedAt": "2026-12-11T04:04:42.662Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 520642,
+    "subject_id": 507078,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-01-08",
+    "updated_at": "2025-10-05",
     "subject": {
-      "id": 520642,
-      "name": "厄里斯的圣杯",
-      "name_cn": "厄里斯的圣杯",
-      "date": "2026-01-08",
+      "id": 507078,
+      "name": "人形机器人玛丽",
+      "name_cn": "人形机器人玛丽",
+      "date": "2025-10-05",
       "eps": 12,
-      "short_summary": "不起眼的子爵千金康士坦丝·葛莱尔（康妮）除了诚实之外没有其他优点。这天，她被未婚夫的出轨对象设计陷害，顿时被逼入绝境。在主谋要给她定罪的时候，康妮向四周投去求助的目光——别说替她辩护的人了，就连知晓真相的人也都选择冷眼旁观。 然而就在这时，绝望的康妮耳畔突然传来了一声低语：「我来救你」。这声音的主人，竟是十年前被处刑的公爵千金，被称作「绝世恶女」的斯卡蕾特·卡斯蒂尔。 本不该相遇的二人，就此相逢。命运的齿轮开始转动。 随后，一场席卷整个贵族社会的巨大阴谋逐渐浮出水面——。 [简介原文] 誠実だけが取り柄の地味な子爵令嬢、コンスタンス・グレイルは、婚約者の浮気相手の策略に 嵌められてしまい窮地に立たされていた。 断罪が行われようとする最中、コニーは助けを求めて周りを見渡すも、 自身を庇う者はおろか真実を知る者にすら見放されてしまう。 しかし突然、絶望するコニーの耳元で「助けてあげる」とささやく声が....。 その声の主は、10年前に処刑された公爵令嬢で、稀代の悪女、スカーレット・カスティエルであった。 出会うはずのない2人。そして、回り始める歯車。 やがて、貴族社会を取り巻く巨大な陰謀が…",
+      "short_summary": "曾经是天才格斗家的少女玛丽隐藏了自己作为人类的身份，成为了厌恶人类的大财阀公子亚瑟的宅邸里的「机械女仆」，但如果身份暴露就会立即被处刑！？ 作为「机械女仆」，玛丽发挥自己无表情的特点，全力履行职务，并奋力保护亚瑟免受暗杀者的袭击。然而，也面临着溺爱她的亚瑟发现她人类身份的危机，日复一日地惊险刺激、令人心跳不已！以谎言开始的主仆关系，最终发展成意想不到的爱情！？ [简介原文] 「ついに完成いたしました。機械人形ロボットメイドのマリーです」 元天才格闘家の少女・マリーは人間としての身分を隠し、人間嫌いの大財閥の御曹司・アーサーの屋敷に “機械人形ロボットメイド”として働くことになったが… ──正体がバレれば即処刑！？ “機械人形（ロボットメイド）”として、持ち前の無表情を活かして職務を全うし、アーサーの命を狙い襲い来る暗殺者から彼を守るため奮闘する。しかし、マリーを溺愛するアーサーに人間だとバレるピンチも訪れ、日々ヒヤヒヤ、ドキドキ！ ロボットのふりをするメイド×人間嫌いな御曹司 笑って泣けるハートフルラブコメディ開幕！ 嘘から始まる主従関係が、やがて思いがけない恋へと発展していく。",
       "tags": [
         {
-          "name": "2026年1月"
+          "name": "恋爱"
+        },
+        {
+          "name": "2025年10月"
+        },
+        {
+          "name": "漫画改"
         },
         {
           "name": "TV"
         },
         {
-          "name": "轻小说改"
+          "name": "喜剧"
         },
         {
-          "name": "恶役"
-        },
-        {
-          "name": "悬疑"
-        },
-        {
-          "name": "苇PRODUCTION"
+          "name": "搞笑"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/db/7c/520642_65rzc.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/db/7c/520642_65rzc.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/db/7c/520642_65rzc.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/6a/ba/507078_KITIj.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/6a/ba/507078_KITIj.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/6a/ba/507078_KITIj.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/db/7c/520642_65rzc.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/6a/ba/507078_KITIj.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "厄里斯的圣杯",
+      "title": "人形机器人玛丽",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/db/7c/520642_65rzc.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/6a/ba/507078_KITIj.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "厄里斯的圣杯",
+      "title": "人形机器人玛丽",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/db/7c/520642_65rzc.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/6a/ba/507078_KITIj.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "厄里斯的圣杯",
+      "title": "人形机器人玛丽",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-520642.md",
-  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
+  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-507078.md",
+  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
 }
