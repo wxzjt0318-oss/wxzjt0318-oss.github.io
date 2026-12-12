@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-12T03:58:21.606Z",
+  "generatedAt": "2026-12-12T20:06:47.117Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 461790,
+    "subject_id": 499656,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "1970-01-01",
+    "updated_at": "2025-07-09",
     "subject": {
-      "id": 461790,
-      "name": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
-      "name_cn": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
-      "date": "",
-      "eps": 0,
-      "short_summary": "ただの村人だったはずが、帝国の貴族の孫として生まれ変わったマテオは、大権力者である祖父ローレンスに溺愛される日々を送る。 強大な魔力を持っているマテオは、古代竜の卵を急速に孵化させると、エヴァと名付けたその竜を手懐けてしまう。 魔法の使い方を習えばすぐに応用して古代魔法を復活させ、誰も抜けない剣をあっさり抜くと魔力を吸わせて最強の剣を創り出す! そして出会った皇帝にも気に入られ、溺愛されるマテオだが、皇帝にはある秘密があり──? 賢い、強い、可愛い、さすが! すべてが肯定される最強貴族の溺愛ライフ、堂々開幕!",
+      "id": 499656,
+      "name": "转生为第七王子，随心所欲的魔法学习之路 第二季",
+      "name_cn": "转生为第七王子，随心所欲的魔法学习之路 第二季",
+      "date": "2025-07-09",
+      "eps": 12,
+      "short_summary": "魔術に大切なものは、“家柄”・“才能”・“努力”……。 魔術を深く愛しながらも、血筋と才能に恵まれずに非業の死を遂げた“凡人”の魔術師。 死の間際に「もっと魔術を極め、学びたかった」と念じた男が転生したのは、 強い魔術の血統を持つサル",
       "tags": [
-        {
-          "name": "TV"
-        },
-        {
-          "name": "小说改"
-        },
         {
           "name": "异世界"
         },
         {
-          "name": "日本"
+          "name": "2025年7月"
         },
         {
-          "name": "校园"
+          "name": "龙傲天"
         },
         {
-          "name": "后宫"
+          "name": "战斗"
+        },
+        {
+          "name": "奇幻"
+        },
+        {
+          "name": "TV"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/79/cf/461790_I0Jle.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/79/cf/461790_I0Jle.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/79/cf/461790_I0Jle.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/30/9e/499656_rpNoi.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/30/9e/499656_rpNoi.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/30/9e/499656_rpNoi.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/79/cf/461790_I0Jle.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/30/9e/499656_rpNoi.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
+      "title": "转生为第七王子，随心所欲的魔法学习之路 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/79/cf/461790_I0Jle.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/30/9e/499656_rpNoi.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
+      "title": "转生为第七王子，随心所欲的魔法学习之路 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/79/cf/461790_I0Jle.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/30/9e/499656_rpNoi.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
+      "title": "转生为第七王子，随心所欲的魔法学习之路 第二季",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-461790.md",
-  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
+  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-499656.md",
+  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
 }
