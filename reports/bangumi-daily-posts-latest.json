@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-11T04:04:42.662Z",
+  "generatedAt": "2026-12-12T03:58:21.606Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 507078,
+    "subject_id": 461790,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2025-10-05",
+    "updated_at": "1970-01-01",
     "subject": {
-      "id": 507078,
-      "name": "人形机器人玛丽",
-      "name_cn": "人形机器人玛丽",
-      "date": "2025-10-05",
-      "eps": 12,
-      "short_summary": "曾经是天才格斗家的少女玛丽隐藏了自己作为人类的身份，成为了厌恶人类的大财阀公子亚瑟的宅邸里的「机械女仆」，但如果身份暴露就会立即被处刑！？ 作为「机械女仆」，玛丽发挥自己无表情的特点，全力履行职务，并奋力保护亚瑟免受暗杀者的袭击。然而，也面临着溺爱她的亚瑟发现她人类身份的危机，日复一日地惊险刺激、令人心跳不已！以谎言开始的主仆关系，最终发展成意想不到的爱情！？ [简介原文] 「ついに完成いたしました。機械人形ロボットメイドのマリーです」 元天才格闘家の少女・マリーは人間としての身分を隠し、人間嫌いの大財閥の御曹司・アーサーの屋敷に “機械人形ロボットメイド”として働くことになったが… ──正体がバレれば即処刑！？ “機械人形（ロボットメイド）”として、持ち前の無表情を活かして職務を全うし、アーサーの命を狙い襲い来る暗殺者から彼を守るため奮闘する。しかし、マリーを溺愛するアーサーに人間だとバレるピンチも訪れ、日々ヒヤヒヤ、ドキドキ！ ロボットのふりをするメイド×人間嫌いな御曹司 笑って泣けるハートフルラブコメディ開幕！ 嘘から始まる主従関係が、やがて思いがけない恋へと発展していく。",
+      "id": 461790,
+      "name": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
+      "name_cn": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
+      "date": "",
+      "eps": 0,
+      "short_summary": "ただの村人だったはずが、帝国の貴族の孫として生まれ変わったマテオは、大権力者である祖父ローレンスに溺愛される日々を送る。 強大な魔力を持っているマテオは、古代竜の卵を急速に孵化させると、エヴァと名付けたその竜を手懐けてしまう。 魔法の使い方を習えばすぐに応用して古代魔法を復活させ、誰も抜けない剣をあっさり抜くと魔力を吸わせて最強の剣を創り出す! そして出会った皇帝にも気に入られ、溺愛されるマテオだが、皇帝にはある秘密があり──? 賢い、強い、可愛い、さすが! すべてが肯定される最強貴族の溺愛ライフ、堂々開幕!",
       "tags": [
-        {
-          "name": "恋爱"
-        },
-        {
-          "name": "2025年10月"
-        },
-        {
-          "name": "漫画改"
-        },
         {
           "name": "TV"
         },
         {
-          "name": "喜剧"
+          "name": "小说改"
         },
         {
-          "name": "搞笑"
+          "name": "异世界"
+        },
+        {
+          "name": "日本"
+        },
+        {
+          "name": "校园"
+        },
+        {
+          "name": "后宫"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/6a/ba/507078_KITIj.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/6a/ba/507078_KITIj.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/6a/ba/507078_KITIj.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/79/cf/461790_I0Jle.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/79/cf/461790_I0Jle.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/79/cf/461790_I0Jle.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/6a/ba/507078_KITIj.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/79/cf/461790_I0Jle.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "人形机器人玛丽",
+      "title": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/6a/ba/507078_KITIj.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/79/cf/461790_I0Jle.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "人形机器人玛丽",
+      "title": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/6a/ba/507078_KITIj.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/79/cf/461790_I0Jle.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "人形机器人玛丽",
+      "title": "没有得到回报的村民A，被贵族捡来溺爱，而实际上拥有传说级的神技能也觉醒了",
       "score": 80
     }
   ],
-  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-507078.md",
-  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-461790.md",
+  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
