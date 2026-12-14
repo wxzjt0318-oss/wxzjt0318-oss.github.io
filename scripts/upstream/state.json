@@ -1,7 +1,7 @@
 {
 	"repo": "https://github.com/LyraVoid/Shirone.git",
 	"branch": "main",
-	"lastSynced": "e49f67ab08b371ba8855c488862940fbc5fbdaf7",
+	"lastSynced": "c66f7e86bd5a0b71c2100ed2026f107c96e05d40",
 	"pathMap": {
 		".github/workflows/ci.yml": ".github/workflows/CI.yml"
 	},
