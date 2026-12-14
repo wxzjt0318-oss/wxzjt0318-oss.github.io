@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-12T20:06:47.117Z",
+  "generatedAt": "2026-12-14T02:21:02.775Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 499656,
+    "subject_id": 498791,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2025-07-09",
+    "updated_at": "2026-01-03",
     "subject": {
-      "id": 499656,
-      "name": "转生为第七王子，随心所欲的魔法学习之路 第二季",
-      "name_cn": "转生为第七王子，随心所欲的魔法学习之路 第二季",
-      "date": "2025-07-09",
-      "eps": 12,
-      "short_summary": "魔術に大切なものは、“家柄”・“才能”・“努力”……。 魔術を深く愛しながらも、血筋と才能に恵まれずに非業の死を遂げた“凡人”の魔術師。 死の間際に「もっと魔術を極め、学びたかった」と念じた男が転生したのは、 強い魔術の血統を持つサル",
+      "id": 498791,
+      "name": "现在多闻君是哪一面!?",
+      "name_cn": "现在多闻君是哪一面!?",
+      "date": "2026-01-03",
+      "eps": 13,
+      "short_summary": "为了供奉我推，攒钱攒到了我推家。 把人生全部奉献给「本命」的高中生木下歌夏，目前正全力应援大人气偶像团体F／ACE的成员──福原多闻。 每天勤奋投入追星应援活动的歌夏，有一天在做家事代行打工时，被派去的对象是……竟然是自己本命的家！？在那里与她见面的，是和舞台上性感＆狂野兼具、完美偶像形象完全相反，属于阴沉黑暗属性的低自尊多闻本人──！ 「对不起、真的很对不起、我是该死的大骗子……我本来就没有受到支持的价值……我是冒牌货……」 「蛤？你少瞧不起粉丝的爱了。多闻让我们的世界变成了乐园，他是帅死人的天才，古今无双！也就是神！就算你是自己的黑粉，我也不会因此屈服！！！（福原多闻，全肯定）」 在为本命的反差真面目动摇不已的同时，歌夏发现自己居然也会被这个阴沉版的多闻扑通心动…！？无论什么模样，多闻就是多闻！歌夏决定全力支持自我价值感极低的他！ 让你一边心花怒放、一边在地上打滚，注定「掉坑」无路可逃！人格超分裂×过于崭新的追星活动爱情喜剧，正式诞生！！！ [简介原文] 木下うたげは大人気アイドル・F/ACEの福原多聞くんを推している高校生。 ある日バイトで向かった先が、なんと多聞くんの家だった！…",
       "tags": [
         {
-          "name": "异世界"
+          "name": "恋爱"
         },
         {
-          "name": "2025年7月"
+          "name": "偶像"
         },
         {
-          "name": "龙傲天"
+          "name": "2026年1月"
         },
         {
-          "name": "战斗"
+          "name": "J.C.STAFF"
         },
         {
-          "name": "奇幻"
+          "name": "漫画改"
         },
         {
           "name": "TV"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/30/9e/499656_rpNoi.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/30/9e/499656_rpNoi.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/30/9e/499656_rpNoi.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/67/d6/498791_26Yp3.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/67/d6/498791_26Yp3.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/67/d6/498791_26Yp3.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/30/9e/499656_rpNoi.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/67/d6/498791_26Yp3.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "转生为第七王子，随心所欲的魔法学习之路 第二季",
+      "title": "现在多闻君是哪一面!?",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/30/9e/499656_rpNoi.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/67/d6/498791_26Yp3.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "转生为第七王子，随心所欲的魔法学习之路 第二季",
+      "title": "现在多闻君是哪一面!?",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/30/9e/499656_rpNoi.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/67/d6/498791_26Yp3.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "转生为第七王子，随心所欲的魔法学习之路 第二季",
+      "title": "现在多闻君是哪一面!?",
       "score": 80
     }
   ],
-  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-499656.md",
-  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-498791.md",
+  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
