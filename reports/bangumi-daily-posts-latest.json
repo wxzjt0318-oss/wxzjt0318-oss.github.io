@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-16T04:57:37.306Z",
+  "generatedAt": "2026-12-16T20:10:06.866Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 2585,
+    "subject_id": 515595,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2009-10-02",
+    "updated_at": "2026-02-27",
     "subject": {
-      "id": 2585,
-      "name": "某科学的超电磁炮",
-      "name_cn": "某科学的超电磁炮",
-      "date": "2009-10-02",
-      "eps": 24,
-      "short_summary": "故事发生在面积占据东京都的三分之一，居住着230万名人口且其中八成人口是学生的巨大都市“学园都市”。学园都市的所有学生均会接受超能力开发，借由药物、催眠术与通电刺激等方式取得超能力。能力者以范围和威力分为LV0至LV5。 主角御坂美琴是学园都市中仅七位LV5（超能力者）的其中一人，排行第三。她是拥有操纵电击能力的“电击使”，站在电击能力的顶峰，因而被称为“超电磁炮”。 本作不但通过美琴的视角来描绘学园都市的平常而不平凡的日常生活，也叙述了学园都市秘密进行非人道性质的实验，从而使大家对于本作及本篇《魔法禁书目录》的背景（世界观）的认识也慢慢变得清楚。",
+      "id": 515595,
+      "name": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
+      "name_cn": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
+      "date": "2026-02-27",
+      "eps": 1,
+      "short_summary": "【海渊国】是位于海底，奉水龙为守护神并加以崇拜的国家。那片土地，是过去与其他种族一同在地上生活的人们，为了追求和平之地而漂泊于世界，最终在追求安宁的尽头，水龙赐给他们的、一个没有纷争的王国。然而，这样的和平并未永远持续下去―― 。 长年为沉眠已久的水龙献上祈祷的巫女尤菈，在得知有人意图唤醒水龙，借此攻打地上后，她带着一族相传的「笛子」，前往地上寻求救兵。尤菈来到了【魔导王朝萨里昂】的天帝艾尔梅西亚所统治的度假岛。出现在那里的是刚结束【魔国联邦】开国祭，正享受着短暂假期时光的利姆路一行人。 利姆路等人接受了艾尔梅西亚的委托，为了拯救尤菈，动身前往【海渊国】。然而阴谋的漩涡早已在海底下悄悄形成……。 在水龙的觉醒，以及围绕在笛子之间的骚动尽头，隐藏在尤菈身上的「力量」真相终于揭晓。利姆路等人能否守护苍海远离威胁，重新取回和平呢――。 [简介原文] 水竜を守り神と崇める、海の底にある国【カイエン国】。その地は、かつて他の種族と地上で暮らしていた人々が平和な地を求めて世界を彷徨い、安寧を求めた末に水竜から与えられた、争いの無い王国。しかし、その平和が永遠に続くことはなかった――。 長き眠りにつ…",
       "tags": [
         {
-          "name": "J.C.STAFF"
+          "name": "剧场版"
         },
         {
-          "name": "炮姐"
+          "name": "异世界"
         },
         {
-          "name": "超电磁炮"
+          "name": "奇幻"
         },
         {
-          "name": "百合"
+          "name": "2026"
         },
         {
-          "name": "御坂美琴"
+          "name": "战斗"
         },
         {
-          "name": "2009年10月"
+          "name": "关于我转生变成史莱姆这档事"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/36/e7/2585_pn2eP.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/36/e7/2585_pn2eP.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/36/e7/2585_pn2eP.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/cc/84/515595_xP1P5.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/cc/84/515595_xP1P5.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/cc/84/515595_xP1P5.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/36/e7/2585_pn2eP.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/cc/84/515595_xP1P5.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "某科学的超电磁炮",
+      "title": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/36/e7/2585_pn2eP.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/cc/84/515595_xP1P5.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "某科学的超电磁炮",
+      "title": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/36/e7/2585_pn2eP.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/cc/84/515595_xP1P5.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "某科学的超电磁炮",
+      "title": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-2585.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-515595.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
