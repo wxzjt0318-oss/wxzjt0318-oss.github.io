@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-14T20:06:08.955Z",
+  "generatedAt": "2026-12-16T04:57:37.306Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 207195,
+    "subject_id": 2585,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2018-01-04",
+    "updated_at": "2009-10-02",
     "subject": {
-      "id": 207195,
-      "name": "摇曳露营△",
-      "name_cn": "摇曳露营△",
-      "date": "2018-01-04",
-      "eps": 12,
-      "short_summary": "这是，某个冬日的故事。 从静冈搬家到山梨的女高中生·抚子，为了观赏“在千圆纸币上都有图案的富士山”而骑着自行车来到本栖湖，但不巧天气是阴天。没能看到富士山，十分疲倦的抚子当场进入了梦乡。当她醒来的时候，时间已是深夜。在这初来乍到的地方，连回去的路都不知道。拯救了不安而害怕的抚子的是，一位爱好露营的女孩子·凛。为了让寒冷的身体取暖而点燃篝火的两人。噼啪噼啪的柴火爆音，沁入湖畔的静寂之中。围着篝火，一边啜着咖喱面一边对话的抚子和凛。终于，两人期盼已久的瞬间到来。 “看到了……富士山……” 抚子与凛，从这两人的相遇开始的户外系Girls Story。",
+      "id": 2585,
+      "name": "某科学的超电磁炮",
+      "name_cn": "某科学的超电磁炮",
+      "date": "2009-10-02",
+      "eps": 24,
+      "short_summary": "故事发生在面积占据东京都的三分之一，居住着230万名人口且其中八成人口是学生的巨大都市“学园都市”。学园都市的所有学生均会接受超能力开发，借由药物、催眠术与通电刺激等方式取得超能力。能力者以范围和威力分为LV0至LV5。 主角御坂美琴是学园都市中仅七位LV5（超能力者）的其中一人，排行第三。她是拥有操纵电击能力的“电击使”，站在电击能力的顶峰，因而被称为“超电磁炮”。 本作不但通过美琴的视角来描绘学园都市的平常而不平凡的日常生活，也叙述了学园都市秘密进行非人道性质的实验，从而使大家对于本作及本篇《魔法禁书目录》的背景（世界观）的认识也慢慢变得清楚。",
       "tags": [
         {
-          "name": "芳文社"
+          "name": "J.C.STAFF"
         },
         {
-          "name": "治愈"
+          "name": "炮姐"
+        },
+        {
+          "name": "超电磁炮"
         },
         {
           "name": "百合"
         },
         {
-          "name": "日常"
+          "name": "御坂美琴"
         },
         {
-          "name": "2018年1月"
-        },
-        {
-          "name": "漫画改"
+          "name": "2009年10月"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/18/bc/207195_2Cp3o.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/18/bc/207195_2Cp3o.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/18/bc/207195_2Cp3o.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/36/e7/2585_pn2eP.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/36/e7/2585_pn2eP.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/36/e7/2585_pn2eP.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/18/bc/207195_2Cp3o.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/36/e7/2585_pn2eP.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "摇曳露营△",
+      "title": "某科学的超电磁炮",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/18/bc/207195_2Cp3o.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/36/e7/2585_pn2eP.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "摇曳露营△",
+      "title": "某科学的超电磁炮",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/18/bc/207195_2Cp3o.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/36/e7/2585_pn2eP.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "摇曳露营△",
+      "title": "某科学的超电磁炮",
       "score": 80
     }
   ],
-  "outputPath": "I:\\wxzjt0318-oss.github.io-main\\src\\content\\posts\\bangumi-207195.md",
-  "statePath": "I:\\wxzjt0318-oss.github.io-main\\src\\data\\bangumi-posts-state.json"
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-2585.md",
+  "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
