@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-16T20:10:06.866Z",
+  "generatedAt": "2026-12-17T17:04:23.254Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 515595,
+    "subject_id": 393010,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-02-27",
+    "updated_at": "2026-10-07",
     "subject": {
-      "id": 515595,
-      "name": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
-      "name_cn": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
-      "date": "2026-02-27",
-      "eps": 1,
-      "short_summary": "【海渊国】是位于海底，奉水龙为守护神并加以崇拜的国家。那片土地，是过去与其他种族一同在地上生活的人们，为了追求和平之地而漂泊于世界，最终在追求安宁的尽头，水龙赐给他们的、一个没有纷争的王国。然而，这样的和平并未永远持续下去―― 。 长年为沉眠已久的水龙献上祈祷的巫女尤菈，在得知有人意图唤醒水龙，借此攻打地上后，她带着一族相传的「笛子」，前往地上寻求救兵。尤菈来到了【魔导王朝萨里昂】的天帝艾尔梅西亚所统治的度假岛。出现在那里的是刚结束【魔国联邦】开国祭，正享受着短暂假期时光的利姆路一行人。 利姆路等人接受了艾尔梅西亚的委托，为了拯救尤菈，动身前往【海渊国】。然而阴谋的漩涡早已在海底下悄悄形成……。 在水龙的觉醒，以及围绕在笛子之间的骚动尽头，隐藏在尤菈身上的「力量」真相终于揭晓。利姆路等人能否守护苍海远离威胁，重新取回和平呢――。 [简介原文] 水竜を守り神と崇める、海の底にある国【カイエン国】。その地は、かつて他の種族と地上で暮らしていた人々が平和な地を求めて世界を彷徨い、安寧を求めた末に水竜から与えられた、争いの無い王国。しかし、その平和が永遠に続くことはなかった――。 長き眠りにつ…",
+      "id": 393010,
+      "name": "侦探已经死了。 第二季",
+      "name_cn": "侦探已经死了。 第二季",
+      "date": "2026-10-07",
+      "eps": 13,
+      "short_summary": "「君、私の助手になってよ」 巻き込まれ体質の少年・君塚君彦は、上空一万メートルを飛ぶ飛行機の中、《世界の敵》と戦う《名探偵》の少女・シエスタの助手となった。それから二人は、三年にもわたって世界中を飛び回り、目も眩むような冒険劇を繰り広げ、そして激闘の果てに――死に別れた。 シエスタの死から一年。一人生き残ってしまった君塚の元に、依頼人を名乗る少女・夏凪渚が現れる。彼女の依頼を受けて再び助手となった君塚は、やがて《名探偵》の死の真相に辿り着いた――。 しかし、その真相に触れて、君塚たちは知っていく。完全無欠の名探偵が犯したミスを。《名探偵》の遺志を継ぐことの真の意味を。 探偵はもう、死んでいる。死の真相も明かされた。 でも、エピローグにはまだ早い",
       "tags": [
         {
-          "name": "剧场版"
+          "name": "2026年10月"
         },
         {
-          "name": "异世界"
+          "name": "轻小说改"
+        },
+        {
+          "name": "TV"
+        },
+        {
+          "name": "悬疑"
         },
         {
           "name": "奇幻"
         },
         {
-          "name": "2026"
-        },
-        {
-          "name": "战斗"
-        },
-        {
-          "name": "关于我转生变成史莱姆这档事"
+          "name": "Engi"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/cc/84/515595_xP1P5.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/cc/84/515595_xP1P5.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/cc/84/515595_xP1P5.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/65/61/393010_EIOi9.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/65/61/393010_EIOi9.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/65/61/393010_EIOi9.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/cc/84/515595_xP1P5.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/65/61/393010_EIOi9.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
+      "title": "侦探已经死了。 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/cc/84/515595_xP1P5.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/65/61/393010_EIOi9.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
+      "title": "侦探已经死了。 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/cc/84/515595_xP1P5.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/65/61/393010_EIOi9.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "剧场版 关于我转生变成史莱姆这档事 苍海之泪篇",
+      "title": "侦探已经死了。 第二季",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-515595.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-393010.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
