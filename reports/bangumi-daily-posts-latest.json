@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-18T16:40:10.952Z",
+  "generatedAt": "2026-12-20T15:57:23.545Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 554779,
+    "subject_id": 179949,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-10-03",
+    "updated_at": "2017-01-11",
     "subject": {
-      "id": 554779,
-      "name": "学生会也有洞！",
-      "name_cn": "学生会也有洞！",
-      "date": "2026-10-03",
-      "eps": 12,
-      "short_summary": "文学少年水之江梅理科成绩极差，面临留级危机，被迫加入学生会挽救学分。怎知藤成学园的学生会毫不正常，聚集了纯情闷骚的会长、毒舌学长、腹黑会计与不幸庶务等各路奇葩。在这些怪咖成员的环绕下，阿梅随即展开了一段充满青春骚动、爆笑且色彩缤纷的欢乐校园生活。 [简介原文] ここは町はずれにある進学校、私立藤成学園。高等部１年の水之江梅は文学賞などを多数受賞したりと国語の成績は抜群な一方、理系科目は進級に響くほど壊滅的。留年回避のため、内申点をあげるため生徒会の役員となることに。 しかし、彼が入った生徒会にはカリスマむっつり生徒会長・古都吹寿子、怖くて優しい清楚な会計・照井有栖。生意気可愛い男の子・尾鳥たん、小っちゃな捨て猫庶務・陸奥こまろと何やら変わった子たちが勢揃い！ そんなキュートでちぐはぐな面々が織り成す、ドタバタハートフル生徒会ラブ＆コメディ、はじまりです！",
+      "id": 179949,
+      "name": "小林家的龙女仆",
+      "name_cn": "小林家的龙女仆",
+      "date": "2017-01-11",
+      "eps": 14,
+      "short_summary": "在单身的辛苦OL小林身边突然出现的女仆装束的美少女托尔。 长着角和尾巴的她的身姿正是所谓的龙娘。 在醉酒的小林邀请下说要到家里去的托尔，鬼使神差地开始以小林家女仆的身份工作……！？ “女仆”+“龙”=“女仆龙”有着笨手笨脚的可爱之处！ 龙娘与人类之间基本上很温暖、偶尔有些黑暗的异种族间交流喜剧！！",
       "tags": [
         {
-          "name": "校园"
-        },
-        {
-          "name": "2026年10月"
-        },
-        {
-          "name": "喜剧"
-        },
-        {
-          "name": "漫画改"
+          "name": "京阿尼"
         },
         {
           "name": "日常"
         },
         {
           "name": "搞笑"
+        },
+        {
+          "name": "百合"
+        },
+        {
+          "name": "2017年1月"
+        },
+        {
+          "name": "漫画改"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/17/c7/554779_oPitO.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/17/c7/554779_oPitO.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/17/c7/554779_oPitO.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/e9/15/179949_c2j50.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/e9/15/179949_c2j50.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/e9/15/179949_c2j50.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/17/c7/554779_oPitO.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/e9/15/179949_c2j50.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "学生会也有洞！",
+      "title": "小林家的龙女仆",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/17/c7/554779_oPitO.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/e9/15/179949_c2j50.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "学生会也有洞！",
+      "title": "小林家的龙女仆",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/17/c7/554779_oPitO.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/e9/15/179949_c2j50.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "学生会也有洞！",
+      "title": "小林家的龙女仆",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-554779.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-179949.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
