@@ -1,28 +1,19 @@
 {
-  "generatedAt": "2026-12-21T20:04:13.275Z",
+  "generatedAt": "2026-12-22T17:51:25.400Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 543772,
+    "subject_id": 637123,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-01-10",
+    "updated_at": "1970-01-01",
     "subject": {
-      "id": 543772,
-      "name": "死亡账号",
-      "name_cn": "死亡账号",
-      "date": "2026-01-10",
-      "eps": 12,
-      "short_summary": "死者的SNS帐号会怎么样呢？那些留下未缘的亡者帐号，最终会化为数位幽灵──『化垢』，重新在现世现身。 为了替妹妹绯里筹措治疗费，缘城苍吏以炎上系实况主「青蓝苹果」的身份每天进行直播活动。然而，因某个契机觉醒了电能的缘城，被带往谣言不断的「弥电学园」。那是一所随着网路普及而诞生，专门培养能驱除数位化幽灵的新世代灵媒师的学园！ 燃烧、击碎、驱除──现代式除灵战斗正式开幕！ [简介原文] 死者のSNSアカウントってどうなると思う？ 未練を残した「亡者のアカウント」（デッドアカウント）は、やがてデジタルの幽霊――化け垢として現世へ蘇る……。 縁城蒼吏は、妹・緋里の治療費を稼ぐため、炎上系配信者『煽りんご』として日々配信活動をしていた。 しかし、とあるきっかけで電能に開眼した縁城は、怪しい噂の絶えない『弥電学園』へと連れられる。 そこはインターネットの普及と共にデジタル化してしまった幽霊を祓う、新時代の霊媒師を育てる学園だった！ 燃やして叩いて祓う、現代式除霊バトルアクション開幕！",
+      "id": 637123,
+      "name": "泛而不精的我被逐出了勇者队伍 第二季",
+      "name_cn": "泛而不精的我被逐出了勇者队伍 第二季",
+      "date": "",
+      "eps": 0,
+      "short_summary": "",
       "tags": [
-        {
-          "name": "2026年1月"
-        },
-        {
-          "name": "战斗"
-        },
-        {
-          "name": "漫画改"
-        },
         {
           "name": "奇幻"
         },
@@ -30,42 +21,51 @@
           "name": "TV"
         },
         {
-          "name": "SynergySP"
+          "name": "轻小说改"
+        },
+        {
+          "name": "战斗"
+        },
+        {
+          "name": "日本"
+        },
+        {
+          "name": "animationstudio42"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/86/7c/543772_Io88u.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/86/7c/543772_Io88u.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/86/7c/543772_Io88u.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/b9/c9/637123_psxW1.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/b9/c9/637123_psxW1.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/b9/c9/637123_psxW1.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/86/7c/543772_Io88u.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/b9/c9/637123_psxW1.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "死亡账号",
+      "title": "泛而不精的我被逐出了勇者队伍 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/86/7c/543772_Io88u.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/b9/c9/637123_psxW1.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "死亡账号",
+      "title": "泛而不精的我被逐出了勇者队伍 第二季",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/86/7c/543772_Io88u.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/b9/c9/637123_psxW1.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "死亡账号",
+      "title": "泛而不精的我被逐出了勇者队伍 第二季",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-543772.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-637123.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
