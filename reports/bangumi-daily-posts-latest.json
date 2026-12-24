@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-23T17:44:57.710Z",
+  "generatedAt": "2026-12-24T17:33:25.815Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 624085,
+    "subject_id": 537722,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-10-06",
+    "updated_at": "2026-04-07",
     "subject": {
-      "id": 624085,
-      "name": "乱世千金倪亚‧利斯顿转生为娇弱千金的弑神武人华丽无双录",
-      "name_cn": "乱世千金倪亚‧利斯顿转生为娇弱千金的弑神武人华丽无双录",
-      "date": "2026-10-06",
-      "eps": 25,
-      "short_summary": "「我曾希望在战斗中死去」 过去成功弑神的大英雄在临死之际，梦想着能遇见强大到足以杀死自己的对手。 然而，等待着他的却是转生为娇弱贵族千金的命运！？ 成为美丽娇弱的千金——倪亚·利斯顿的她，在这第二人生中依旧追求着强者，快乐地沉浸于战斗之中！ 甚至在魔法影像的艺人活动与学院生活方面也大闹四方！？ 这就是日后被称呼为「乱世千金」的最强大小姐创下的华丽战斗纪录。 [简介原文] 「どうせなら、戦って死にたかった」 かつて神殺しをも成し遂げた大英雄は、死の間際、自分を殺せるほど強い相手と出会うことを夢に見る。だが、待ち受けていたのは病弱な貴族令嬢への転生だった！？ 美しくも病弱な令嬢ニア・リストンとなった彼女は、第二の人生でも強者を求めて楽しく戦いに身を投じてゆく！さらに、魔法映像（マジックビジョン）のタレント活動でも学院生活でも大暴れ！？ これは、いずれ「凶乱令嬢」と呼ばれる最強お嬢様の華麗なる戦いの記録。",
+      "id": 537722,
+      "name": "复制品的我也会谈恋爱。",
+      "name_cn": "复制品的我也会谈恋爱。",
+      "date": "2026-04-07",
+      "eps": 13,
+      "short_summary": "爱川素直的替身，为了不引人注目而在日常中默默度日的「复制品」——小直。素直不想去的时候，就由小直代替她去学校；努力读书、努力运动也都是，一切都是为了帮助身为「本尊」的素直……明明应该是这样—— 然而某一天，小直坠入了爱河。 仅仅只是这样，小直的日常就变得鲜明起来。制服约会、秘密的约定、闪闪发亮的——只属于两人的特别时光。「至少现在，拜托就这样下去——」越是如此祈愿，直就越有更多无法坦率说出口的事。而素直也同样察觉到小直的改变，开始抱持焦躁…… 在滨海的小镇上展开的，甜蜜又带点不可思议的青春恋爱故事。 [简介原文] 愛川素直の身代わりとして、目立たないように日常をやり過ごす『レプリカ』のナオ。素直が行きたくないときは代わりに学校に行き、勉強や運動を頑張るのも、すべてはオリジナルである素直を助けるため……それなのに―― ある日、恋に落ちてしまう。 たったそれだけで、ナオの日常は鮮やかに変わってゆく。制服デートも、内緒の約束も、キラキラ輝く二人だけの特別な時間。今だけはどうかこのまま――そう願うほど、ナオは素直に言えないことが増えてゆく。素直もまた、変わってゆくナオを感じ、焦りを抱くようにな…",
       "tags": [
         {
-          "name": "2026年10月"
+          "name": "恋爱"
         },
         {
-          "name": "萝莉"
+          "name": "2026年4月"
         },
         {
-          "name": "奇幻"
-        },
-        {
-          "name": "TV"
+          "name": "校园"
         },
         {
           "name": "轻小说改"
         },
         {
-          "name": "异世界"
+          "name": "TV"
+        },
+        {
+          "name": "奇幻"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/c6/8d/624085_eee51.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/c6/8d/624085_eee51.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/c6/8d/624085_eee51.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/6a/a4/537722_4SIF6.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/6a/a4/537722_4SIF6.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/6a/a4/537722_4SIF6.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/c6/8d/624085_eee51.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/6a/a4/537722_4SIF6.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "乱世千金倪亚‧利斯顿转生为娇弱千金的弑神武人华丽无双录",
+      "title": "复制品的我也会谈恋爱。",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/c6/8d/624085_eee51.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/6a/a4/537722_4SIF6.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "乱世千金倪亚‧利斯顿转生为娇弱千金的弑神武人华丽无双录",
+      "title": "复制品的我也会谈恋爱。",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/c6/8d/624085_eee51.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/6a/a4/537722_4SIF6.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "乱世千金倪亚‧利斯顿转生为娇弱千金的弑神武人华丽无双录",
+      "title": "复制品的我也会谈恋爱。",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-624085.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-537722.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
