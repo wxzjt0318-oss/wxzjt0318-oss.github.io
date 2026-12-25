@@ -147,6 +147,7 @@ export const tr: Translation = {
 	[Key.timeline]: "Zaman Çizelgesi",
 	[Key.timelineBanner]:
 		"Büyüme yolculuğu, kilometre taşları ve unutulmaz anlar.",
+	[Key.timelineFeatured]: "Öne çıkan",
 	[Key.timelineCounts]: "dönüm noktası",
 	[Key.timelineCategories]: "Zaman çizelgesi kategorileri",
 	[Key.timelineNoResults]:
@@ -375,6 +376,7 @@ export const tr: Translation = {
 	[Key.texturePresetGeometric]: "Geometrik",
 	[Key.texturePresetSakura]: "Sakura Yaprakları",
 	[Key.textureOpacity]: "Doku Yoğunluğu",
+	[Key.textureScale]: "Desen boyutu",
 	[Key.layoutMode]: "Düzen",
 	[Key.layoutList]: "Liste",
 	[Key.layoutGrid]: "Izgara",
@@ -435,6 +437,9 @@ export const tr: Translation = {
 	[Key.navigationDrawer]: "Gezinme çekmecesi",
 	[Key.breadcrumb]: "Gezinme yolu",
 	[Key.displaySettings]: "Görünüm ayarları",
+	[Key.displayTabColor]: "Renk",
+	[Key.displayTabBackground]: "Arka plan",
+	[Key.displayTabLayout]: "Düzen",
 	[Key.searchPanel]: "Arama paneli",
 	[Key.lightDarkMode]: "Açık/koyu mod",
 	[Key.resetToDefault]: "Varsayılana sıfırla",

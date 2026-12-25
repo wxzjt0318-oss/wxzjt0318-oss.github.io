@@ -119,6 +119,7 @@ const defaultWallpaperMode = siteConfig.wallpaperMode.defaultMode;
 const textureOptions = resolveTextureOptions();
 const defaultTexturePreset = textureOptions.defaultPreset;
 const defaultTextureOpacity = textureOptions.defaultOpacity;
+const defaultTextureScale = 1;
 const textureEnabled = textureOptions.enable;
 const textureStylesheetHref = await getShellStylesheetHref("textures");
 const umamiOptions = resolveUmamiOptions(umamiConfig);
@@ -197,7 +198,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 			/>
 		))}
 
-		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, configHue, lightTheme, darkTheme, defaultWallpaperMode, defaultTexturePreset, defaultTextureOpacity, textureEnabled, schemeRestore}}>
+		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, configHue, lightTheme, darkTheme, defaultWallpaperMode, defaultTexturePreset, defaultTextureOpacity, defaultTextureScale, textureEnabled, schemeRestore}}>
 			const readPreference = (key) => {
 				try { return localStorage.getItem(key); } catch { return null; }
 			};
@@ -263,6 +264,11 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 				const textureOpacity = storedTextureOpacity ? parseFloat(storedTextureOpacity) : defaultTextureOpacity;
 				if (!isNaN(textureOpacity)) {
 					document.documentElement.style.setProperty('--texture-opacity', String(textureOpacity));
+				}
+				const storedTextureScale = readPreference('texture-scale');
+				const textureScale = storedTextureScale ? parseFloat(storedTextureScale) : defaultTextureScale;
+				if (!isNaN(textureScale) && textureScale >= 0.5 && textureScale <= 8) {
+					document.documentElement.style.setProperty('--texture-scale', String(textureScale));
 				}
 			}
 

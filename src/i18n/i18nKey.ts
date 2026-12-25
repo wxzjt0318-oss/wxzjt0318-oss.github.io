@@ -138,6 +138,7 @@ enum I18nKey {
 
 	timeline = "timeline",
 	timelineBanner = "timelineBanner",
+	timelineFeatured = "timelineFeatured",
 	timelineCounts = "timelineCounts",
 	timelineCategories = "timelineCategories",
 	timelineNoResults = "timelineNoResults",
@@ -315,6 +316,7 @@ enum I18nKey {
 	texturePresetGeometric = "texturePresetGeometric",
 	texturePresetSakura = "texturePresetSakura",
 	textureOpacity = "textureOpacity",
+	textureScale = "textureScale",
 
 	layoutMode = "layoutMode",
 	layoutList = "layoutList",
@@ -417,6 +419,9 @@ enum I18nKey {
 	navigationDrawer = "navigationDrawer",
 	breadcrumb = "breadcrumb",
 	displaySettings = "displaySettings",
+	displayTabColor = "displayTabColor",
+	displayTabBackground = "displayTabBackground",
+	displayTabLayout = "displayTabLayout",
 	searchPanel = "searchPanel",
 	lightDarkMode = "lightDarkMode",
 	resetToDefault = "resetToDefault",
