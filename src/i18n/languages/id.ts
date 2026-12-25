@@ -150,6 +150,7 @@ export const id: Translation = {
 	[Key.timeline]: "Linimasa",
 	[Key.timelineBanner]:
 		"Jejak pertumbuhan, tonggak pencapaian, dan momen berharga.",
+	[Key.timelineFeatured]: "Unggulan",
 	[Key.timelineCounts]: "peristiwa",
 	[Key.timelineCategories]: "Kategori linimasa",
 	[Key.timelineNoResults]: "Tidak ada peristiwa yang cocok dengan kategori ini",
@@ -380,6 +381,7 @@ export const id: Translation = {
 	[Key.texturePresetGeometric]: "Geometris",
 	[Key.texturePresetSakura]: "Kelopak sakura",
 	[Key.textureOpacity]: "Intensitas tekstur",
+	[Key.textureScale]: "Ukuran pola",
 	[Key.resetConfirmTitle]: "Atur ulang tema?",
 	[Key.resetConfirmMessage]:
 		"Hue, gaya warna, dan spesifikasi warna akan dikembalikan ke bawaan.",
@@ -438,6 +440,9 @@ export const id: Translation = {
 	[Key.navigationDrawer]: "Laci navigasi",
 	[Key.breadcrumb]: "Remah navigasi",
 	[Key.displaySettings]: "Pengaturan tampilan",
+	[Key.displayTabColor]: "Warna",
+	[Key.displayTabBackground]: "Latar",
+	[Key.displayTabLayout]: "Tata letak",
 	[Key.searchPanel]: "Panel pencarian",
 	[Key.lightDarkMode]: "Mode terang/gelap",
 	[Key.resetToDefault]: "Atur ulang ke bawaan",

@@ -7,6 +7,7 @@
  * 布局形态：番剧页独立偏好（localStorage `shirone:anime-layout-mode`，默认 grid 海报网格），
  * 不与博客文章列表偏好耦合；工具栏提供快速切换按钮，切类后逐卡 FLIP 平移。
  */
+import ToggleButton from "@components/atoms/action/ToggleButton.svelte";
 import Card from "@components/atoms/display/Card.svelte";
 import Icon from "@components/atoms/display/Icon.svelte";
 import TextField from "@components/atoms/input/TextField.svelte";
@@ -54,7 +55,6 @@ let page = $state(1);
 let mounted = $state(false);
 let toolsEl = $state<HTMLElement | null>(null);
 
-/** 布局形态：番剧页专属独立偏好，默认海报网格 (grid) */
 let listMode = $state<AnimeLayoutMode>("grid");
 let listEl = $state<HTMLElement | null>(null);
 
@@ -174,7 +174,6 @@ function readStoredLayoutMode(): AnimeLayoutMode {
 	return "grid";
 }
 
-/** 切布局：切类前记录卡片位置，下一帧逐卡 FLIP 平移（reduced-motion 跳变） */
 function switchLayoutMode(mode: AnimeLayoutMode) {
 	if (mode === listMode) return;
 	const cards = Array.from(
@@ -258,45 +257,43 @@ onMount(() => {
 						label={i18n(I18nKey.search)}
 						hideLabel
 						variant="outlined"
-						class="!rounded-(--shape-corner-l)"
+						class="anime-search-field"
 					>
 						<Icon slot="leading" icon="material-symbols:search-rounded" aria-hidden="true" />
+						<span slot="trailing" class="anime-section__search-trailing">
+							{#if query}
+								<button
+									type="button"
+									class="anime-section__search-clear m3-state-layer"
+									aria-label={i18n(I18nKey.clear)}
+									onclick={() => setQuery("")}
+								>
+									<Icon icon="material-symbols:close-rounded" aria-hidden="true" />
+								</button>
+							{/if}
+						</span>
 					</TextField>
-					{#if query}
-						<button
-							type="button"
-							class="anime-section__search-clear"
-							aria-label={i18n(I18nKey.clear)}
-							onclick={() => setQuery("")}
-						>
-							<Icon icon="material-symbols:close-rounded" aria-hidden="true" />
-						</button>
-					{/if}
 				</div>
 
 				<div class="anime-section__layout-switch" role="group" aria-label={i18n(I18nKey.layoutMode)}>
-					<button
-						type="button"
-						class="anime-section__layout-btn"
-						class:anime-section__layout-btn--active={listMode === "grid"}
-						aria-label={i18n(I18nKey.layoutGrid)}
-						title={i18n(I18nKey.layoutGrid)}
-						aria-pressed={listMode === "grid"}
+					<ToggleButton
+						controlled
+						checked={listMode === "grid"}
+						ariaLabel={i18n(I18nKey.layoutGrid)}
+						class="anime-section__layout-btn anime-section__layout-btn--first"
 						onclick={() => switchLayoutMode("grid")}
 					>
 						<Icon icon="material-symbols:grid-view-rounded" aria-hidden="true" />
-					</button>
-					<button
-						type="button"
-						class="anime-section__layout-btn"
-						class:anime-section__layout-btn--active={listMode === "list"}
-						aria-label={i18n(I18nKey.layoutList)}
-						title={i18n(I18nKey.layoutList)}
-						aria-pressed={listMode === "list"}
+					</ToggleButton>
+					<ToggleButton
+						controlled
+						checked={listMode === "list"}
+						ariaLabel={i18n(I18nKey.layoutList)}
+						class="anime-section__layout-btn anime-section__layout-btn--last"
 						onclick={() => switchLayoutMode("list")}
 					>
 						<Icon icon="material-symbols:view-list-rounded" aria-hidden="true" />
-					</button>
+					</ToggleButton>
 				</div>
 			</div>
 
@@ -356,13 +353,14 @@ onMount(() => {
 		{/if}
 	{:else}
 		<div class="anime-section__empty">
-			{#if animes.length === 0}
-				<Icon icon="material-symbols:tv-off-outline-rounded" aria-hidden="true" />
-				<span>{i18n(I18nKey.animeSyncEmpty)}</span>
-			{:else}
-				<Icon icon="material-symbols:search-off-outline-rounded" aria-hidden="true" />
-				<span>{i18n(I18nKey.animeNoResults)}</span>
-			{/if}
+			<span class="anime-section__empty-icon" aria-hidden="true">
+				{#if animes.length === 0}
+					<Icon icon="material-symbols:tv-off-outline-rounded" aria-hidden="true" />
+				{:else}
+					<Icon icon="material-symbols:search-off-outline-rounded" aria-hidden="true" />
+				{/if}
+			</span>
+			<span>{animes.length === 0 ? i18n(I18nKey.animeSyncEmpty) : i18n(I18nKey.animeNoResults)}</span>
 		</div>
 	{/if}
 	{#if totalPages > 1}
@@ -375,17 +373,11 @@ onMount(() => {
 <style lang="stylus">
 @import "../../styles/breakpoints.styl"
 
-.anime-section
-	display: block
-
+:global(.anime-section.m3-card)
 	@media (max-width: bp-sm - 1px)
-		/* 卡片容器（Card 原子根）移动端收窄内边距 */
-		padding: 1rem 0.75rem
+		padding: var(--m3e-space-4) var(--m3e-space-3)
 
-		.anime-list--grid, .anime-list--list
-			padding-top: 1rem
-			gap: 0.625rem
-
+.anime-section
 	/* 统计条：总数 / 平均评分 / 数据更新时间（气泡样式与 games 页统计条一致，见页面层 Tailwind 类） */
 	&__stats
 		display: grid
@@ -393,54 +385,60 @@ onMount(() => {
 	&__tools
 		display: flex
 		flex-direction: column
-		gap: 0.875rem
-		padding-bottom: 1.25rem
+		gap: var(--m3e-space-3)
+		padding-bottom: var(--m3e-space-5)
 		border-bottom: 1px solid var(--outline-variant)
+		outline: none
 
 	&__search-row
 		display: flex
 		align-items: center
-		gap: 0.625rem
+		gap: var(--m3e-space-3)
 		width: 100%
 
 	&__search
-		position: relative
 		flex: 1
 		min-width: 0
 		max-width: 32rem
 
-		:global(.m3-text-field)
+		:global(.anime-search-field)
 			width: 100%
+			border-radius: var(--shape-corner-l)
+
+		:global(.anime-search-field input[type="search"]::-webkit-search-cancel-button)
+			-webkit-appearance: none
+			appearance: none
+
+	&__search-trailing
+		display: flex
+		align-items: center
+		&:empty
+			display: none
 
 	&__search-clear
-		position: absolute
-		right: 0.5rem
-		top: 50%
-		transform: translateY(-50%)
 		display: inline-flex
 		flex-shrink: 0
 		align-items: center
 		justify-content: center
-		width: 1.75rem
-		height: 1.75rem
-		padding: 0.25rem
+		width: 2rem
+		height: 2rem
+		margin-right: -0.5rem
+		padding: 0
 		border: none
-		background: none
+		background: transparent
 		color: var(--on-surface-variant)
 		cursor: pointer
 		border-radius: var(--shape-corner-full)
 		> :global(svg)
 			width: 1.25rem
 			height: 1.25rem
-		&:hover
-			background: unquote("color-mix(in oklab, var(--on-surface-variant) 8%, transparent)")
 
 	&__filter-row
 		display: flex
 		flex-wrap: wrap
 		align-items: center
 		justify-content: space-between
-		gap: 0.75rem
+		gap: var(--m3e-space-3)
 		width: 100%
 
 	&__chips
@@ -465,39 +463,25 @@ onMount(() => {
 		display: inline-flex
 		flex-shrink: 0
 		align-items: center
-		padding: 0.125rem
-		border-radius: var(--shape-corner-m)
-		background: var(--surface-container-high)
-		border: 1px solid var(--outline-variant)
+		gap: 2px
 
-	&__layout-btn
-		display: inline-flex
-		align-items: center
-		justify-content: center
-		width: 2.125rem
-		height: 2.125rem
-		border: none
-		border-radius: var(--shape-corner-s)
-		background: transparent
-		color: var(--on-surface-variant)
-		cursor: pointer
-		transition:
-			background-color var(--m3e-duration-short) var(--m3e-easing-standard),
-			color var(--m3e-duration-short) var(--m3e-easing-standard)
-		> :global(svg)
-			width: 1.25rem
-			height: 1.25rem
+		:global(.anime-section__layout-btn)
+			width: 2.75rem
+			min-height: 2.75rem
+			padding: 0
+			border-radius: var(--shape-corner-full)
+			background: var(--surface-container-highest)
+			color: var(--on-surface-variant)
 
-		&:hover
-			color: var(--on-surface)
-			background: unquote("color-mix(in oklab, var(--on-surface) 8%, transparent)")
+		:global(.anime-section__layout-btn.m3-toggle-button--checked)
+			background: var(--primary)
+			color: var(--on-primary)
 
-		&--active
-			background: var(--primary-container)
-			color: var(--on-primary-container)
-			&:hover
-				background: var(--primary-container)
-				color: var(--on-primary-container)
+		:global(.anime-section__layout-btn--first:not(.m3-toggle-button--checked))
+			border-radius: var(--shape-corner-full) var(--shape-corner-m) var(--shape-corner-m) var(--shape-corner-full)
+
+		:global(.anime-section__layout-btn--last:not(.m3-toggle-button--checked))
+			border-radius: var(--shape-corner-m) var(--shape-corner-full) var(--shape-corner-full) var(--shape-corner-m)
 
 	&__pagination
 		margin-top: var(--m3e-space-6)
@@ -508,15 +492,32 @@ onMount(() => {
 		flex-direction: column
 		align-items: center
 		justify-content: center
-		gap: 0.875rem
+		gap: var(--m3e-space-4)
 		min-height: 12rem
-		padding-top: 1.5rem
+		padding-top: var(--m3e-space-6)
 		color: var(--on-surface-variant)
 		font: var(--m3e-type-body-large)
+
+	&__empty-icon
+		display: inline-flex
+		align-items: center
+		justify-content: center
+		width: 4.5rem
+		height: 4.5rem
+		border-radius: var(--shape-corner-xl)
+		background: var(--surface-container-high)
+		color: var(--on-surface-variant)
 		> :global(svg)
-			width: 2.75rem
-			height: 2.75rem
-			color: var(--outline)
+			width: 2.25rem
+			height: 2.25rem
+
+.anime-list--grid, .anime-list--list
+	padding-top: var(--m3e-space-5)
+	gap: var(--m3e-space-4)
+
+	@media (max-width: bp-sm - 1px)
+		gap: var(--m3e-space-3)
+
 
 /* 状态筛选按钮：对齐游戏页 .filter-tag（实心选中态 + 彩色计数徽章）。
    必须写成样式块顶层的单类/复合类选择器：Svelte 会把后代组合选择器误判为 unused 并剔除。 */
@@ -557,35 +558,30 @@ onMount(() => {
 /* 海报网格（grid）：手机 2 列、平板 3 列、电脑端精准 4 列，紧凑美观 */
 .anime-list--grid
 	display: grid
-	grid-template-columns: repeat(2, 1fr)
-	gap: 0.875rem
-	padding-top: 1.25rem
+	grid-template-columns: repeat(2, minmax(0, 1fr))
 
-	@media (min-width: 32rem)
-		grid-template-columns: repeat(3, 1fr)
-		gap: 0.875rem
+	@media (min-width: bp-sm)
+		grid-template-columns: repeat(3, minmax(0, 1fr))
 
-	@media (min-width: bp-md)
-		grid-template-columns: repeat(4, 1fr)
-		gap: 1rem
+	@media (min-width: bp-lg)
+		grid-template-columns: repeat(4, minmax(0, 1fr))
 
-/* 横向列表（list）：单列，超宽视口双列；卡片横排（封面固定宽 + 正文铺开）。
-   跨组件边界覆盖卡片内部类，统一走 :global（容器级驱动，规则集中在布局拥有方）。 */
 .anime-list--list
 	display: grid
 	grid-template-columns: 1fr
-	gap: 1rem
-	padding-top: 1.25rem
 
 	@media (min-width: 88rem)
-		grid-template-columns: repeat(2, 1fr)
+		grid-template-columns: repeat(2, minmax(0, 1fr))
 
 	:global(.anime-card)
 		flex-direction: row
+		border-radius: var(--shape-corner-l)
 
 	:global(.anime-card__cover)
 		width: 8.5rem
 		flex-shrink: 0
+		border-radius: var(--shape-corner-m)
+		margin: var(--m3e-space-2) 0 var(--m3e-space-2) var(--m3e-space-2)
 
 		@media (min-width: 48rem)
 			width: 11rem
@@ -593,10 +589,9 @@ onMount(() => {
 	:global(.anime-card__body)
 		flex: 1
 		min-width: 0
-		padding: 1.125rem 1.25rem
+		padding: var(--m3e-space-4)
 		justify-content: space-between
 
 	:global(.anime-card__desc)
 		-webkit-line-clamp: 3
-
 </style>
