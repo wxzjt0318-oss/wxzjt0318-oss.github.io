@@ -82,6 +82,51 @@
               "type": {
                 "type": "string",
                 "enum": [
+                  "reading"
+                ]
+              },
+              "enable": {
+                "type": "boolean"
+              },
+              "devices": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "mobile"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "tablet"
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "enum": [
+                            "desktop"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
                   "top"
                 ]
               },

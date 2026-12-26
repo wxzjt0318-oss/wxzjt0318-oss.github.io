@@ -60,8 +60,16 @@ export interface FabHomeConfig extends BaseFabItemConfig {
 	onlySubPages?: boolean;
 }
 
+/** 沉浸阅读入口只在文章页展示。单独定义以让配置 Schema 生成器保留判别类型。 */
+export interface FabReadingConfig {
+	type: "reading";
+	enable: boolean;
+	devices?: FabDeviceTarget[];
+}
+
 /** 判别联合类型：FAB 项配置集 */
 export type FabItemConfig =
+	| FabReadingConfig
 	| FabTopConfig
 	| FabTocConfig
 	| FabCommentConfig

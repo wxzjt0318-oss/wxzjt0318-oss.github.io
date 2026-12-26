@@ -172,6 +172,7 @@ enum I18nKey {
 	postEncryptedBadge = "postEncryptedBadge",
 	postRssEncryptedNotice = "postRssEncryptedNotice",
 
+	imageFailed = "imageFailed",
 	imageViewer = "imageViewer",
 	openImage = "openImage",
 	previousImage = "previousImage",
@@ -239,6 +240,7 @@ enum I18nKey {
 	profileStatsVisits = "profileStatsVisits",
 
 	calendar = "calendar",
+	calendarOverview = "calendarOverview",
 	calendarBackToday = "calendarBackToday",
 	calendarPrevMonth = "calendarPrevMonth",
 	calendarNextMonth = "calendarNextMonth",
@@ -359,12 +361,17 @@ enum I18nKey {
 
 	shareArticle = "shareArticle",
 	shareArticleDescription = "shareArticleDescription",
+	sharePoster = "sharePoster",
+	nativeShareFailed = "nativeShareFailed",
 	generateSharePoster = "generateSharePoster",
 	generatingSharePoster = "generatingSharePoster",
 	sharePosterPreviewAlt = "sharePosterPreviewAlt",
 	downloadSharePoster = "downloadSharePoster",
 	sharePosterFailed = "sharePosterFailed",
 	retry = "retry",
+	readingMode = "readingMode",
+	exitReading = "exitReading",
+	wideReading = "wideReading",
 	backToTop = "backToTop",
 	backToComment = "backToComment",
 	backToHome = "backToHome",
