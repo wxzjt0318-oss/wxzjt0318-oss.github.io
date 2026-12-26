@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-24T17:33:25.815Z",
+  "generatedAt": "2026-12-26T16:47:11.736Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 537722,
+    "subject_id": 183878,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-04-07",
+    "updated_at": "2018-01-10",
     "subject": {
-      "id": 537722,
-      "name": "复制品的我也会谈恋爱。",
-      "name_cn": "复制品的我也会谈恋爱。",
-      "date": "2026-04-07",
+      "id": 183878,
+      "name": "紫罗兰永恒花园",
+      "name_cn": "紫罗兰永恒花园",
+      "date": "2018-01-10",
       "eps": 13,
-      "short_summary": "爱川素直的替身，为了不引人注目而在日常中默默度日的「复制品」——小直。素直不想去的时候，就由小直代替她去学校；努力读书、努力运动也都是，一切都是为了帮助身为「本尊」的素直……明明应该是这样—— 然而某一天，小直坠入了爱河。 仅仅只是这样，小直的日常就变得鲜明起来。制服约会、秘密的约定、闪闪发亮的——只属于两人的特别时光。「至少现在，拜托就这样下去——」越是如此祈愿，直就越有更多无法坦率说出口的事。而素直也同样察觉到小直的改变，开始抱持焦躁…… 在滨海的小镇上展开的，甜蜜又带点不可思议的青春恋爱故事。 [简介原文] 愛川素直の身代わりとして、目立たないように日常をやり過ごす『レプリカ』のナオ。素直が行きたくないときは代わりに学校に行き、勉強や運動を頑張るのも、すべてはオリジナルである素直を助けるため……それなのに―― ある日、恋に落ちてしまう。 たったそれだけで、ナオの日常は鮮やかに変わってゆく。制服デートも、内緒の約束も、キラキラ輝く二人だけの特別な時間。今だけはどうかこのまま――そう願うほど、ナオは素直に言えないことが増えてゆく。素直もまた、変わってゆくナオを感じ、焦りを抱くようにな…",
+      "short_summary": "某个大陆的、某个时代。 大陆南北分割的战争结束了，世界逐渐走向了和平。 在战争中、作为军人而战斗的薇尔莉特·伊芙加登离开了军队，来到了大港口城市。怀抱着战场上一个对她而言比谁都重要的人告诉了她“某个话语”――。 街道上人群踊跃，有轨电车在排列着煤气灯的马路上穿梭着。薇尔莉特在街道上找到了“代写书信”的工作。那是根据委托人的想法来组织出相应语言的工作。 她直面着委托人、触碰着委托人内心深处的坦率感情。与此同时，薇尔莉特在记录书信时，那一天所告知的那句话的意思也逐渐接近了。",
       "tags": [
         {
-          "name": "恋爱"
-        },
-        {
-          "name": "2026年4月"
-        },
-        {
-          "name": "校园"
+          "name": "京阿尼"
         },
         {
           "name": "轻小说改"
         },
         {
-          "name": "TV"
+          "name": "紫罗兰永恒花园"
         },
         {
-          "name": "奇幻"
+          "name": "治愈"
+        },
+        {
+          "name": "2018年1月"
+        },
+        {
+          "name": "TV"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/6a/a4/537722_4SIF6.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/6a/a4/537722_4SIF6.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/6a/a4/537722_4SIF6.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/1e/e2/183878_Fef1o.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/1e/e2/183878_Fef1o.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/1e/e2/183878_Fef1o.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/6a/a4/537722_4SIF6.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/1e/e2/183878_Fef1o.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "复制品的我也会谈恋爱。",
+      "title": "紫罗兰永恒花园",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/6a/a4/537722_4SIF6.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/1e/e2/183878_Fef1o.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "复制品的我也会谈恋爱。",
+      "title": "紫罗兰永恒花园",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/6a/a4/537722_4SIF6.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/1e/e2/183878_Fef1o.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "复制品的我也会谈恋爱。",
+      "title": "紫罗兰永恒花园",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-537722.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-183878.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
