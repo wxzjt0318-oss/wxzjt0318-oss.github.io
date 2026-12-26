@@ -174,6 +174,7 @@ export const zh_CN: Translation = {
 	[Key.postRssEncryptedNotice]:
 		"本文已加密保护，请访问博客网站输入密码阅读全文。",
 
+	[Key.imageFailed]: "图片加载失败",
 	[Key.imageViewer]: "图片查看器",
 	[Key.openImage]: "打开图片",
 	[Key.previousImage]: "上一张",
@@ -241,6 +242,7 @@ export const zh_CN: Translation = {
 	[Key.profileStatsVisits]: "访问次数",
 
 	[Key.calendar]: "日历",
+	[Key.calendarOverview]: "年度发文概览",
 	[Key.calendarBackToday]: "回到今天",
 	[Key.calendarPrevMonth]: "上一月",
 	[Key.calendarNextMonth]: "下一月",
@@ -334,12 +336,17 @@ export const zh_CN: Translation = {
 
 	[Key.shareArticle]: "分享文章",
 	[Key.shareArticleDescription]: "生成精美分享图或复制链接，与更多人分享本文。",
+	[Key.sharePoster]: "分享海报",
+	[Key.nativeShareFailed]: "分享失败，请尝试复制链接。",
 	[Key.generateSharePoster]: "生成分享海报",
 	[Key.generatingSharePoster]: "正在生成分享图...",
 	[Key.sharePosterPreviewAlt]: "文章《{title}》的分享海报预览",
 	[Key.downloadSharePoster]: "下载分享图",
 	[Key.sharePosterFailed]: "分享图生成失败，请重试",
 	[Key.retry]: "重试",
+	[Key.readingMode]: "沉浸式阅读",
+	[Key.exitReading]: "退出沉浸式阅读",
+	[Key.wideReading]: "加宽正文",
 	[Key.backToTop]: "返回顶部",
 	[Key.backToComment]: "直达评论",
 	[Key.notFound]: "404",

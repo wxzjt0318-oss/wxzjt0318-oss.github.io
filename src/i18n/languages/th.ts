@@ -172,6 +172,7 @@ export const th: Translation = {
 	[Key.postEncryptedBadge]: "เข้ารหัสแล้ว",
 	[Key.postRssEncryptedNotice]: "บทความนี้ถูกเข้ารหัส กรุณาเข้าสู่เว็บไซต์เพื่อกรอกรหัสผ่าน",
 
+	[Key.imageFailed]: "โหลดรูปภาพไม่สำเร็จ",
 	[Key.imageViewer]: "ตัวดูรูปภาพ",
 	[Key.openImage]: "เปิดรูปภาพ",
 	[Key.previousImage]: "รูปก่อนหน้า",
@@ -240,6 +241,7 @@ export const th: Translation = {
 	[Key.profileStatsVisits]: "การเข้าชม",
 
 	[Key.calendar]: "ปฏิทิน",
+	[Key.calendarOverview]: "ภาพรวมรายปี",
 	[Key.calendarBackToday]: "กลับไปวันนี้",
 	[Key.calendarPrevMonth]: "เดือนก่อน",
 	[Key.calendarNextMonth]: "เดือนถัดไป",
@@ -333,12 +335,17 @@ export const th: Translation = {
 
 	[Key.shareArticle]: "แชร์บทความ",
 	[Key.shareArticleDescription]: "สร้างรูปภาพแชร์หรือคัดลอกลิงก์เพื่อส่งต่อบทความนี้",
+	[Key.sharePoster]: "โปสเตอร์",
+	[Key.nativeShareFailed]: "แชร์ไม่สำเร็จ ลองคัดลอกลิงก์",
 	[Key.generateSharePoster]: "สร้างรูปภาพแชร์",
 	[Key.generatingSharePoster]: "กำลังสร้างรูปภาพแชร์...",
 	[Key.sharePosterPreviewAlt]: "ตัวอย่างรูปภาพแชร์สำหรับ {title}",
 	[Key.downloadSharePoster]: "ดาวน์โหลดรูปภาพ",
 	[Key.sharePosterFailed]: "สร้างรูปภาพแชร์ไม่สำเร็จ โปรดลองอีกครั้ง",
 	[Key.retry]: "ลองอีกครั้ง",
+	[Key.readingMode]: "โหมดอ่านแบบเต็มสมาธิ",
+	[Key.exitReading]: "ออกจากโหมดอ่านแบบเต็มสมาธิ",
+	[Key.wideReading]: "ขยายความกว้างของเนื้อหา",
 	[Key.backToTop]: "กลับไปด้านบน",
 	[Key.backToComment]: "ไปยังความคิดเห็น",
 	[Key.notFound]: "404",

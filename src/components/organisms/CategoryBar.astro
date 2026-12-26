@@ -109,6 +109,10 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 	.category-marquee
 		overflow: hidden
 
+	.category-marquee:not(.category-marquee--animate)
+		overflow-x: auto
+		scrollbar-width: none
+
 	.category-marquee__track
 		width: max-content
 		will-change: transform
@@ -170,6 +174,14 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 	}
 
 	setupCategoryMarquee();
+	const marquee = document.querySelector<HTMLElement>("[data-category-marquee]");
+	marquee?.addEventListener("wheel", (event) => {
+		if (marquee.classList.contains("category-marquee--animate") || event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY || !event.cancelable || marquee.scrollWidth <= marquee.clientWidth) return;
+		const before = marquee.scrollLeft;
+		const unit = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? marquee.clientWidth : event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
+		marquee.scrollLeft += event.deltaY * unit;
+		if (marquee.scrollLeft !== before) event.preventDefault();
+	}, { passive: false });
 </script>
 
 <script>
@@ -211,25 +223,29 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 
 		const pills = bar.querySelectorAll<HTMLAnchorElement>("a.m3-chip");
 		pills.forEach((pill) => {
-			const href = pill.getAttribute("href") || "";
-			const normalizedHref = href.replace(/\/+$/, "") || "/";
-			const isActive =
-				active === ""
-					? false
-					: active === "__home__"
-					? normalizedHref === "/"
-					: active === "__archive__"
-						? href.includes("/archive/") && !href.includes("category=") && !href.includes("tag=")
-						: href.includes(`category=${encodeURIComponent(categoryParam!)}`);
+			const target = new URL(pill.href);
+			const normalizedHref = target.pathname.replace(/\/+$/, "") || "/";
+			const name = target.searchParams.get("category");
+			const isActive = active === "__home__"
+				? normalizedHref === "/" && !name
+				: active === "__archive__"
+					? normalizedHref === "/archive" && !name && !target.searchParams.has("tag")
+					: Boolean(categoryParam && name === categoryParam);
 			pill.classList.toggle("m3-chip--selected", isActive);
-
-			// 文章页所属分类弱高亮（primary-container 次级语义）
-			const isSoft =
-				!isActive &&
-				softCategory !== "" &&
-				href.includes(`category=${encodeURIComponent(softCategory)}`);
-			pill.classList.toggle("m3-chip--soft", isSoft);
+			pill.classList.toggle("m3-chip--soft", Boolean(!isActive && softCategory && name === softCategory));
+			if (isActive && !pill.closest('[aria-hidden="true"]')) pill.setAttribute("aria-current", "page");
+			else pill.removeAttribute("aria-current");
 		});
+		const marquee = bar.querySelector<HTMLElement>("[data-category-marquee]");
+		if (marquee && !marquee.classList.contains("category-marquee--animate")) {
+			const activePill = marquee.querySelector<HTMLElement>(".m3-chip--selected, .m3-chip--soft");
+			if (activePill) {
+				const item = activePill.getBoundingClientRect();
+				const bounds = marquee.getBoundingClientRect();
+				if (item.left < bounds.left) marquee.scrollLeft += item.left - bounds.left;
+				else if (item.right > bounds.right) marquee.scrollLeft += item.right - bounds.right;
+			}
+		}
 	}
 
 	syncCategoryBar();

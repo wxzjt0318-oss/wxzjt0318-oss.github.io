@@ -184,6 +184,7 @@ export const tr: Translation = {
 	[Key.postRssEncryptedNotice]:
 		"Bu yazı şifrelidir. Tamamını okumak için lütfen siteyi ziyaret edin.",
 
+	[Key.imageFailed]: "Görsel yüklenemedi",
 	[Key.imageViewer]: "Görsel görüntüleyici",
 	[Key.openImage]: "Görseli aç",
 	[Key.previousImage]: "Önceki görsel",
@@ -252,6 +253,7 @@ export const tr: Translation = {
 	[Key.profileStatsVisits]: "Ziyaret",
 
 	[Key.calendar]: "Takvim",
+	[Key.calendarOverview]: "Yıllık görünüm",
 	[Key.calendarBackToday]: "Bugüne dön",
 	[Key.calendarPrevMonth]: "Önceki ay",
 	[Key.calendarNextMonth]: "Sonraki ay",
@@ -347,6 +349,8 @@ export const tr: Translation = {
 	[Key.shareArticle]: "Makaleyi Paylaş",
 	[Key.shareArticleDescription]:
 		"Paylaşım görseli oluşturun veya bağlantıyı kopyalayın.",
+	[Key.sharePoster]: "Afiş",
+	[Key.nativeShareFailed]: "Paylaşılamadı. Bağlantıyı kopyalamayı deneyin.",
 	[Key.generateSharePoster]: "Paylaşım Görseli Oluştur",
 	[Key.generatingSharePoster]: "Paylaşım görseli oluşturuluyor...",
 	[Key.sharePosterPreviewAlt]: "{title} için paylaşım görseli önizlemesi",
@@ -354,6 +358,9 @@ export const tr: Translation = {
 	[Key.sharePosterFailed]:
 		"Paylaşım görseli oluşturulamadı. Lütfen tekrar deneyin.",
 	[Key.retry]: "Tekrar Dene",
+	[Key.readingMode]: "Odaklı okuma",
+	[Key.exitReading]: "Odaklı okumadan çık",
+	[Key.wideReading]: "Geniş metin sütunu",
 	[Key.backToTop]: "Yukarı dön",
 	[Key.backToComment]: "Yorumlara git",
 	[Key.notFound]: "404",
