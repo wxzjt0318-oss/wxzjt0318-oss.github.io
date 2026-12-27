@@ -10,17 +10,41 @@
         {
           "type": "string",
           "enum": [
+            "rotating-cookie"
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
             "swaying-square"
           ]
         },
         {
           "type": "string",
           "enum": [
-            "rotating-cookie"
+            "circle"
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "rounded-square"
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "disc"
+          ]
+        },
+        {
+          "type": "string",
+          "enum": [
+            "slanted"
           ]
         }
       ],
-      "description": "封面动效：rotating-cookie（默认，曲奇形旋转）或 swaying-square（圆角方形轻摆）。"
+      "description": "初始封面特效（默认 rotating-cookie）：rotating-cookie（曲奇轮廓旋转）、\nswaying-square（圆角方形轻摆）、circle（静态正圆）、rounded-square（静态圆角方形）、\ndisc（唱片自转与轴心孔）、slanted（静态斜切圆角轮廓）。\n用户可点击封面循环切换所有特效；省略或传入未知值时回退 rotating-cookie。"
     },
     "enable": {
       "type": "boolean",
@@ -64,11 +88,24 @@
           "items": {
             "type": "object",
             "properties": {
-              "id": {
+              "source": {
                 "type": "string"
               },
+              "id": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
               "title": {
-                "type": "string"
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "artist": {
                 "anyOf": [
@@ -78,8 +115,29 @@
                   }
                 ]
               },
-              "source": {
-                "type": "string"
+              "album": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "lyrics": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "translation": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ]
               },
               "cover": {
                 "anyOf": [
@@ -88,6 +146,41 @@
                     "type": "string"
                   }
                 ]
+              },
+              "coverHD": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ],
+                "description": "完整播放器专用高清封面；本地曲目省略时沿用普通封面。"
+              },
+              "coverHDSrcset": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "metingCover": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      false
+                    ]
+                  },
+                  {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                ],
+                "description": "标记 Meting 返回的普通封面；只有完整播放器会识别可升级的地址。"
               },
               "coverSrcset": {
                 "anyOf": [
@@ -135,7 +228,93 @@
           }
         }
       ],
-      "description": "本地播放列表（provider 为 local, custom, mixed 时生效；未填时默认读取 src/data/music.ts）"
+      "description": "本地播放列表（provider 为 local、custom、mixed 时生效；custom 必填，local / mixed 未填时默认读取 src/data/music.ts 中的 musicTracks）。"
+    },
+    "parseMetadata": {
+      "anyOf": [
+        {},
+        {
+          "type": "boolean",
+          "enum": [
+            false
+          ]
+        },
+        {
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        }
+      ],
+      "description": "从 public 下的音频补全缺失字段，默认关闭。"
+    },
+    "showLyrics": {
+      "anyOf": [
+        {},
+        {
+          "type": "boolean",
+          "enum": [
+            false
+          ]
+        },
+        {
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        }
+      ],
+      "description": "有歌词来源时显示入口，省略时关闭。"
+    },
+    "fullPlayer": {
+      "anyOf": [
+        {},
+        {
+          "type": "boolean",
+          "enum": [
+            false
+          ]
+        },
+        {
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        }
+      ],
+      "description": "完整播放器入口，默认开启。关闭后仍可使用侧栏播放控制、歌词和队列。"
+    },
+    "lyricsById": {
+      "anyOf": [
+        {},
+        {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "lyrics": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "translation": {
+                "anyOf": [
+                  {},
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      ],
+      "description": "按播放器曲目 ID 分别覆盖原文、译文。"
     },
     "meting": {
       "anyOf": [
@@ -175,7 +354,14 @@
                   "enum": [
                     "baidu"
                   ]
-                }
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "kuwo"
+                  ]
+                },
+                {}
               ],
               "description": "音乐平台，默认 netease（网易云音乐）"
             },
@@ -185,13 +371,7 @@
                 {
                   "type": "string",
                   "enum": [
-                    "playlist"
-                  ]
-                },
-                {
-                  "type": "string",
-                  "enum": [
-                    "song"
+                    "artist"
                   ]
                 },
                 {
@@ -203,7 +383,13 @@
                 {
                   "type": "string",
                   "enum": [
-                    "artist"
+                    "playlist"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "song"
                   ]
                 }
               ],
@@ -249,7 +435,7 @@
                   ]
                 }
               ],
-              "description": "是否在音乐组件进入视口时预取歌单元数据：\n- \"metadata\"：进入视口即请求一次歌单，**仅取元信息**（曲名/歌手/封面，不预取音频流），\n  返回后卡片直接显示第一首曲目；\n- \"none\"（默认）：不预取，等用户播放/展开播放列表时才请求（卡片显示「尚未请求」占位）。"
+              "description": "是否在音乐组件进入视口时预取歌单元数据：\n- \"metadata\"：进入视口即请求一次歌单，**仅取元信息**（曲名/歌手/封面，不预取音频流），\n  纯在线模式通常显示第一首曲目（随机模式除外），混合模式保留已有本地曲目；\n- \"none\"（默认）：不预取，等用户播放/展开播放列表时才请求（纯在线模式此前显示「尚未请求」占位）。"
             }
           },
           "additionalProperties": false
