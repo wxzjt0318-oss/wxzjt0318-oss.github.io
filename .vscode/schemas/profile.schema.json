@@ -12,6 +12,15 @@
         }
       ]
     },
+    "drawerIllustration": {
+      "anyOf": [
+        {},
+        {
+          "type": "string"
+        }
+      ],
+      "description": "窄屏导航抽屉底部装饰图；省略或留空时隐藏。"
+    },
     "name": {
       "type": "string"
     },
