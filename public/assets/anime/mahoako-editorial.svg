@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">梦想成为魔法少女</title>
+  <desc id="desc">星光与深紫色的魔法主题原创文字封面</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#32194e"/>
+      <stop offset=".55" stop-color="#512d70"/>
+      <stop offset="1" stop-color="#c36a99"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fbd3e5" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fbd3e5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.3" fill="#ffe8f1" opacity=".24"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#dots)"/>
+  <circle cx="600" cy="330" r="330" fill="url(#light)"/>
+  <circle cx="600" cy="330" r="224" fill="none" stroke="#f6ceed" stroke-opacity=".6" stroke-width="1.5"/>
+  <circle cx="600" cy="330" r="202" fill="none" stroke="#f6ceed" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 14"/>
+  <g fill="#fce0b6"><path d="M600 130l39 106 113 4-89 70 32 108-95-64-95 64 32-108-89-70 113-4z" opacity=".95"/><path d="M323 130l8 25 25 8-25 8-8 25-8-25-25-8 25-8zm554 150 10 30 30 10-30 10-10 30-10-30-30-10 30-10zm-650 83 5 17 17 5-17 5-5 17-5-17-17-5 17-5zm733-238 7 22 22 7-22 7-7 22-7-22-22-7 22-7z"/></g>
+  <path d="M530 405l140 0" stroke="#ffe8f1" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="90" y="474" width="1020" height="230" rx="32" fill="#2a1541" fill-opacity=".78" stroke="#f8d5e7" stroke-opacity=".55"/>
+  <text x="600" y="549" text-anchor="middle" fill="#fbd3e5" font-family="system-ui, sans-serif" letter-spacing="5" font-size="19">ANIME ESSAY · 2024 WINTER</text>
+  <text x="600" y="621" text-anchor="middle" fill="#fff5fb" font-family="'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',sans-serif" font-weight="700" font-size="62">梦想成为魔法少女</text>
+  <text x="600" y="665" text-anchor="middle" fill="#fbd3e5" font-family="system-ui,sans-serif" font-size="23" letter-spacing="2">憧憬与立场的反转</text>
+</svg>
