@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-26T16:47:11.736Z",
+  "generatedAt": "2026-12-27T17:16:53.887Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 183878,
+    "subject_id": 513348,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2018-01-10",
+    "updated_at": "2025-10-03",
     "subject": {
-      "id": 183878,
-      "name": "紫罗兰永恒花园",
-      "name_cn": "紫罗兰永恒花园",
-      "date": "2018-01-10",
+      "id": 513348,
+      "name": "最后可以再拜托您一件事吗？",
+      "name_cn": "最后可以再拜托您一件事吗？",
+      "date": "2025-10-03",
       "eps": 13,
-      "short_summary": "某个大陆的、某个时代。 大陆南北分割的战争结束了，世界逐渐走向了和平。 在战争中、作为军人而战斗的薇尔莉特·伊芙加登离开了军队，来到了大港口城市。怀抱着战场上一个对她而言比谁都重要的人告诉了她“某个话语”――。 街道上人群踊跃，有轨电车在排列着煤气灯的马路上穿梭着。薇尔莉特在街道上找到了“代写书信”的工作。那是根据委托人的想法来组织出相应语言的工作。 她直面着委托人、触碰着委托人内心深处的坦率感情。与此同时，薇尔莉特在记录书信时，那一天所告知的那句话的意思也逐渐接近了。",
+      "short_summary": "在舞会上被废除婚约。这原本应该是常见的制裁「恶役千金」的场面—— 舞会进行到一半，公爵千金史卡蕾特的未婚夫，第二王子凯尔突然毫无理由地宣布废除婚约。不仅如此，凯尔还表示自己有了「新的未婚妻」，甚至还将各种莫须有的罪名冠到她身上。从小就一直忍受凯尔的百般刁难，但因为「婚约者」这个身分而强忍下来的她，忍耐终于来到了极限…… [简介原文] 舞踏会での婚約破棄。それはよくある“悪役令嬢”への断罪シーンとなるはずでした ―― 舞踏会の最中、婚約をしていた第二王子・カイルから、いきなり理不尽な婚約破棄を告げられた公爵令嬢・スカーレット。さらには“新しい婚約者”がいると告げられ、ありもしない罪まで着せられてしまう。 幼少期から続いていたカイルの数々の嫌がらせにも“婚約者”ということで耐え続けてきたが、ついに我慢の限界を迎えてしまい… 「私の最後のお願いです。このクソアマをブッ飛ばしてもよろしいですか？」 見目麗しき公爵令嬢スカーレットが“拳”を握り、舞い踊る！！",
       "tags": [
         {
-          "name": "京阿尼"
+          "name": "2025年10月"
+        },
+        {
+          "name": "TV"
+        },
+        {
+          "name": "女性向"
         },
         {
           "name": "轻小说改"
         },
         {
-          "name": "紫罗兰永恒花园"
+          "name": "异世界"
         },
         {
-          "name": "治愈"
-        },
-        {
-          "name": "2018年1月"
-        },
-        {
-          "name": "TV"
+          "name": "LIDENFILMS"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/1e/e2/183878_Fef1o.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/1e/e2/183878_Fef1o.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/1e/e2/183878_Fef1o.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/e9/4c/513348_jJYyy.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/e9/4c/513348_jJYyy.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/e9/4c/513348_jJYyy.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/1e/e2/183878_Fef1o.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/e9/4c/513348_jJYyy.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "紫罗兰永恒花园",
+      "title": "最后可以再拜托您一件事吗？",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/1e/e2/183878_Fef1o.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/e9/4c/513348_jJYyy.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "紫罗兰永恒花园",
+      "title": "最后可以再拜托您一件事吗？",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/1e/e2/183878_Fef1o.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/e9/4c/513348_jJYyy.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "紫罗兰永恒花园",
+      "title": "最后可以再拜托您一件事吗？",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-183878.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-513348.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
