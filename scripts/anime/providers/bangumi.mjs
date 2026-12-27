@@ -75,7 +75,12 @@ async function fetchJson(url, timeoutMs = 15000) {
 			},
 		});
 		if (!res.ok) {
-			return { ok: false, status: res.status, statusText: res.statusText };
+			return {
+				ok: false,
+				status: res.status,
+				statusText: res.statusText,
+				retryAfter: res.headers.get("retry-after"),
+			};
 		}
 		const data = await res.json();
 		return { ok: true, data };
@@ -84,6 +89,39 @@ async function fetchJson(url, timeoutMs = 15000) {
 	} finally {
 		clearTimeout(timer);
 	}
+}
+
+// Retry an individual collection page once, never the whole pagination loop.
+async function fetchCollectionPage(url) {
+	const result = await fetchJson(url);
+	if (result.ok) return result;
+	const transient =
+		result.status === 408 ||
+		result.status === 429 ||
+		(result.status >= 500 && result.status <= 599) ||
+		result.error?.name === "AbortError" ||
+		result.error?.name === "TimeoutError" ||
+		result.error instanceof TypeError;
+	if (!transient) return result;
+
+	const retryAfter = result.retryAfter;
+	const serverDelayMs = retryAfter
+		? /^\d+$/.test(retryAfter)
+			? Number(retryAfter) * 1000
+			: Date.parse(retryAfter) - Date.now()
+		: 0;
+	// Keep the job bounded. If rate limiting requires a longer wait, fail
+	// instead of retrying earlier than the server requested.
+	if (Number.isFinite(serverDelayMs) && serverDelayMs > 5000) return result;
+	const waitMs = Math.max(
+		1000,
+		Number.isFinite(serverDelayMs) ? serverDelayMs : 0,
+	);
+	console.warn(
+		`   [Bangumi] Collection page request failed (${result.status ?? result.error?.name}); retrying once in ${waitMs}ms.`,
+	);
+	await delay(waitMs);
+	return fetchJson(url);
 }
 
 async function fetchSubjectDetail(subjectId) {
@@ -113,7 +151,7 @@ async function fetchCollectionType(userId, type, status, options) {
 		const limit = Math.min(pageSize, maxItems - collected.length);
 		const url = `${BANGUMI_API_BASE}/v0/users/${encodeURIComponent(userId)}/collections?subject_type=2&type=${type}&limit=${limit}&offset=${offset}`;
 
-		const res = await fetchJson(url);
+		const res = await fetchCollectionPage(url);
 		if (!res.ok) {
 			if (res.status === 404 && offset === 0) {
 				console.log(
