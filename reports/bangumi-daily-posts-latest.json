@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-27T17:16:53.887Z",
+  "generatedAt": "2026-12-28T21:22:14.406Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 513348,
+    "subject_id": 580473,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2025-10-03",
+    "updated_at": "2026-04-05",
     "subject": {
-      "id": 513348,
-      "name": "最后可以再拜托您一件事吗？",
-      "name_cn": "最后可以再拜托您一件事吗？",
-      "date": "2025-10-03",
-      "eps": 13,
-      "short_summary": "在舞会上被废除婚约。这原本应该是常见的制裁「恶役千金」的场面—— 舞会进行到一半，公爵千金史卡蕾特的未婚夫，第二王子凯尔突然毫无理由地宣布废除婚约。不仅如此，凯尔还表示自己有了「新的未婚妻」，甚至还将各种莫须有的罪名冠到她身上。从小就一直忍受凯尔的百般刁难，但因为「婚约者」这个身分而强忍下来的她，忍耐终于来到了极限…… [简介原文] 舞踏会での婚約破棄。それはよくある“悪役令嬢”への断罪シーンとなるはずでした ―― 舞踏会の最中、婚約をしていた第二王子・カイルから、いきなり理不尽な婚約破棄を告げられた公爵令嬢・スカーレット。さらには“新しい婚約者”がいると告げられ、ありもしない罪まで着せられてしまう。 幼少期から続いていたカイルの数々の嫌がらせにも“婚約者”ということで耐え続けてきたが、ついに我慢の限界を迎えてしまい… 「私の最後のお願いです。このクソアマをブッ飛ばしてもよろしいですか？」 見目麗しき公爵令嬢スカーレットが“拳”を握り、舞い踊る！！",
+      "id": 580473,
+      "name": "女仆小姐的贪吃日常",
+      "name_cn": "女仆小姐的贪吃日常",
+      "date": "2026-04-05",
+      "eps": 12,
+      "short_summary": "原先在英国宅邸担任女仆的雀，基于某些原因来到日本小公寓展开新生活。 尽管有许多需要操心的事情，不过对日本食物充满好奇的雀，潇洒地离开公寓去寻找美食…… 从「我开动了」到「谢谢招待」，跟着可爱女仆的脚步，展开日本平民美食之旅吧！ 英国のお屋敷でメイドとして働くスズメは、ある出来事により、日本の一角にある小さなアパートで新生活を始めることに。初めての日本での一人暮らしに、たくさん心配事もあるけれど、スズメは日本の食べ物に興味津々。颯爽とアパートを飛び出すと様々な食べ物や人々との出会いも。食べるだけを見てるだけ。それがこんなにも幸せ！非日常なメイドさんがおくるほのぼの日常アニメはじまります!!",
       "tags": [
         {
-          "name": "2025年10月"
+          "name": "2026年4月"
+        },
+        {
+          "name": "美食"
+        },
+        {
+          "name": "日常"
+        },
+        {
+          "name": "漫画改"
         },
         {
           "name": "TV"
         },
         {
-          "name": "女性向"
-        },
-        {
-          "name": "轻小说改"
-        },
-        {
-          "name": "异世界"
-        },
-        {
-          "name": "LIDENFILMS"
+          "name": "2026"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/e9/4c/513348_jJYyy.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/e9/4c/513348_jJYyy.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/e9/4c/513348_jJYyy.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/28/15/580473_uhpVF.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/28/15/580473_uhpVF.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/28/15/580473_uhpVF.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/e9/4c/513348_jJYyy.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/28/15/580473_uhpVF.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "最后可以再拜托您一件事吗？",
+      "title": "女仆小姐的贪吃日常",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/e9/4c/513348_jJYyy.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/28/15/580473_uhpVF.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "最后可以再拜托您一件事吗？",
+      "title": "女仆小姐的贪吃日常",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/e9/4c/513348_jJYyy.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/28/15/580473_uhpVF.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "最后可以再拜托您一件事吗？",
+      "title": "女仆小姐的贪吃日常",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-513348.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-580473.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
