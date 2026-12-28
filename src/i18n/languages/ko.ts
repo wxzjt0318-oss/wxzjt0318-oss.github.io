@@ -10,6 +10,7 @@ export const ko: Translation = {
 
 	[Key.home]: "홈",
 	[Key.about]: "소개",
+	[Key.aboutDescription]: "작성자와 사이트 소개",
 	[Key.archive]: "아카이브",
 	[Key.archiveGroup]: "아카이브 그룹 기준",
 	[Key.archiveGroupYear]: "연도별",
@@ -17,6 +18,25 @@ export const ko: Translation = {
 	[Key.archiveGroupTag]: "태그별",
 	[Key.search]: "검색",
 	[Key.clear]: "지우기",
+	[Key.loadingLabel]: "불러오는 중",
+	[Key.viewPostsByCategory]: "{category} 카테고리의 모든 게시물 보기",
+	[Key.viewPostsByTag]: "{tag} 태그가 있는 모든 게시물 보기",
+	[Key.chipRemove]: "{label} 제거",
+	[Key.albumsFilterLabel]: "태그로 앨범 필터",
+	[Key.friendsFilterLabel]: "태그로 친구 필터",
+	[Key.momentsFilterLabel]: "태그로 모먼트 필터",
+	[Key.compassFilterLabel]: "그룹으로 사이트 필터",
+	[Key.animeFilterLabel]: "상태로 애니메이션 필터",
+	[Key.moreOptions]: "추가 옵션",
+	[Key.ratingLabel]: "평점",
+	[Key.momentMood]: "기분",
+	[Key.photoFallback]: "사진 {index}",
+	[Key.projectsFeatured]: "추천",
+	[Key.skillsCount]: "기술",
+	[Key.skillsNoResults]: "조건에 맞는 기술이 없습니다",
+	[Key.protectedContentError]: "보호된 콘텐츠를 읽을 수 없습니다",
+	[Key.categoryCount]: "카테고리",
+	[Key.tagCount]: "태그",
 
 	[Key.friends]: "친구",
 	[Key.friendsNoResults]: "조건에 맞는 친구가 없습니다",
@@ -27,6 +47,7 @@ export const ko: Translation = {
 
 	[Key.moments]: "모먼트",
 	[Key.momentsNoResults]: "조건에 맞는 모먼트가 없습니다",
+	[Key.momentsLoadFailed]: "모먼트를 불러오지 못했습니다",
 	[Key.momentsBanner]: "일상과 작업, 그리고 사소한 행복을 짧게 기록합니다.",
 	[Key.momentsCount]: "개",
 	[Key.momentsCounts]: "개",
@@ -47,6 +68,7 @@ export const ko: Translation = {
 	[Key.animeBanner]:
 		"내 시청 목록 — 보고 있는 작품, 다 본 작품, 그리고 다음 예정.",
 	[Key.animeNoResults]: "조건에 맞는 애니메이션이 없습니다",
+	[Key.animeCount]: "편",
 	[Key.animeCounts]: "편",
 	[Key.animeStatusWatching]: "시청 중",
 	[Key.animeStatusCompleted]: "완료",
@@ -70,6 +92,7 @@ export const ko: Translation = {
 	[Key.compassBanner]:
 		"자주 찾는 사이트 — 개발 도구, 문서, 그리고 토끼굴 속으로.",
 	[Key.compassNoResults]: "검색어와 일치하는 사이트가 없습니다",
+	[Key.compassCount]: "개 사이트",
 	[Key.compassCounts]: "개 사이트",
 
 	[Key.skills]: "기술",
@@ -85,6 +108,7 @@ export const ko: Translation = {
 
 	[Key.projects]: "프로젝트",
 	[Key.projectsBanner]: "오래 사용할 수 있도록 만든 작업, 실험, 시스템입니다.",
+	[Key.projectsCount]: "개 프로젝트",
 	[Key.projectsCounts]: "개 프로젝트",
 	[Key.projectCategories]: "프로젝트 카테고리",
 	[Key.projectPhaseShipped]: "출시됨",
@@ -98,6 +122,7 @@ export const ko: Translation = {
 	[Key.devices]: "내 기기",
 	[Key.devicesBanner]:
 		"일상과 업무에서 사용하는 다양한 디지털 기기와 장비입니다.",
+	[Key.devicesCount]: "개의 기기",
 	[Key.devicesCounts]: "개의 기기",
 	[Key.devicesNoResults]: "일치하는 기기가 없습니다",
 	[Key.devicesSearchPlaceholder]: "이름, 브랜드, 사양으로 검색...",
@@ -112,6 +137,7 @@ export const ko: Translation = {
 	[Key.games]: "게임",
 	[Key.gamesBanner]:
 		"내가 플레이하는 게임 — 커버 아트, 평점, 플레이 시간과 한줄평.",
+	[Key.gamesCount]: "종",
 	[Key.gamesCounts]: "종",
 	[Key.gamesNoResults]: "조건에 맞는 게임이 없습니다",
 	[Key.gamesSearchPlaceholder]: "제목, 개발사, 장르로 검색...",
@@ -145,6 +171,7 @@ export const ko: Translation = {
 	[Key.timeline]: "타임라인",
 	[Key.timelineBanner]: "성장 궤적, 중요한 경험 및 이정표 기록.",
 	[Key.timelineFeatured]: "주요 기록",
+	[Key.timelineCount]: "개의 기록",
 	[Key.timelineCounts]: "개의 기록",
 	[Key.timelineCategories]: "타임라인 분류",
 	[Key.timelineNoResults]: "이 분류에 해당하는 타임라인 기록이 없습니다",
@@ -152,6 +179,7 @@ export const ko: Translation = {
 	[Key.albums]: "앨범",
 	[Key.albumsBanner]: "장소와 사람, 스쳐 가는 순간을 담은 시각 아카이브입니다.",
 	[Key.albumsNoResults]: "조건에 맞는 앨범이 없습니다",
+	[Key.albumsCount]: "개 앨범",
 	[Key.albumsCounts]: "개 앨범",
 	[Key.albumsBack]: "앨범으로 돌아가기",
 	[Key.albumsPhotos]: "개 사진",
@@ -397,8 +425,7 @@ export const ko: Translation = {
 	[Key.layoutList]: "목록",
 	[Key.layoutGrid]: "그리드",
 	[Key.resetConfirmTitle]: "테마를 재설정할까요?",
-	[Key.resetConfirmMessage]:
-		"기본 색상, 색상 스타일, 색상 규격으로 되돌아갑니다.",
+	[Key.resetConfirmMessage]: "모든 화면 설정이 사이트 기본값으로 되돌아갑니다.",
 	[Key.cancel]: "취소",
 	[Key.reset]: "재설정",
 

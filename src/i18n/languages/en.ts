@@ -10,6 +10,7 @@ export const en: Translation = {
 
 	[Key.home]: "Home",
 	[Key.about]: "About",
+	[Key.aboutDescription]: "About the author and this site",
 	[Key.archive]: "Archive",
 	[Key.archiveGroup]: "Group archive by",
 	[Key.archiveGroupYear]: "By Year",
@@ -17,6 +18,25 @@ export const en: Translation = {
 	[Key.archiveGroupTag]: "By Tag",
 	[Key.search]: "Search",
 	[Key.clear]: "Clear",
+	[Key.loadingLabel]: "Loading",
+	[Key.viewPostsByCategory]: "View all posts in the {category} category",
+	[Key.viewPostsByTag]: "View all posts with the {tag} tag",
+	[Key.chipRemove]: "Remove {label}",
+	[Key.albumsFilterLabel]: "Filter albums by tag",
+	[Key.friendsFilterLabel]: "Filter friends by tag",
+	[Key.momentsFilterLabel]: "Filter moments by tag",
+	[Key.compassFilterLabel]: "Filter sites by group",
+	[Key.animeFilterLabel]: "Filter anime by status",
+	[Key.moreOptions]: "More options",
+	[Key.ratingLabel]: "Rating",
+	[Key.momentMood]: "Mood",
+	[Key.photoFallback]: "Photo {index}",
+	[Key.projectsFeatured]: "Featured",
+	[Key.skillsCount]: "skill",
+	[Key.skillsNoResults]: "No skills matched your filter",
+	[Key.protectedContentError]: "Unable to read the protected content",
+	[Key.categoryCount]: "category",
+	[Key.tagCount]: "tag",
 
 	[Key.friends]: "Friends",
 	[Key.friendsNoResults]: "No friends matched your filters",
@@ -27,6 +47,7 @@ export const en: Translation = {
 
 	[Key.moments]: "Moments",
 	[Key.momentsNoResults]: "No moments matched your filters",
+	[Key.momentsLoadFailed]: "Failed to load moments",
 	[Key.momentsBanner]:
 		"Short notes — bits of life, work and everything in between.",
 	[Key.momentsCount]: "moment",
@@ -48,6 +69,7 @@ export const en: Translation = {
 	[Key.animeBanner]:
 		"My watchlist — watching, finished, and what's queued up next.",
 	[Key.animeNoResults]: "No anime matched your filter",
+	[Key.animeCount]: "anime",
 	[Key.animeCounts]: "anime",
 	[Key.animeStatusWatching]: "Watching",
 	[Key.animeStatusCompleted]: "Completed",
@@ -71,6 +93,7 @@ export const en: Translation = {
 	[Key.compassBanner]:
 		"Handy sites I keep coming back to — dev tools, docs and rabbit holes.",
 	[Key.compassNoResults]: "No sites matched your search",
+	[Key.compassCount]: "site",
 	[Key.compassCounts]: "sites",
 
 	[Key.skills]: "Skills",
@@ -87,6 +110,7 @@ export const en: Translation = {
 	[Key.projects]: "Projects",
 	[Key.projectsBanner]:
 		"Selected work, experiments, and systems built to last.",
+	[Key.projectsCount]: "project",
 	[Key.projectsCounts]: "projects",
 	[Key.projectCategories]: "Project categories",
 	[Key.projectPhaseShipped]: "Shipped",
@@ -100,6 +124,7 @@ export const en: Translation = {
 	[Key.devices]: "My Devices",
 	[Key.devicesBanner]:
 		"Hardware, gadgets, and tools powering my daily workflow.",
+	[Key.devicesCount]: "device",
 	[Key.devicesCounts]: "devices",
 	[Key.devicesNoResults]: "No devices matched your filters",
 	[Key.devicesSearchPlaceholder]: "Search by name, brand, or specs...",
@@ -114,6 +139,7 @@ export const en: Translation = {
 	[Key.games]: "Games",
 	[Key.gamesBanner]:
 		"Games I play — capsule art, ratings, playtime and short reviews.",
+	[Key.gamesCount]: "game",
 	[Key.gamesCounts]: "games",
 	[Key.gamesNoResults]: "No games matched your filters",
 	[Key.gamesSearchPlaceholder]: "Search by title, developer, or genre...",
@@ -148,6 +174,7 @@ export const en: Translation = {
 	[Key.timeline]: "Timeline",
 	[Key.timelineBanner]: "Growth trajectory, milestones, and memorable moments.",
 	[Key.timelineFeatured]: "Featured",
+	[Key.timelineCount]: "milestone",
 	[Key.timelineCounts]: "milestones",
 	[Key.timelineCategories]: "Timeline categories",
 	[Key.timelineNoResults]: "No timeline events matched this category",
@@ -155,6 +182,7 @@ export const en: Translation = {
 	[Key.albums]: "Albums",
 	[Key.albumsBanner]: "A visual archive of places, people and passing moments.",
 	[Key.albumsNoResults]: "No albums matched your filters",
+	[Key.albumsCount]: "album",
 	[Key.albumsCounts]: "albums",
 	[Key.albumsBack]: "Back to albums",
 	[Key.albumsPhotos]: "photos",
@@ -400,7 +428,7 @@ export const en: Translation = {
 	[Key.layoutGrid]: "Grid",
 	[Key.resetConfirmTitle]: "Reset theme settings?",
 	[Key.resetConfirmMessage]:
-		"This will restore the default hue, color style and color spec.",
+		"This will restore all display settings to the site defaults.",
 	[Key.cancel]: "Cancel",
 	[Key.reset]: "Reset",
 

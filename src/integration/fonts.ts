@@ -10,20 +10,21 @@ import {
 	writeFile,
 } from "node:fs/promises";
 import { basename, extname, join } from "node:path";
+import { resolveLocaleName } from "../i18n/locale-aliases.ts";
 import { FONT_ROLES } from "../types/fontConfig.ts";
 import type { MetingMusicConfig, MusicProvider } from "../types/musicConfig.ts";
 import { buildMetingUrls } from "../utils/music/meting.ts";
 import { getFontFallbackOptions } from "./font-fallback.ts";
 import { collectMetingSongText, metingTextSource } from "./meting-text.ts";
 import { loadConfigModule } from "./resolve/load-config.ts";
-import type { ResolvedShironesPaths } from "./types.ts";
+import type { ResolvedShironePaths } from "./types.ts";
 
 /**
  * Font subsetting pipeline for the integration.
  *
  * In plugin (npm package) mode the theme lives inside `node_modules`, which is
  * neither writable-by-contract nor preserved across installs, so subsets are
- * emitted into `<projectRoot>/.shirones/fonts/` and Astro's local font
+ * emitted into `<projectRoot>/.shirone/fonts/` and Astro's local font
  * provider is pointed at absolute paths.
  *
  * In in-repo (source) mode the repository's toolchain expects subsets in
@@ -77,7 +78,7 @@ export const FONT_OUTPUT_DIRNAME = "fonts";
 export const METING_TEXT_CACHE_FILE = "meting-text.cache";
 
 /** Absolute path of the directory holding generated subsets. */
-export function fontCacheDir(paths: ResolvedShironesPaths): string {
+export function fontCacheDir(paths: ResolvedShironePaths): string {
 	if (paths.isThemeRepo) {
 		// The theme's own repository: the original output location, shared
 		// with the repo scripts and `.gitignore`.
@@ -114,9 +115,10 @@ async function absorbFile(charSet: Set<string>, file: string): Promise<void> {
  * which is the plugin-mode equivalent of the source-mode text collector.
  */
 export async function collectSiteText(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedShironePaths,
 	fontConfig: FontConfigLike,
 	extraCharacters = "",
+	lang?: string,
 ): Promise<string> {
 	const charSet = new Set<string>();
 	const subsetting = fontConfig.subsetting ?? {};
@@ -135,11 +137,21 @@ export async function collectSiteText(
 	}
 
 	if (subsetting.includeI18n ?? true) {
-		for (const file of await walkFiles(join(paths.packageSrc, "i18n"), [
-			".ts",
-			".js",
-		])) {
-			await absorbFile(charSet, file);
+		const languagesDir = join(paths.packageSrc, "i18n", "languages");
+		const activeFile = join(languagesDir, `${resolveLocaleName(lang)}.ts`);
+		const fallbackFile = join(languagesDir, "en.ts");
+		if (existsSync(activeFile)) {
+			await absorbFile(charSet, activeFile);
+			if (fallbackFile !== activeFile && existsSync(fallbackFile)) {
+				await absorbFile(charSet, fallbackFile);
+			}
+		} else {
+			for (const file of await walkFiles(join(paths.packageSrc, "i18n"), [
+				".ts",
+				".js",
+			])) {
+				await absorbFile(charSet, file);
+			}
 		}
 	}
 
@@ -188,14 +200,14 @@ interface MusicConfigLike {
  * `meting-text.ts`) — remote text is an enhancement, never a build blocker.
  *
  * `registryRef` carries the user's component/config overrides and only exists
- * in package mode. Source mode has no `shirones/` overlay at all, but that
+ * in package mode. Source mode has no `shirone/` overlay at all, but that
  * needs no special case here: `paths.configDir` already resolves to the
  * repository's own `src/config` in that mode, so `loadConfigModule` reads the
  * repo's `musicConfig` on its first probe and the package-source fallback it
  * would otherwise take points at the very same directory.
  */
 async function collectMetingText(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedShironePaths,
 	fontConfig: FontConfigLike,
 	logger: { info: (m: string) => void; warn: (m: string) => void },
 	registryRef?: { overrides: Map<string, string> },
@@ -234,7 +246,7 @@ async function collectMetingText(
 
 /** Resolve a configured font file to an absolute path on disk. */
 export function resolveFontSource(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedShironePaths,
 	file: string,
 ): string | null {
 	const candidates = [
@@ -255,11 +267,12 @@ export interface SubsetResult {
  * declarations handed to Astro.
  */
 export async function runFontSubsetting(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedShironePaths,
 	fontConfig: FontConfigLike,
 	extraCharacters: string,
 	logger: { info: (m: string) => void; warn: (m: string) => void },
 	registryRef?: { overrides: Map<string, string> },
+	lang?: string,
 ): Promise<SubsetResult> {
 	const outputs = new Map<string, string>();
 
@@ -275,7 +288,7 @@ export async function runFontSubsetting(
 		return { outputs };
 	}
 
-	const text = await collectSiteText(paths, fontConfig, extraCharacters);
+	const text = await collectSiteText(paths, fontConfig, extraCharacters, lang);
 	const metingText = await collectMetingText(
 		paths,
 		fontConfig,
@@ -301,7 +314,7 @@ export async function runFontSubsetting(
 		const source = resolveFontSource(paths, variant.file);
 		if (!source) {
 			throw new Error(
-				`[shirones] Source font file not found: ${variant.file}. ` +
+				`[shirone] Source font file not found: ${variant.file}. ` +
 					"Place it in your project or point `fontConfig` at an existing file.",
 			);
 		}
@@ -365,8 +378,8 @@ export async function runFontSubsetting(
  * template keeps in `astro.config.mjs` but with package-aware path resolution.
  */
 export async function buildFontDeclarations(
-	paths: ResolvedShironesPaths,
-	options: { subset: boolean; extraCharacters: string },
+	paths: ResolvedShironePaths,
+	options: { subset: boolean; extraCharacters: string; lang?: string },
 	logger: { info: (m: string) => void; warn: (m: string) => void },
 	registryRef?: { overrides: Map<string, string> },
 ): Promise<unknown[]> {
@@ -400,6 +413,7 @@ export async function buildFontDeclarations(
 			options.extraCharacters,
 			logger,
 			registryRef,
+			options.lang,
 		));
 	}
 
@@ -432,7 +446,7 @@ export async function buildFontDeclarations(
 						const file = variant.file as string;
 						const src = subsets.get(file) ?? resolveFontSource(paths, file);
 						if (!src) {
-							throw new Error(`[shirones] Missing font file for "${file}".`);
+							throw new Error(`[shirone] Missing font file for "${file}".`);
 						}
 						return {
 							src: [src],

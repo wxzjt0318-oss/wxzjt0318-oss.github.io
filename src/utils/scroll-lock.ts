@@ -5,7 +5,7 @@
  * （Windows Chrome 实测 15px），`body` 内容盒内的常规流元素都会横移。这里在
  * 锁定期间补上等宽的 `padding-inline-end`，解锁时原样还原。
  *
- * 三个关键约束：
+ * 四个关键约束：
  * 1. 是否补偿取决于「锁定后布局宽度有没有真的变宽」，而不是 `innerWidth` 与
  *    `documentElement.clientWidth` 的差：在 `html { scrollbar-gutter: stable }`
  *    （见 `src/styles/main.css`）下，滚动条消失后该差值会变成 0，但槽位仍然
@@ -14,37 +14,70 @@
  * 2. 补偿只覆盖 `body` 内容盒内的常规流元素（例如 `#top-row` 顶部栏）。
  *    `#main-layout` 是相对初始包含块定位的绝对定位容器，`body` 内边距影响不到它，
  *    它的宽度只能靠上面的槽位预留保证。
- * 3. 解锁必须原样还原内联样式，避免与其它滚动锁调用点互相污染。
+ * 3. OverlayScrollbars 接管 `body` 后实际滚动视口是 `html`，仅设置
+ *    `body.style.overflow` 不能阻止滚轮；存在实例时同步收窄其 overflow，
+ *    释放时恢复原配置。
+ * 4. 多个弹层可同时持锁：首个锁记录原始内联样式与实例配置，最后一个锁释放时
+ *    才原样还原。
  */
+
+import { OverlayScrollbars } from "overlayscrollbars";
 
 export type ScrollLockRelease = () => void;
 
+let activeLocks = 0;
+let previousOverflow = "";
+let previousPaddingInlineEnd = "";
+let previousOverlayOverflow: { x: string; y: string } | null = null;
+let activeOverlayScrollbars: ReturnType<typeof OverlayScrollbars> | null = null;
+
 /**
  * 锁定页面滚动，返回解锁函数（幂等）。
- *
- * 只改内联样式，不引入持久状态：多次调用会以最后一次的原始值为基准，
- * 解锁函数只还原自己写入的内容。
+ * 多次调用共享同一把锁，直到所有解锁函数都调用后才恢复原始内联样式。
  */
 export function lockPageScroll(): ScrollLockRelease {
 	const body = document.body;
-	const previousOverflow = body.style.overflow;
-	const previousPaddingInlineEnd = body.style.paddingInlineEnd;
+	if (activeLocks === 0) {
+		previousOverflow = body.style.overflow;
+		previousPaddingInlineEnd = body.style.paddingInlineEnd;
 
-	const widthBefore = body.getBoundingClientRect().width;
-	body.style.overflow = "hidden";
-	const growth = Math.round(body.getBoundingClientRect().width - widthBefore);
+		const widthBefore = body.getBoundingClientRect().width;
+		body.style.overflow = "hidden";
+		const growth = Math.round(body.getBoundingClientRect().width - widthBefore);
 
-	// 只有布局真的变宽（滚动条确实消失且槽位未预留）才补偿
-	if (growth > 0) {
-		const currentPadding =
-			Number.parseFloat(getComputedStyle(body).paddingInlineEnd) || 0;
-		body.style.paddingInlineEnd = `${currentPadding + growth}px`;
+		// 只有布局真的变宽（滚动条确实消失且槽位未预留）才补偿
+		if (growth > 0) {
+			const currentPadding =
+				Number.parseFloat(getComputedStyle(body).paddingInlineEnd) || 0;
+			body.style.paddingInlineEnd = `${currentPadding + growth}px`;
+		}
+
+		const overlayScrollbars = OverlayScrollbars(body);
+		if (overlayScrollbars) {
+			const overflow = overlayScrollbars.options().overflow;
+			activeOverlayScrollbars = overlayScrollbars;
+			previousOverlayOverflow = { x: overflow.x, y: overflow.y };
+			overlayScrollbars.options({ overflow: { x: "hidden", y: "hidden" } });
+		}
 	}
+	activeLocks += 1;
 
 	let released = false;
 	return () => {
 		if (released) return;
 		released = true;
+		activeLocks -= 1;
+		if (activeLocks > 0) return;
+		if (activeOverlayScrollbars && previousOverlayOverflow) {
+			activeOverlayScrollbars.options({
+				overflow: {
+					x: previousOverlayOverflow.x as "scroll" | "hidden" | "visible",
+					y: previousOverlayOverflow.y as "scroll" | "hidden" | "visible",
+				},
+			});
+		}
+		activeOverlayScrollbars = null;
+		previousOverlayOverflow = null;
 		body.style.overflow = previousOverflow;
 		body.style.paddingInlineEnd = previousPaddingInlineEnd;
 	};

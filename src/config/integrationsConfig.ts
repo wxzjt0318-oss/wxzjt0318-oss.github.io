@@ -14,7 +14,7 @@ import type expressiveCode from "astro-expressive-code";
  *
  * 主题只有一份 Astro 配置入口：`src/integration/index.ts` 在
  * `astro:config:setup` 阶段的 `updateConfig()`。源码模式（本仓 checkout）与
- * 包模式（npm 安装）都通过 `integrations: [shirones()]` 跑它——本仓的
+ * 包模式（npm 安装）都通过 `integrations: [shirone()]` 跑它——本仓的
  * `astro.config.mjs` 只剩这一行接线。源码模式由 in-repo 检测
  * （`paths.isThemeRepo`）把 config/data/content 指回 `src/` 自身，`src/` 下
  * 原生的 pages/组件照常被 Astro 拾取。
@@ -100,6 +100,9 @@ export const swupOptions: NonNullable<Parameters<typeof swup>[0]> = {
 	},
 	updateBodyClass: false,
 	globalInstance: true,
+	// 页面级 OverlayScrollbars 及持续动画可能让无超时的 requestIdleCallback 饥饿。
+	// 尽早初始化 Swup，确保文章切换与音乐运行时持续，不依赖空闲时机。
+	loadOnIdle: false,
 };
 
 /**
@@ -197,7 +200,7 @@ export const mdxOptions: NonNullable<Parameters<typeof mdx>[0]> = {
  *
  * 不含 `esbuild`（`drop` / `pure`）：那是源码模式独有的构建期优化，会连带剥掉
  * 用户自己代码里的 `console.log`，属于需要单独决策的行为差异，见
- * `shirones` 仓的 `docs/plans/single-source-config.md`。
+ * `shirone` 仓的 `docs/plans/single-source-config.md`。
  */
 export const viteBuildShared: NonNullable<
 	NonNullable<AstroUserConfig["vite"]>["build"]
@@ -267,7 +270,30 @@ export const MUSIC_SIDEBAR_VIRTUAL_ID = "virtual:shirone-music-sidebar";
 export function isMusicBundleFile(fileName: string): boolean {
 	return (
 		fileName.includes("MusicSidebarClient") ||
+		fileName.includes("MusicFull") ||
+		fileName.includes("MusicLyrics") ||
 		fileName.startsWith("_astro/music.") ||
 		fileName.includes("/music.")
 	);
+}
+
+export type CommentProvider = "twikoo" | "giscus" | "waline";
+
+/**
+ * 评论 provider 未启用时，`generateBundle` 阶段要从产物里剔除的文件。
+ * 各 provider 组件被 `CommentSection.astro` 动态引用，Rollup 即使拿到
+ * `resolveCommentOptions(...) === null` 也会为它们生成独立 chunk；
+ * 这里按当前生效的 provider 清掉其余 chunk，关闭态不留下任何评论运行时。
+ */
+export function isDisabledCommentBundleFile(
+	fileName: string,
+	activeProvider: CommentProvider | null,
+): boolean {
+	const base = fileName.split("/").pop() ?? "";
+	if (base.startsWith("Twikoo.")) return activeProvider !== "twikoo";
+	if (base.startsWith("Waline.") || base.startsWith("waline-emoji.")) {
+		return activeProvider !== "waline";
+	}
+	if (base.startsWith("Giscus.")) return activeProvider !== "giscus";
+	return false;
 }

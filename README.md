@@ -24,7 +24,7 @@ A calm reading space for long-form writing, personal collections, and the small 
 
 ## Start Here
 
-The [online documentation](https://docs.shirone.mysqil.com/) is the main entry point for setup, configuration, content workflows, and deployment. This repository contains the theme source. If tracking it is more maintenance than you want, install the [`shirones` npm package](#use-the-npm-package) instead: your blog stays one small repository and theme updates arrive with `pnpm add shirones@latest`. Use [Shirone-Content](https://github.com/LyraVoid/Shirone-Content) when you would rather keep personal content in a separate repository.
+The [online documentation](https://docs.shirone.mysqil.com/) is the main entry point for setup, configuration, content workflows, and deployment. This repository contains the theme source. If tracking it is more maintenance than you want, install the [`@matsuzakayuki/shirone` npm package](#use-the-npm-package) instead: your blog stays one small repository and theme updates arrive with `pnpm add @matsuzakayuki/shirone@latest`. Use [Shirone-Content](https://github.com/LyraVoid/Shirone-Content) when you would rather keep personal content in a separate repository.
 
 ## Verified In Practice
 
@@ -76,7 +76,7 @@ Shirone ships with [agent skills](./.agents/skills/README.md) in `.agents/skills
 If keeping up with theme updates is a chore, or you would rather not maintain a
 separate theme repository at all, use the npm package instead — see
 [Use the npm package](#use-the-npm-package). It keeps your blog in one small
-repository and updates the theme with `pnpm add shirones@latest`.
+repository and updates the theme with `pnpm add @matsuzakayuki/shirone@latest`.
 
 ### Requirements
 
@@ -99,26 +99,26 @@ On Windows PowerShell installations where script execution is restricted, use `p
 
 ### Use the npm package
 
-Prefer not to clone the theme? Install it as the `shirones` npm package and
+Prefer not to clone the theme? Install it as the `@matsuzakayuki/shirone` npm package and
 scaffold a blog from an empty folder — no Astro starter and no manual installs:
 
 ```bash
 mkdir my-blog
 cd my-blog
-npx shirones init   # writes package.json, installs astro + the theme + peers
+npx @matsuzakayuki/shirone init   # writes package.json, installs astro + the theme + peers
 pnpm dev
 ```
 
-`init` creates `astro.config.mjs`, the typed configuration under `shirones/`,
+`init` creates `astro.config.mjs`, the typed configuration under `shirone/`,
 example content and static assets; `src/components/` and `src/layouts/` still
-work for overriding theme components. Re-run `npx shirones init` anytime to
-check for drift — it reports without changing anything. Run `npx shirones
+work for overriding theme components. Re-run `npx @matsuzakayuki/shirone init` anytime to
+check for drift — it reports without changing anything. Run `npx @matsuzakayuki/shirone
 init --update` to restore missing files, or `--force` to re-scaffold from the
 template. `public/` is yours to prune: files you delete there are neither
 reported nor restored, unless you ask for the template assets back with
-`npx shirones init --public`. See the [shirones wiki](https://github.com/yCENzh/shirones/wiki),
+`npx @matsuzakayuki/shirone init --public`. See the [Shirone-NPM wiki](https://github.com/LyraVoid/Shirone-NPM/wiki),
 [npm package mode](./docs/npm-package-mode.md) and the
-[shirones repository](https://github.com/yCENzh/shirones) for details.
+[Shirone-NPM repository](https://github.com/LyraVoid/Shirone-NPM) for details.
 
 ### Customize your site
 
@@ -137,7 +137,7 @@ Shirone keeps theme source, personal site content, and npm publishing responsibi
 | Repository | Use it for | What it contains |
 | --- | --- | --- |
 | [Shirone-Content](https://github.com/LyraVoid/Shirone-Content) | Running a blog in the external-content, dual-repository mode | A content template for posts, moments, data, media, and `config/*.yaml` overlays. Fork or clone it into your own repository, normally private, then point this theme repository at it. See the [content-separation guide](./docs/content-separation/README.md). |
-| [shirones](https://github.com/yCENzh/shirones) | Maintaining and publishing the `shirones` npm package | The manual build-and-publish pipeline. It pulls this repository at build time and deliberately contains no theme source; regular blog users install `shirones` rather than working in this repository. See [npm package mode](./docs/npm-package-mode.md). |
+| [Shirone-NPM](https://github.com/LyraVoid/Shirone-NPM) | Maintaining and publishing the `@matsuzakayuki/shirone` npm package | The manual build-and-publish pipeline. It pulls this repository at build time and deliberately contains no theme source; regular blog users install `@matsuzakayuki/shirone` rather than working in this repository. See [npm package mode](./docs/npm-package-mode.md). |
 
 ## Main Configuration
 
@@ -152,6 +152,7 @@ Shirone keeps theme source, personal site content, and npm publishing responsibi
 | `src/config/commentConfig.ts` | Optional comments via Twikoo/Giscus/Waline |
 | `src/config/musicConfig.ts` | Optional local, custom, Meting, or mixed music source |
 | `src/config/animeConfig.ts` | Anime page and local/Bangumi/Bilibili snapshot source |
+| `src/config/momentsConfig.ts` | Local moments by default, or optional Memos public / mixed source |
 
 ## Writing a Post
 
@@ -209,7 +210,7 @@ Use `pnpm build` as the build command and `dist` as the output directory. More d
 
 ## Documentation
 
-- [shirones wiki](https://github.com/yCENzh/shirones/wiki) - the user-facing guide: installation, configuration, content, component overrides, the CLI and troubleshooting
+- [Shirone-NPM wiki](https://github.com/LyraVoid/Shirone-NPM/wiki) - the user-facing guide: installation, configuration, content, component overrides, the CLI and troubleshooting
 - [`src/config/README.md`](./src/config/README.md) - configuration reference
 - [`docs/m3e-standard.md`](./docs/m3e-standard.md) - design tokens and component standard
 - [`docs/atomic-structure.md`](./docs/atomic-structure.md) - component layers and dependency rules

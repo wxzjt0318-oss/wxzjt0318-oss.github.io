@@ -1,5 +1,7 @@
 <script lang="ts">
 import Icon from "@components/atoms/display/Icon.svelte";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import { collapse } from "@utils/motion";
 
 export interface ArchiveItem {
@@ -20,8 +22,9 @@ export interface ArchiveGroup {
 
 let {
 	groups = [],
-	/** 单复数文案回调，如 (n) => `${n} 篇` */
-	countLabel = (count: number) => `${count} 篇`,
+	/** 单复数文案回调；默认按当前语言 postCount/postsCount 生成 */
+	countLabel = (count: number) =>
+		`${count} ${i18n(count === 1 ? I18nKey.postCount : I18nKey.postsCount)}`,
 	/** none 全部展开 / firstExpanded 多于一排时仅首年展开 */
 	collapsedByDefault = "firstExpanded" as "none" | "firstExpanded",
 	/** 由上层持久化后恢复的折叠状态 */
@@ -69,6 +72,10 @@ $effect(() => {
 	collapsed = createCollapsedState(groups);
 });
 
+function groupDomId(prefix: string, id: string) {
+	return `${prefix}-${id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
+}
+
 function toggleGroup(id: string) {
 	animatedGroupId = id;
 	collapsed[id] = !collapsed[id];
@@ -78,25 +85,35 @@ function toggleGroup(id: string) {
 
 <div class="m3-blog-archive {className}">
 	{#each groups as g (g.id)}
-		<section class="m3-blog-archive__group">
-			<button
-				type="button"
-				class="m3-blog-archive__header m3-state-layer"
-				aria-expanded={!collapsed[g.id]}
-				onclick={() => toggleGroup(g.id)}
-			>
-				<span class="m3-blog-archive__group-title">{g.title}</span>
-				<span class="m3-blog-archive__count">{countLabel(g.items.length)}</span>
-				<span
-					class="m3-blog-archive__chevron"
-					class:m3-blog-archive__chevron--open={!collapsed[g.id]}
-					aria-hidden="true"
+		<section
+			class="m3-blog-archive__group"
+			aria-labelledby={groupDomId("archive-group", g.id)}
+		>
+			<h2 class="m3-blog-archive__heading">
+				<button
+					id={groupDomId("archive-group", g.id)}
+					type="button"
+					class="m3-blog-archive__header m3-state-layer"
+					aria-expanded={!collapsed[g.id]}
+					aria-controls={groupDomId("archive-body", g.id)}
+					onclick={() => toggleGroup(g.id)}
 				>
-					<Icon icon="material-symbols:keyboard-arrow-down" />
-				</span>
-			</button>
+					<span class="m3-blog-archive__group-title">{g.title}</span>
+					<span class="m3-blog-archive__count">{countLabel(g.items.length)}</span>
+					<span
+						class="m3-blog-archive__chevron"
+						class:m3-blog-archive__chevron--open={!collapsed[g.id]}
+						aria-hidden="true"
+					>
+						<Icon icon="material-symbols:keyboard-arrow-down" />
+					</span>
+				</button>
+			</h2>
 			<div
+				id={groupDomId("archive-body", g.id)}
 				class="m3-blog-archive__body"
+				class:m3-blog-archive__body--collapsed={collapsed[g.id]}
+				inert={collapsed[g.id]}
 				use:collapse={{
 					open: !collapsed[g.id],
 					animate: animatedGroupId === g.id,
@@ -138,6 +155,15 @@ function toggleGroup(id: string) {
 		border-radius: var(--shape-corner-l)
 		& + &
 			margin-top: var(--m3e-space-4)
+
+	&__heading
+		margin: 0
+		font: inherit
+
+	&__body
+		overflow: hidden
+		&--collapsed
+			height: 0
 
 	&__header, &__item
 		display: flex
@@ -233,6 +259,7 @@ function toggleGroup(id: string) {
 		flex-shrink: 0
 		max-width: 100%
 
+	/* 480px 以下归档行纵向堆叠阈值 */
 	@media (max-width: 30rem)
 		&__item
 			flex-direction: column

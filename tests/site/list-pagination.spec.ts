@@ -176,14 +176,18 @@ for (const domain of ["friends", "anime"]) {
 		await ready(page, domain);
 		await next(page).click();
 		await expectToolsBelowNavbar(page, prefix);
-		await page.locator(`.${prefix}-section__search input`).fill("085");
+		await page
+			.locator(`.${prefix}-section .collection-filters__search input`)
+			.fill("085");
 		await expect(page).not.toHaveURL(/page=/);
 		await expect(page.locator(`.${prefix}-card`)).toHaveCount(1);
 		await expect(pager(page)).toHaveCount(0);
 		await expect(
-			page.locator(`.${prefix}-section__search input`),
+			page.locator(`.${prefix}-section .collection-filters__search input`),
 		).toBeFocused();
-		await page.locator(`.${prefix}-section__search input`).fill("");
+		await page
+			.locator(`.${prefix}-section .collection-filters__search input`)
+			.fill("");
 		await next(page).click();
 		await expectToolsBelowNavbar(page, prefix);
 		await page
@@ -326,7 +330,7 @@ test("slow covers and avatars stay local, failed and cached images settle", asyn
 	await ready(page, "anime");
 	await expect(page.locator(".anime-card__placeholder").first()).toBeVisible();
 	await expect(page.locator(".anime-card__cover").first()).toHaveAccessibleName(
-		"Anime 001 8",
+		"Anime 001 · Rating 8",
 	);
 	await expect(page.locator(".anime-card__cover-img").nth(1)).toHaveAttribute(
 		"data-image-state",
@@ -449,7 +453,7 @@ test("static blog pager keeps links and mobile jump working", async ({
 	await page.setViewportSize({ width: 1800, height: 1000 });
 	// This pager uses a deferred delegated script rather than a hydrated island.
 	await page.goto("/", { waitUntil: "load" });
-	const staticPager = page.locator(".m3-blog-pagination");
+	const staticPager = page.getByRole("navigation", { name: "Pagination" });
 	await expect(staticPager.locator('[aria-current="page"]')).toHaveText("1");
 	await staticPager
 		.getByRole("link", { name: "Next page", exact: true })
@@ -467,6 +471,15 @@ test("static blog pager keeps links and mobile jump working", async ({
 	await input.press("Enter");
 	await expect(input).toHaveCount(0);
 	await expect(page).toHaveURL(/\/2\/$/);
+	await expect(
+		staticPager.getByRole("button", { name: "Jump to page" }),
+	).toBeFocused();
+	await staticPager.getByRole("button", { name: "Jump to page" }).click();
+	await input.press("Escape");
+	await expect(input).toHaveCount(0);
+	await expect(
+		staticPager.getByRole("button", { name: "Jump to page" }),
+	).toBeFocused();
 	await staticPager.getByRole("button", { name: "Jump to page" }).click();
 	await input.fill("1");
 	await input.press("Enter");
