@@ -4,8 +4,10 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { AstroIntegration } from "astro";
 import {
+	type CommentProvider,
 	expressiveCodeShared,
 	IMAGE_ENDPOINT_ROUTE,
+	isDisabledCommentBundleFile,
 	isMusicBundleFile,
 	MUSIC_SIDEBAR_VIRTUAL_ID,
 	mdxOptions,
@@ -42,33 +44,33 @@ import {
 } from "./resolve/registry.ts";
 import { collectRoutes, filterRoutes } from "./routes.ts";
 import { sitemapNoIndexExclusion } from "./sitemap.ts";
-import type { ResolvedShironesPaths, ShironesOptions } from "./types.ts";
+import type { ResolvedShironePaths, ShironeOptions } from "./types.ts";
 import {
 	reportPeerViolations,
 	verifyPeerRequirements,
 } from "./verify-peers.ts";
-import { shironesActiveLocale } from "./vite/active-locale.ts";
-import { shironesFallbackResolver } from "./vite/fallback-resolver.ts";
-import { shironesIconRegeneration } from "./vite/icon/regeneration.ts";
+import { shironeActiveLocale } from "./vite/active-locale.ts";
+import { shironeFallbackResolver } from "./vite/fallback-resolver.ts";
+import { shironeIconRegeneration } from "./vite/icon/regeneration.ts";
 import {
 	copyMermaidVendor,
 	type MermaidVendorTarget,
 	resolveMermaidVendor,
-	shironesMermaidVendor,
+	shironeMermaidVendor,
 } from "./vite/mermaid-vendor.ts";
-import { shironesOverlay } from "./vite/overlay.ts";
-import { shironesSsrNodeShims } from "./vite/ssr-node-shims.ts";
-import { shironesThumbnailsRegeneration } from "./vite/thumbnails/regeneration.ts";
+import { shironeOverlay } from "./vite/overlay.ts";
+import { shironeSsrNodeShims } from "./vite/ssr-node-shims.ts";
+import { shironeThumbnailsRegeneration } from "./vite/thumbnails/regeneration.ts";
 
 export type {
-	ShironesFontOptions,
-	ShironesOptions,
-	ShironesPaths,
+	ShironeFontOptions,
+	ShironeOptions,
+	ShironePaths,
 } from "./types.ts";
 
 // NOTE: `defineCollections` function is no longer exported. The schemas
 // (`postSchema`, `momentSchema`, `specSchema`) are exported from
-// `shirones/collections` for users to use inline in their
+// `@matsuzakayuki/shirone/collections` for users to use inline in their
 // `src/content.config.ts` with \`defineCollection\` from "astro:content".
 // This ensures Astro's typegen works correctly in both source and package modes.
 
@@ -79,7 +81,7 @@ const RESOLVED_MUSIC_VIRTUAL_ID = `\0${MUSIC_SIDEBAR_VIRTUAL_ID}`;
  * package. Without these, every `@/...` import inside the injected pages would
  * resolve against the *user's* `src/`, which does not contain the theme.
  */
-function createAliases(paths: ResolvedShironesPaths) {
+function createAliases(paths: ResolvedShironePaths) {
 	const src = paths.packageSrc;
 
 	// `@iconify/svelte` ships `OfflineIcon.svelte`/`offline-functions.js` as
@@ -125,7 +127,7 @@ function createAliases(paths: ResolvedShironesPaths) {
  * is dropped instead of shipping dead code.
  */
 function createMusicSidebarPlugin(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedShironePaths,
 	enabled: boolean,
 	fullPlayer: boolean,
 ) {
@@ -135,7 +137,7 @@ function createMusicSidebarPlugin(
 	);
 
 	return {
-		name: "shirones:optional-music-sidebar",
+		name: "shirone:optional-music-sidebar",
 		enforce: "pre" as const,
 		resolveId(source: string) {
 			if (source === "virtual:shirone-full-player") return `\0${source}`;
@@ -166,20 +168,37 @@ function createMusicSidebarPlugin(
 }
 
 /**
+ * Drops comment provider chunks that the active configuration cannot reach.
+ * See isDisabledCommentBundleFile for why Rollup emits them even when disabled.
+ */
+function createCommentProviderPlugin(activeProvider: CommentProvider | null) {
+	return {
+		name: "shirone:optional-comment-provider",
+		generateBundle(_options: unknown, bundle: Record<string, unknown>) {
+			for (const fileName of Object.keys(bundle)) {
+				if (isDisabledCommentBundleFile(fileName, activeProvider)) {
+					delete bundle[fileName];
+				}
+			}
+		},
+	};
+}
+
+/**
  * The Shirone theme, packaged as an Astro integration.
  *
  * ```js
  * // astro.config.mjs
  * import { defineConfig } from "astro/config";
- * import shirones from "shirones";
+ * import shirone from "@matsuzakayuki/shirone";
  *
  * export default defineConfig({
- *   integrations: [shirones()],
+ *   integrations: [shirone()],
  * });
  * ```
  */
-export function shirones(options: ShironesOptions = {}): AstroIntegration {
-	let paths: ResolvedShironesPaths;
+export function shirone(options: ShironeOptions = {}): AstroIntegration {
+	let paths: ResolvedShironePaths;
 	// Mutable holder shared by config:setup (which builds the registry) and
 	// server:setup (which rebuilds it when an override file changes in dev).
 	const registryRef: OverrideRegistryRef = { overrides: new Map() };
@@ -192,7 +211,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 	let assetTarget: MermaidVendorTarget = { base: "/", assets: "_astro" };
 
 	return {
-		name: "shirones",
+		name: "shirone",
 		hooks: {
 			"astro:config:setup": async ({
 				config,
@@ -215,7 +234,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 				});
 				if (reportPeerViolations(peerViolations, logger, paths.projectRoot)) {
 					throw new Error(
-						"[shirones] the project is missing dependencies the theme requires — " +
+						"[shirone] the project is missing dependencies the theme requires — " +
 							"see the error above for the list and the install command.",
 					);
 				}
@@ -285,7 +304,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 				if (!paths.isThemeRepo && !existsSync(paths.configDir)) {
 					logger.warn(
 						`No configuration found at ${paths.configDir}. ` +
-							"Run `npx shirones init` to scaffold it.",
+							"Run `npx shirone init` to scaffold it.",
 					);
 				}
 
@@ -341,6 +360,18 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 					musicWidgetEnabled && resolveMusicOptions(musicConfig) !== null;
 				const umamiShareUrl = resolveUmamiOptions(umamiConfig)?.shareUrl;
 
+				const commentModule = await loadConfigModule(
+					paths,
+					"commentConfig",
+					registryRef,
+				);
+				const commentConfig = commentModule.commentConfig as unknown;
+				const resolveCommentOptions = commentModule.resolveCommentOptions as (
+					c: unknown,
+				) => { provider?: CommentProvider } | null;
+				const commentProvider =
+					resolveCommentOptions(commentConfig)?.provider ?? null;
+
 				// ── 2. Watch config files so the dev server restarts on edits ───
 				if (command === "dev" && existsSync(paths.configDir)) {
 					addWatchFile(pathToFileURL(paths.configDir));
@@ -376,6 +407,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 						subset: options.fonts?.subset ?? command === "build",
 						extraCharacters:
 							(options.fonts?.extraCharacters ?? "") + plugins.fontCharacters,
+						lang: siteConfig.lang,
 					},
 					{
 						info: (m) => logger.info(`[fonts] ${m}`),
@@ -434,7 +466,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 						// Lets the site's server code check that it sees the same
 						// plugin-script Markdown extensions as this process.
 						define: {
-							__SHIRONES_MARKDOWN_DIGEST__: JSON.stringify(
+							__SHIRONE_MARKDOWN_DIGEST__: JSON.stringify(
 								plugins.markdown.digest,
 							),
 						},
@@ -455,28 +487,29 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 							...(paths.isThemeRepo
 								? []
 								: [
-										shironesOverlay({
+										shironeOverlay({
 											paths,
 											components: options.components,
 											registryRef,
 										}),
 									]),
-							shironesFallbackResolver(paths),
-							shironesActiveLocale(paths, siteConfig?.lang),
-							shironesMermaidVendor(paths, mermaidVendor, () => assetTarget),
-							shironesIconRegeneration(paths, logger, [
+							shironeFallbackResolver(paths),
+							shironeActiveLocale(paths, siteConfig?.lang),
+							shironeMermaidVendor(paths, mermaidVendor, () => assetTarget),
+							shironeIconRegeneration(paths, logger, [
 								...Object.values(options.components ?? {}).map((target) =>
 									resolve(paths.projectRoot, target),
 								),
 								...plugins.iconSources,
 							]),
-							shironesThumbnailsRegeneration(paths),
-							shironesSsrNodeShims(),
+							shironeThumbnailsRegeneration(paths),
+							shironeSsrNodeShims(),
 							createMusicSidebarPlugin(
 								paths,
 								musicEnabled,
 								musicConfig?.fullPlayer !== false,
 							),
+							createCommentProviderPlugin(commentProvider),
 							(await import("@tailwindcss/vite")).default(),
 						] as never,
 						optimizeDeps: {
@@ -492,7 +525,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 						// config: stripping console.log from a user's own code in
 						// package mode would be wrong. The in-repo checkout *is* the
 						// source project, so it opts back in below — see
-						// docs/plans/single-source-config.md (Q3, in the shirones
+						// docs/plans/single-source-config.md (Q3, in the shirone
 						// pipeline repository).
 						build: viteBuildShared,
 						// The theme's own repository build re-enables console-stripping
@@ -614,7 +647,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 						});
 					} catch (error) {
 						throw new Error(
-							`[shirones] plugin "${plugin}" threw in onBuildDone(): ${
+							`[shirone] plugin "${plugin}" threw in onBuildDone(): ${
 								error instanceof Error ? error.message : String(error)
 							}`,
 							{ cause: error },
@@ -655,7 +688,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
  * unresolvable entry produces a "Failed to resolve dependency" warning.
  */
 export function prebundleCandidates(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedShironePaths,
 	specifiers: string[],
 	command: ConfigCommand = "dev",
 ): string[] {
@@ -680,13 +713,13 @@ export function prebundleCandidates(
 
 /** Package mode only: alias imports resolve into `node_modules`, where Vite's
  * dep scanner would pre-bundle them without the overlay. See pitfalls §1.9. */
-export function prebundleExclude(paths: ResolvedShironesPaths): string[] {
+export function prebundleExclude(paths: ResolvedShironePaths): string[] {
 	return paths.isThemeRepo ? [] : ALIAS_NAMESPACES;
 }
 
 /**
  * Instantiate the integrations the theme depends on. Users get them for free so
- * a fresh project only needs `integrations: [shirones()]`.
+ * a fresh project only needs `integrations: [shirone()]`.
  */
 /**
  * The `command` value `astro:config:setup` hands us, derived from the hook
@@ -698,7 +731,7 @@ type ConfigCommand = Parameters<
 >[0]["command"];
 
 async function createBundledIntegrations(
-	paths: ResolvedShironesPaths,
+	paths: ResolvedShironePaths,
 	command: ConfigCommand,
 	options: {
 		umamiShareUrl?: string;
@@ -815,4 +848,4 @@ async function createBundledIntegrations(
 	];
 }
 
-export default shirones;
+export default shirone;

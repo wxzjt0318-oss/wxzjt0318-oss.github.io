@@ -256,6 +256,7 @@ pnpm.cmd fonts:check
 ### 1. Dev（开发）与 Build（构建）双模工作流
 - **`pnpm.cmd dev` 开发环境**：自动直连原始全量字体文件。在写文章时，输入的任何生僻汉字与假名都立即实时渲染，**零等待、极速 HMR**。
 - **`pnpm.cmd build` 生产构建**：自动触发字体子集化，将全站文字提取并生成专属 `.subset.woff2`。原始 TTF/OTF 只作为构建输入，不得复制到 `dist/` 或被生产 CSS 引用。
+- 界面文案只扫描 `siteConfig.lang` 对应的语言词典与英文回退（与生产构建只打包当前语言词典一致），不扫描其余词典。
 
 ### 2. 涵盖所有音乐模式的文字采集
 文字采集器（`scripts/fonts/text-collector.mjs`）能自动识别 `musicConfig.provider`：
@@ -263,7 +264,7 @@ pnpm.cmd fonts:check
 - **`custom` 自定义列表**：扫描 `musicConfig.tracks` 中的所有曲目文字；
 - **`meting` / `mixed` 云端歌单与混合模式**：自动请求 Meting 远端歌单接口，将远端歌单中的所有歌曲标题、歌手与专辑文字一并纳入子集提取池中，**彻底杜绝远端歌单歌名缺字**！
   `pnpm build` 走的是集成内的同一套采集（`src/integration/fonts.ts`）：接口请求失败或返回空歌单时，会退回上一次成功取到的歌单文字（`src/assets/fonts/.subset/meting-text.cache`，同一歌单才复用：按 `server`、`type`、`id`、`api` 判定，改 `preload` 不会作废这份记录），没有这份记录时才只用本地文字。单独执行的 `pnpm fonts:subset` 没有这层兜底。
-  双仓部署示例在构建前恢复最近的歌单缓存，构建成功后单独保存，不跟随图片缓存键。npm 包模式的对应文件是 `.shirones/fonts/meting-text.cache`。
+  双仓部署示例在构建前恢复最近的歌单缓存，构建成功后单独保存，不跟随图片缓存键。npm 包模式的对应文件是 `.shirone/fonts/meting-text.cache`。
 
 ### 3. 单独执行子集化命令
 ```powershell

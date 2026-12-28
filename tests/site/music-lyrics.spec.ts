@@ -18,6 +18,20 @@ test("歌词时间、偏移、多时间戳及双语合并", () => {
 	expect(parseLyrics("[00:00]あいう（测试）")).toEqual([
 		{ time: 0, text: "あいう", translation: "测试" },
 	]);
+	expect(
+		parseLyrics(
+			"[00:01.00]Hello (你好)\n[00:02.00]Hello (yeah)\n[00:03.00]你好（合唱）\n[00:04.00]テスト用の紙とペン (Fixture phrase) (测试用纸笔（Fixture phrase）)",
+		),
+	).toEqual([
+		{ time: 1, text: "Hello", translation: "你好" },
+		{ time: 2, text: "Hello (yeah)" },
+		{ time: 3, text: "你好（合唱）" },
+		{
+			time: 4,
+			text: "テスト用の紙とペン (Fixture phrase)",
+			translation: "测试用纸笔（Fixture phrase）",
+		},
+	]);
 	expect(lyricIndex(parseLyrics("line one\nline two"), 10)).toBe(-1);
 });
 
@@ -209,6 +223,44 @@ test("在线歌单按需载入歌词，临时错误可重试", async ({ page }) 
 	expect(calls).toBe(2);
 });
 
+test("外链音频按需加载部署子路径下的本站歌词", async ({ page }) => {
+	const source = "https://audio.example.test/music/demo.mp3";
+	const lyricsPath = "/blog/music/demo.lrc";
+	const requests: string[] = [];
+	await page.route("**/music/demo.lrc", (route) => {
+		requests.push(new URL(route.request().url()).pathname);
+		return route.fulfill({
+			body: "[00:00]First fixture line\n[00:01]Second fixture line",
+			contentType: "text/plain",
+		});
+	});
+	await mountMusicClient(
+		page,
+		{
+			...defaultTestOptions,
+			provider: "custom",
+			playlist: [
+				{
+					id: "remote",
+					title: "Remote fixture",
+					source,
+					lyrics: "/music/demo.lrc",
+				},
+			],
+		},
+		true,
+		"/blog/",
+	);
+	const toggle = page.locator(".music-lyrics-toggle");
+	await expect(toggle).toBeVisible();
+	expect(requests).toEqual([]);
+	await toggle.evaluate((el: HTMLElement) => el.click());
+	await expect(
+		page.locator('#sidebar-music-lyrics [aria-current="true"]'),
+	).toHaveText("First fixture line");
+	expect(requests).toEqual([lyricsPath]);
+});
+
 test("空歌词响应关闭面板并隐藏入口", async ({ page }) => {
 	await page.route("**/test.lrc", (route) =>
 		route.fulfill({ body: "[ar:Test]\n[00:00]", contentType: "text/plain" }),
@@ -248,4 +300,139 @@ test("快速切歌取消旧请求，保留新歌词", async ({ page }) => {
 	await expect(page.locator("#sidebar-music-lyrics .line")).toHaveText(
 		"纯文本歌词",
 	);
+});
+
+test("在线歌单兼容常见平台的歌词响应格式", async ({ page }) => {
+	const b64 = (value: string) => Buffer.from(value, "utf8").toString("base64");
+	const responses: Record<
+		string,
+		{
+			contentType: string;
+			body: string;
+			count: number;
+			text: string;
+			translation: string;
+		}
+	> = {
+		netease: {
+			contentType: "application/json",
+			body: JSON.stringify({
+				lrc: { lyric: "[00:00.00]テストの青い箱" },
+				tlyric: { lyric: "[00:00.00]测试的蓝色盒子" },
+			}),
+			count: 1,
+			text: "テストの青い箱",
+			translation: "测试的蓝色盒子",
+		},
+		tencent: {
+			contentType: "text/plain",
+			body: `MusicJsonCallback(${JSON.stringify({
+				lyric: b64("[ti:Song]\r\n[kana:1]\r\n[00:00.00]I&apos;m here"),
+				trans: b64("[00:00.00]我在这里"),
+			})})`,
+			count: 1,
+			text: "I'm here",
+			translation: "我在这里",
+		},
+		kugou: {
+			contentType: "text/plain",
+			body: "[00:00.00]Hello (你好)\r\n[00:01.00]Hello (yeah)",
+			count: 2,
+			text: "Hello",
+			translation: "你好",
+		},
+		kuwo: {
+			contentType: "text/plain",
+			body: b64("[00:00.00]Kuwo line\n[00:00.00]第二行"),
+			count: 1,
+			text: "Kuwo line",
+			translation: "第二行",
+		},
+	};
+	const tracks = Object.keys(responses).map((server) => ({
+		name: server,
+		artist: "Artist",
+		url: `https://music.example.test/${server}.mp3`,
+		lrc: `https://music.example.test/${server}.lrc`,
+	}));
+	await page.route("**/meting/**", (route) => route.fulfill({ json: tracks }));
+	for (const [server, response] of Object.entries(responses)) {
+		await page.route(`https://music.example.test/${server}.lrc`, (route) =>
+			route.fulfill({
+				contentType: response.contentType,
+				body: response.body,
+			}),
+		);
+	}
+	await mountMusicClient(
+		page,
+		{
+			...defaultTestOptions,
+			provider: "meting",
+			playlist: [],
+			meting: { id: "123" },
+		},
+		true,
+	);
+	await page.locator(".music-player__playlist-toggle").click();
+	await expect(page.locator(".music-player__playlist-item")).toHaveCount(4);
+	const toggle = page.locator(".music-lyrics-toggle");
+	for (const [index, expected] of Object.values(responses).entries()) {
+		if (index > 0)
+			await page.getByRole("button", { name: "Next track" }).click();
+		await expect(toggle).toBeVisible();
+		await toggle.click();
+		await expect(page.locator("#sidebar-music-lyrics .line")).toHaveCount(
+			expected.count,
+		);
+		const current = page.locator('#sidebar-music-lyrics [aria-current="true"]');
+		await expect(current.locator("span")).toHaveText(expected.text);
+		await expect(current.locator("small")).toHaveText(expected.translation);
+		await toggle.click();
+	}
+});
+
+test("常见平台的纯音乐占位响应视为无歌词", async ({ page }) => {
+	const notices = [
+		"[00:00.00]此歌曲为没有填词的纯音乐，请您欣赏",
+		"[00:00.00]这似乎是一首纯音乐呢，请尽情欣赏它吧！",
+	];
+	await page.route("**/meting/**", (route) =>
+		route.fulfill({
+			json: notices.map((_, index) => ({
+				name: `Instrumental ${index}`,
+				url: `https://music.example.test/inst-${index}.mp3`,
+				lrc: `https://music.example.test/inst-${index}.lrc`,
+			})),
+		}),
+	);
+	for (const [index, notice] of notices.entries()) {
+		await page.route(`https://music.example.test/inst-${index}.lrc`, (route) =>
+			route.fulfill({ contentType: "text/plain", body: notice }),
+		);
+	}
+	await mountMusicClient(
+		page,
+		{
+			...defaultTestOptions,
+			provider: "meting",
+			playlist: [],
+			meting: { id: "123" },
+		},
+		true,
+	);
+	await page.locator(".music-player__playlist-toggle").click();
+	await expect(page.locator(".music-player__playlist-item")).toHaveCount(2);
+	const toggle = page.locator(".music-lyrics-toggle");
+	for (const [index] of notices.entries()) {
+		if (index > 0)
+			await page.getByRole("button", { name: "Next track" }).click();
+		await expect(toggle).toBeVisible();
+		await toggle.click();
+		await expect(toggle).toBeHidden();
+		await expect(page.locator("#sidebar-music-lyrics")).toHaveAttribute(
+			"aria-hidden",
+			"true",
+		);
+	}
 });

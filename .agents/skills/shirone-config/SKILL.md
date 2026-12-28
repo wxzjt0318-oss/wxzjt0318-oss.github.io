@@ -1,6 +1,6 @@
 ---
 name: shirone-config
-description: Configuring a Shirone blog site - site identity, theme colors, navigation, sidebar, pages, comments, Umami analytics, music, anime sources, fonts, llms.txt, npm package initialization, and build/deploy. Use when enabling or tuning features, changing site behavior, preparing deployment, or configuring a project that consumes shirones.
+description: Configuring a Shirone blog site - site identity, theme colors, navigation, sidebar, pages, comments, Umami analytics, music, anime sources, moments Memos sources, fonts, llms.txt, npm package initialization, and build/deploy. Use when enabling or tuning features, changing site behavior, preparing deployment, or configuring a project that consumes shirone.
 ---
 
 # Shirone 站点配置
@@ -27,6 +27,7 @@ description: Configuring a Shirone blog site - site identity, theme colors, navi
 | `umamiConfig.ts` | Umami 数据统计：公开分享统计读取，以及可选的官方访问采集脚本 |
 | `musicConfig.ts` | 侧栏音乐(当前默认启用，可手动关闭；local/custom/meting/mixed 四种模式)。`fullPlayer: false` 仅关闭完整播放器（省略时开启），保留侧栏。`showLyrics: true` 启用侧栏歌词，来源优先级见 `src/config/README.md`。`parseMetadata: true` 可从 `public/` 下的本地音频补全标签，手填字段优先，默认关闭。 |
 | `animeConfig.ts` | 追番页数据源:本地 / Bangumi 快照 / Bilibili 快照 |
+| `momentsConfig.ts` | 动态页开关与数据源:`provider` 为 `local`（默认）/ `memos` / `mixed`，及 `memos` 公开 API 参数 |
 | `fontConfig.ts` | 字体(构建期 TTF→WOFF2 子集化) |
 | `llmsConfig.ts` | 生成 AI 友好的 `/llms.txt` 与 `/llms-full.txt` |
 | `skillsConfig.ts` 等页面配置 | 技能/项目/时间线/设备/游戏页开关与分类,内容在对应 `src/data/*.ts`；友链、罗盘、番剧和音乐数据也在该目录维护 |
@@ -57,7 +58,7 @@ description: Configuring a Shirone blog site - site identity, theme colors, navi
 
 ## 音乐播放器配置
 
-先读 `src/config/README.md` 的「侧栏音乐启用契约与四种模式」及 `src/config/musicConfig.ts`。安装项目改 `shirones/config/` 下的同名配置，保留用户原有歌单和播放偏好。
+先读 `src/config/README.md` 的「侧栏音乐启用契约与四种模式」及 `src/config/musicConfig.ts`。安装项目改 `shirone/config/` 下的同名配置，保留用户原有歌单和播放偏好。
 
 1. 同时核对音乐总开关、侧栏 `music` 条目和数据源。`local` 使用本地清单，`custom` 必须提供 `tracks`，`meting` 使用在线资源，`mixed` 将在线曲目追加到本地清单。`local` / `mixed` 的 `tracks` 会替代清单。
 2. 在线歌单填写 `meting.server`（网易云 `netease`、QQ 音乐 `tencent`）、`type: "playlist"` 和字符串 `id`。确认希望交互后请求（`preload: "none"`）还是进入视口时预取歌单信息（`"metadata"`）。本地录入交给 `shirone-data`。
@@ -73,7 +74,16 @@ description: Configuring a Shirone blog site - site identity, theme colors, navi
 2. **官方访问采集**：只有在站点所有者明确要求上报访问数据时，才同时填写 `websiteId` 和 `scriptUrl`。任一字段为空，都不得加载官方 Umami 脚本。
 3. **安全默认**：新项目或未配置时保留 `enable: false`、`shareUrl: ""`、`websiteId: ""`、`scriptUrl: ""`。不要把临时服务器地址、share token、API key 或私密凭据写入 skill 或提交。
 4. **零额外负担与稳定 UI**：关闭或配置不完整时必须没有外部请求、统计 DOM、客户端运行时和功能样式；开启后统计 UI 先由 SSR 输出占位，异步数值只替换固定槽位内的文本，不得造成布局抖动。
-5. **开发服务器**：使用 `shirones()` 的项目修改 Umami 配置后要重启 Astro dev server。集成会在启动时读取配置，已经运行的进程不会因热更新重新创建集成。
+5. **开发服务器**：使用 `shirone()` 的项目修改 Umami 配置后要重启 Astro dev server。集成会在启动时读取配置，已经运行的进程不会因热更新重新创建集成。
+
+## 动态 Memos 数据源
+
+先读 `src/config/README.md` 的 `momentsConfig.ts` 条目、`src/config/momentsConfig.ts` 与 `docs/remote-data-system.md`（重试、降级与凭据契约）。安装项目改 `shirone/config/momentsConfig.ts`，内容分离项目改 `config/moments.yaml`（领域键 `moments`）。
+
+1. **默认保持 `local`**：默认 `provider: "local"` 不请求远端也不加载适配器。用户明确要求接 Memos 时才改 `provider: "memos"` 或 `"mixed"`，不要擅自改变默认值。
+2. **只配公开只读端点**：`memos.apiUrl` 按实例版本填写（Memos 26.x 用 `https://.../api/memos`，0.30/0.31 用 `https://.../api/v1/memos`），`assetBaseUrl` 留空自动推导。客户端在浏览器拉取且 URL 会进 SSR props，**严禁**在 `apiUrl` / `assetBaseUrl` 中写 token 或 `?token=` 等凭据参数（会被 `resolveMomentsMemosOptions()` 拒绝并静默回本地）。需登录才能看的私密内容不要用此功能，改用本地动态。
+3. **降级与展示预期**：`memos` 默认 `fallbackToLocal: true`（有本地内容时后台拉取，失败静默保留本地；设 `false` 且无本地展示时失败才出重试按钮）；`mixed` 把本地与远端合并，评论和私密条目会被过滤。开启 `memos` 替换成功后页面不再展示本地（含本地加密）动态。
+4. **验证**：单测 `node --test tests/moments-memos.test.mjs`；默认模式跑 `npx.cmd playwright test tests/site/moments.spec.ts tests/site/moments-memos.spec.ts`。测启用态时先让 `CONTENT_DIR` 指向 `tests/fixtures/content/moments-memos` 执行 `content:sync`（PowerShell 用 `$env:CONTENT_DIR="tests/fixtures/content/moments-memos"; pnpm.cmd content:sync`），跑 `npx.cmd playwright test tests/site/moments-memos.spec.ts`；测完恢复 `src/user/user-config.ts`（PowerShell 用 `git checkout -- src/user/user-config.ts`），不要留下 fixture 配置。
 
 ## 构建与部署(摘要)
 
@@ -98,4 +108,4 @@ description: Configuring a Shirone blog site - site identity, theme colors, navi
 
 ## npm 包模式配置
 
-运行 `npx.cmd shirones init` 后，用户配置位于 `shirones/config/`，内容位于 `shirones/content/`。不要编辑 `node_modules/shirones/src/`；包模式的路径和覆盖规则以 `docs/npm-package-mode.md`、`docs/packaging-contract.md` 为准。修改主题默认值时遵循 `rules/project-rules.md` 第 12 节，并同时验证源码模式和包模式。
+运行 `npx.cmd shirone init` 后，用户配置位于 `shirone/config/`，内容位于 `shirone/content/`。不要编辑 `node_modules/shirone/src/`；包模式的路径和覆盖规则以 `docs/npm-package-mode.md`、`docs/packaging-contract.md` 为准。修改主题默认值时遵循 `rules/project-rules.md` 第 12 节，并同时验证源码模式和包模式。

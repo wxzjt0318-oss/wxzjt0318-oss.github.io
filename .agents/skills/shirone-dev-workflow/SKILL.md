@@ -7,7 +7,7 @@ description: Daily development workflow for the Shirone Astro blog theme - envir
 
 修改 Markdown、i18n 或 Node 直接加载的测试路径时，先阅读 `docs/ci-and-node-tests.md`。Node 的类型擦除不能执行运行时 TypeScript `enum`；需要 enum 形状的 key 时使用 `.mjs` 运行时桥接和 `.d.mts` 类型声明。翻译仍必须通过 `i18n()` 和 locale 注册表。
 
-将 `node --test "tests/**/*.test.mjs"` 与 `npx.cmd astro check` 串行执行：Astro check 会触发内容同步，可能与 `tests/content/*` 夹具竞争。检查 GitHub 失败时，先用 `gh run view <run-id> --json status,conclusion,headSha,jobs,url` 查看摘要，再用 `gh run view <run-id> --job <job-id> --log-failed` 查看失败日志。
+将 `node --test "tests/**/*.test.mjs"` 与 `npx.cmd astro check`、类型检查严格串行执行，不要并发跑：Astro check 会触发内容同步、可能与 `tests/content/*` 夹具竞争，而配置覆盖单测会临时往 `src/user/user-config.ts` 写入故意非法的键再恢复，并发跑 `type-check` / `svelte-check` 会读到中间值误报（见 `docs/ci-and-node-tests.md`）。检查 GitHub 失败时，先用 `gh run view <run-id> --json status,conclusion,headSha,jobs,url` 查看摘要，再用 `gh run view <run-id> --job <job-id> --log-failed` 查看失败日志。
 
 # Shirone 开发工作流
 
@@ -59,8 +59,8 @@ Shirone 是 Astro 7 + Svelte 5 + Tailwind 4 + Stylus + pnpm 的 M3E 博客主题
 
 ## npm 包模式与发布
 
-Shirone 同时支持源码 checkout 和已发布的 `shirones` npm 包。修改主题源码前先阅读 `docs/npm-package-mode.md`、`docs/packaging-contract.md`，并遵循 `rules/project-rules.md` 第 12 节，确保源码模式与包模式同步。包模式下禁止通过 `process.cwd()` 读取主题自有文件。
+Shirone 同时支持源码 checkout 和已发布的 `shirone` npm 包。修改主题源码前先阅读 `docs/npm-package-mode.md`、`docs/packaging-contract.md`，并遵循 `rules/project-rules.md` 第 12 节，确保源码模式与包模式同步。包模式下禁止通过 `process.cwd()` 读取主题自有文件。
 
-进行包模式冒烟测试时，在临时项目运行 `npx.cmd shirones init`，检查 `shirones/`、`public/`、项目根依赖和 pnpm 构建脚本许可配置。先运行 `pnpm.cmd check:manifest`、`npx.cmd astro check`、`pnpm.cmd type-check`、`pnpm.cmd build`，再在包模式临时项目运行 `astro build` 和开发服务器冒烟测试。
+进行包模式冒烟测试时，在临时项目运行 `npx.cmd shirone init`，检查 `shirone/`、`public/`、项目根依赖和 pnpm 构建脚本许可配置。先运行 `pnpm.cmd check:manifest`、`npx.cmd astro check`、`pnpm.cmd type-check`、`pnpm.cmd build`，再在包模式临时项目运行 `astro build` 和开发服务器冒烟测试。
 
 发布由独立的包发布流水线在 Actions 中手动触发；合并主题代码不会自动发布。合并前使用发布流水线的“Build and validate, but do not publish”模式预演。npm 版本以本仓库 `package.json` 的 `version` 为准；发布仓库与 ref 应由流水线配置提供，不要在主题文档中写死个人 fork。

@@ -20,6 +20,10 @@ const { tags = [], class: className } = Astro.props;
 </div>
 
 <style lang="stylus">
+.m3-blog-taglist
+	@media (pointer: coarse)
+		row-gap: 1rem
+
 .m3-blog-taglist :global(.m3-chip)
 	max-width: 100%
 	min-height: 2rem
@@ -29,10 +33,4 @@ const { tags = [], class: className } = Astro.props;
 	--m3e-state-color: var(--primary)
 	&:focus-visible
 		outline-offset: -2px
-	&:hover, &:focus-visible
-		background: var(--secondary-container)
-		color: var(--on-secondary-container)
-	&:active
-		background: var(--primary-container)
-		color: var(--on-primary-container)
 </style>

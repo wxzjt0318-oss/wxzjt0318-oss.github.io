@@ -10,6 +10,7 @@ export const tr: Translation = {
 
 	[Key.home]: "Anasayfa",
 	[Key.about]: "Hakkında",
+	[Key.aboutDescription]: "Yazar ve bu site hakkında",
 	[Key.archive]: "Arşiv",
 	[Key.archiveGroup]: "Arşivi grupla",
 	[Key.archiveGroupYear]: "Yıla göre",
@@ -17,6 +18,26 @@ export const tr: Translation = {
 	[Key.archiveGroupTag]: "Etikete göre",
 	[Key.search]: "Ara",
 	[Key.clear]: "Temizle",
+	[Key.loadingLabel]: "Yükleniyor",
+	[Key.viewPostsByCategory]:
+		"{category} kategorisindeki tüm gönderileri görüntüle",
+	[Key.viewPostsByTag]: "{tag} etiketli tüm gönderileri görüntüle",
+	[Key.chipRemove]: "{label} öğesini kaldır",
+	[Key.albumsFilterLabel]: "Albümleri etikete göre filtrele",
+	[Key.friendsFilterLabel]: "Arkadaşları etikete göre filtrele",
+	[Key.momentsFilterLabel]: "Anları etikete göre filtrele",
+	[Key.compassFilterLabel]: "Siteleri gruba göre filtrele",
+	[Key.animeFilterLabel]: "Animeleri duruma göre filtrele",
+	[Key.moreOptions]: "Diğer seçenekler",
+	[Key.ratingLabel]: "Puan",
+	[Key.momentMood]: "Ruh hali",
+	[Key.photoFallback]: "Fotoğraf {index}",
+	[Key.projectsFeatured]: "Öne çıkan",
+	[Key.skillsCount]: "beceri",
+	[Key.skillsNoResults]: "Filtreyle eşleşen beceri yok",
+	[Key.protectedContentError]: "Korumalı içerik okunamadı",
+	[Key.categoryCount]: "kategori",
+	[Key.tagCount]: "etiket",
 
 	[Key.friends]: "Arkadaşlar",
 	[Key.friendsNoResults]: "Filtrelerle eşleşen arkadaş yok",
@@ -27,6 +48,7 @@ export const tr: Translation = {
 
 	[Key.moments]: "Anlar",
 	[Key.momentsNoResults]: "Filtrelerle eşleşen an yok",
+	[Key.momentsLoadFailed]: "Anlar yüklenemedi",
 	[Key.momentsBanner]: "Kısa notlar — hayat, iş ve küçük mutluluklar.",
 	[Key.momentsCount]: "an",
 	[Key.momentsCounts]: "an",
@@ -47,6 +69,7 @@ export const tr: Translation = {
 	[Key.animeBanner]:
 		"İzleme listem — izlediklerim, bitirdiklerim ve sırada bekleyenler.",
 	[Key.animeNoResults]: "Filtrenize uyan anime yok",
+	[Key.animeCount]: "anime",
 	[Key.animeCounts]: "anime",
 	[Key.animeStatusWatching]: "İzliyorum",
 	[Key.animeStatusCompleted]: "Tamamlandı",
@@ -70,6 +93,7 @@ export const tr: Translation = {
 	[Key.compassBanner]:
 		"Sık sık döndüğüm siteler — geliştirme araçları, dokümanlar ve tavşan delikleri.",
 	[Key.compassNoResults]: "Aramanızla eşleşen site yok",
+	[Key.compassCount]: "site",
 	[Key.compassCounts]: "site",
 
 	[Key.skills]: "Beceriler",
@@ -86,6 +110,7 @@ export const tr: Translation = {
 	[Key.projects]: "Projeler",
 	[Key.projectsBanner]:
 		"Uzun ömürlü olacak şekilde geliştirilen seçilmiş işler, deneyler ve sistemler.",
+	[Key.projectsCount]: "proje",
 	[Key.projectsCounts]: "proje",
 	[Key.projectCategories]: "Proje kategorileri",
 	[Key.projectPhaseShipped]: "Yayında",
@@ -99,6 +124,7 @@ export const tr: Translation = {
 	[Key.devices]: "Cihazlarım",
 	[Key.devicesBanner]:
 		"Günlük iş akışımı güçlendiren donanım, aletler ve cihazlar.",
+	[Key.devicesCount]: "cihaz",
 	[Key.devicesCounts]: "cihaz",
 	[Key.devicesNoResults]: "Filtrelere uyan cihaz bulunamadı",
 	[Key.devicesSearchPlaceholder]: "İsim, marka veya özelliklere göre ara...",
@@ -113,6 +139,7 @@ export const tr: Translation = {
 	[Key.games]: "Oyunlar",
 	[Key.gamesBanner]:
 		"Oynadığım oyunlar — kapak görseli, puan, oynama süresi ve kısa incelemeler.",
+	[Key.gamesCount]: "oyun",
 	[Key.gamesCounts]: "oyun",
 	[Key.gamesNoResults]: "Filtrelerle eşleşen oyun yok",
 	[Key.gamesSearchPlaceholder]: "Başlık, geliştirici veya türe göre ara...",
@@ -148,6 +175,7 @@ export const tr: Translation = {
 	[Key.timelineBanner]:
 		"Büyüme yolculuğu, kilometre taşları ve unutulmaz anlar.",
 	[Key.timelineFeatured]: "Öne çıkan",
+	[Key.timelineCount]: "dönüm noktası",
 	[Key.timelineCounts]: "dönüm noktası",
 	[Key.timelineCategories]: "Zaman çizelgesi kategorileri",
 	[Key.timelineNoResults]:
@@ -156,6 +184,7 @@ export const tr: Translation = {
 	[Key.albums]: "Albümler",
 	[Key.albumsBanner]: "Yerlerin, insanların ve geçen anların görsel arşivi.",
 	[Key.albumsNoResults]: "Filtrelerle eşleşen albüm yok",
+	[Key.albumsCount]: "albüm",
 	[Key.albumsCounts]: "albüm",
 	[Key.albumsBack]: "Albümlere dön",
 	[Key.albumsPhotos]: "fotoğraf",
@@ -403,7 +432,7 @@ export const tr: Translation = {
 	[Key.layoutGrid]: "Izgara",
 	[Key.resetConfirmTitle]: "Tema sıfırlansın mı?",
 	[Key.resetConfirmMessage]:
-		"Varsayılan renk tonu, renk stili ve renk spesifikasyonu geri yüklenecek.",
+		"Tüm görünüm ayarları sitenin varsayılanlarına dönecek.",
 	[Key.cancel]: "İptal",
 	[Key.reset]: "Sıfırla",
 

@@ -4,12 +4,13 @@
  * 容器 corner-extra-large（28dp，官方 DialogTokens.ContainerShape）、
  * surface-container-high + elevation-3；icon（可选，顶部）+ title（headline-small）
  * + text（body-medium）+ 底部按钮行（官方 confirmButton/dismissButton，右对齐）。
- * 打开自动聚焦（ESC 可接收）、scrim/ESC 关闭、进场 scrim fade + 内容 scale 展开、
- * 退场对称动画后卸载（同 Dialog）。
+ * 打开自动聚焦（ESC 可接收）、scrim/ESC 关闭、aria-labelledby/aria-describedby 关联标题与正文、
+ * 进场 scrim fade + 内容 scale 展开、退场对称动画后卸载（同 Dialog）。
  *
  * 用法：<AlertDialog bind:open={open} title="删除确认" text="确定要删除吗？"
  *          confirmButton={confirmBtn} dismissButton={dismissBtn} />
  */
+import { bindOverlay } from "@utils/overlay";
 import { tick } from "svelte";
 
 let {
@@ -36,18 +37,15 @@ let {
 	class?: string;
 } = $props();
 
+const dialogId = $props.id();
+const titleId = `${dialogId}-title`;
+const textId = `${dialogId}-text`;
 let dialogEl = $state<HTMLDivElement | undefined>();
 let rendering = $state(false);
 let closing = $state(false);
 
 function close() {
 	open = false;
-}
-
-function onKeydown(e: KeyboardEvent) {
-	if (e.key === "Escape") {
-		close();
-	}
 }
 
 $effect(() => {
@@ -62,42 +60,22 @@ $effect(() => {
 // 焦点陷阱 + 关闭后焦点返还触发元素（官方 Modal Dialog）
 let lastFocused: HTMLElement | null = null;
 
-function getFocusables(): HTMLElement[] {
-	const dialog = dialogEl;
-	if (!dialog) return [];
-	return [
-		...dialog.querySelectorAll<HTMLElement>(
-			'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-		),
-	].filter((el) => el.offsetParent !== null);
-}
-
 $effect(() => {
 	if (!open) return;
 	lastFocused = document.activeElement as HTMLElement | null;
-	function onKey(e: KeyboardEvent) {
-		if (e.key !== "Tab") return;
-		const items = getFocusables();
-		if (!items.length) return;
-		const first = items[0];
-		const last = items[items.length - 1];
-		const activeIdx = items.indexOf(document.activeElement as HTMLElement);
-		if (e.shiftKey && (activeIdx === 0 || activeIdx === -1)) {
-			e.preventDefault();
-			last.focus();
-		} else if (
-			!e.shiftKey &&
-			(activeIdx === items.length - 1 || activeIdx === -1)
-		) {
-			e.preventDefault();
-			first.focus();
-		}
-	}
-	window.addEventListener("keydown", onKey);
 	return () => {
-		window.removeEventListener("keydown", onKey);
 		lastFocused?.focus();
+		lastFocused = null;
 	};
+});
+
+$effect(() => {
+	if (!open || !dialogEl) return;
+	return bindOverlay({
+		container: dialogEl,
+		onEscape: close,
+		lockScroll: true,
+	});
 });
 
 function onAnimationEnd() {
@@ -121,21 +99,21 @@ function onAnimationEnd() {
         class:m3-alert--closing={closing}
         role="alertdialog"
         aria-modal="true"
-        aria-label={typeof title === "string" ? title : undefined}
+        aria-labelledby={title ? titleId : undefined}
+        aria-describedby={text ? textId : undefined}
         tabindex="-1"
-        onkeydown={onKeydown}
         onanimationend={onAnimationEnd}
     >
         {#if icon}
             <div class="m3-alert__icon">{@render icon()}</div>
         {/if}
         {#if title}
-            <div class="m3-alert__title">
+            <div id={titleId} class="m3-alert__title">
                 {#if typeof title === "string"}{title}{:else}{@render title()}{/if}
             </div>
         {/if}
         {#if text}
-            <div class="m3-alert__text">
+            <div id={textId} class="m3-alert__text">
                 {#if typeof text === "string"}{text}{:else}{@render text()}{/if}
             </div>
         {/if}
@@ -152,7 +130,7 @@ function onAnimationEnd() {
     position: fixed
     inset: 0
     z-index: 80
-    background: unquote("color-mix(in oklab, var(--scrim, #000) 32%, transparent)")
+    background: unquote("color-mix(in oklab, var(--mc-scrim, var(--mc-shadow)) 32%, transparent)")
     animation: m3-alert-scrim-in var(--m3e-duration-medium) var(--m3e-easing-standard) both
 
     &--closing

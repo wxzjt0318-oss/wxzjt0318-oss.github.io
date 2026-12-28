@@ -12,6 +12,7 @@ import Card from "@components/atoms/display/Card.svelte";
 import Icon from "@components/atoms/display/Icon.svelte";
 import TextField from "@components/atoms/input/TextField.svelte";
 import AnimeCard from "@components/molecules/AnimeCard.svelte";
+import EmptyState from "@components/molecules/EmptyState.svelte";
 import ListPagination from "@components/molecules/ListPagination.svelte";
 import PageHeader from "@components/molecules/PageHeader.svelte";
 import I18nKey from "@i18n/i18nKey";
@@ -22,7 +23,7 @@ import { flipFromRect } from "@utils/motion";
 import { normalizePage, normalizePageSize } from "@utils/pagination";
 import { sortByUpdatedAtDesc } from "@utils/updated-sort";
 import { onMount } from "svelte";
-import type { AnimeItem } from "../../data/anime";
+import type { AnimeItem } from "@/data/anime";
 
 export type AnimeLayoutMode = "grid" | "list";
 
@@ -57,6 +58,15 @@ let toolsEl = $state<HTMLElement | null>(null);
 
 let listMode = $state<AnimeLayoutMode>("grid");
 let listEl = $state<HTMLElement | null>(null);
+
+function animeKey(anime: AnimeItem) {
+	return (
+		anime.identity?.subjectId ??
+		anime.identity?.seasonId ??
+		anime.identity?.sourceId ??
+		anime.title
+	);
+}
 
 const LIST_MODE_CLASS: Record<AnimeLayoutMode, string> = {
 	grid: "anime-list--grid",
@@ -123,7 +133,7 @@ const visibleItems = $derived(
 );
 
 function countLabel(count: number) {
-	return `${count} ${i18n(I18nKey.animeCounts)}`;
+	return `${count} ${i18n(count === 1 ? I18nKey.animeCount : I18nKey.animeCounts)}`;
 }
 
 const listHistory = createListHistory({
@@ -188,7 +198,7 @@ function switchLayoutMode(mode: AnimeLayoutMode) {
 	}
 	requestAnimationFrame(() => {
 		cards.forEach((card, index) => {
-			flipFromRect(card, before[index], 400);
+			flipFromRect(card, before[index]);
 		});
 	});
 }
@@ -264,7 +274,7 @@ onMount(() => {
 							{#if query}
 								<button
 									type="button"
-									class="anime-section__search-clear m3-state-layer"
+									class="anime-section__search-clear m3-state-layer m3-hit-target"
 									aria-label={i18n(I18nKey.clear)}
 									onclick={() => setQuery("")}
 								>
@@ -301,7 +311,7 @@ onMount(() => {
 				<div class="anime-section__chips">
 					<button
 						type="button"
-						class="anime-filter-tag"
+						class="anime-filter-tag m3-hit-target"
 						class:anime-filter-tag--active={selectedStatus === ""}
 						aria-pressed={selectedStatus === ""}
 						onclick={() => selectStatus("")}
@@ -314,7 +324,7 @@ onMount(() => {
 					{#each statusFilters as item (item.value)}
 						<button
 							type="button"
-							class="anime-filter-tag"
+							class="anime-filter-tag m3-hit-target"
 							class:anime-filter-tag--active={selectedStatus === item.value}
 							aria-pressed={selectedStatus === item.value}
 							onclick={() => selectStatus(item.value)}
@@ -337,7 +347,7 @@ onMount(() => {
 	{#if visibleItems.length > 0}
 		{#key JSON.stringify([query, selectedStatus, currentPage])}
 			<div class="anime-list {LIST_MODE_CLASS[listMode]}" bind:this={listEl}>
-				{#each visibleItems as anime, i (anime.title)}
+				{#each visibleItems as anime, i (animeKey(anime))}
 					<AnimeCard {anime} delay={Math.min(i, 3) * 25} />
 				{/each}
 			</div>
@@ -345,23 +355,19 @@ onMount(() => {
 		{#if !mounted && filtered.length > size}
 			<noscript>
 				<div class="anime-list anime-list--grid">
-					{#each filtered.slice(size) as anime (anime.title)}
+					{#each filtered.slice(size) as anime (animeKey(anime))}
 						<AnimeCard {anime} />
 					{/each}
 				</div>
 			</noscript>
 		{/if}
 	{:else}
-		<div class="anime-section__empty">
-			<span class="anime-section__empty-icon" aria-hidden="true">
-				{#if animes.length === 0}
-					<Icon icon="material-symbols:tv-off-outline-rounded" aria-hidden="true" />
-				{:else}
-					<Icon icon="material-symbols:search-off-outline-rounded" aria-hidden="true" />
-				{/if}
-			</span>
-			<span>{animes.length === 0 ? i18n(I18nKey.animeSyncEmpty) : i18n(I18nKey.animeNoResults)}</span>
-		</div>
+		<EmptyState
+			icon={animes.length === 0
+				? "material-symbols:tv-off-outline-rounded"
+				: "material-symbols:search-off-outline-rounded"}
+			label={animes.length === 0 ? i18n(I18nKey.animeSyncEmpty) : i18n(I18nKey.animeNoResults)}
+		/>
 	{/if}
 	{#if totalPages > 1}
 		<div class="anime-section__pagination">
@@ -383,11 +389,6 @@ onMount(() => {
 		display: grid
 
 	&__tools
-		display: flex
-		flex-direction: column
-		gap: var(--m3e-space-3)
-		padding-bottom: var(--m3e-space-5)
-		border-bottom: 1px solid var(--outline-variant)
 		outline: none
 
 	&__search-row
@@ -460,56 +461,11 @@ onMount(() => {
 		white-space: nowrap
 
 	&__layout-switch
-		display: inline-flex
 		flex-shrink: 0
-		align-items: center
-		gap: 2px
-
-		:global(.anime-section__layout-btn)
-			width: 2.75rem
-			min-height: 2.75rem
-			padding: 0
-			border-radius: 50%
-			background: var(--surface-container-highest)
-			color: var(--on-surface-variant)
-
-		:global(.anime-section__layout-btn.m3-toggle-button--checked)
-			background: var(--primary)
-			color: var(--on-primary)
-
-		:global(.anime-section__layout-btn--first:not(.m3-toggle-button--checked))
-			border-radius: 50% var(--shape-corner-s) var(--shape-corner-s) 50%
-
-		:global(.anime-section__layout-btn--last:not(.m3-toggle-button--checked))
-			border-radius: var(--shape-corner-s) 50% 50% var(--shape-corner-s)
 
 	&__pagination
 		margin-top: var(--m3e-space-6)
 		min-height: 3rem
-
-	&__empty
-		display: flex
-		flex-direction: column
-		align-items: center
-		justify-content: center
-		gap: var(--m3e-space-4)
-		min-height: 12rem
-		padding-top: var(--m3e-space-6)
-		color: var(--on-surface-variant)
-		font: var(--m3e-type-body-large)
-
-	&__empty-icon
-		display: inline-flex
-		align-items: center
-		justify-content: center
-		width: 4.5rem
-		height: 4.5rem
-		border-radius: var(--shape-corner-xl)
-		background: var(--surface-container-high)
-		color: var(--on-surface-variant)
-		> :global(svg)
-			width: 2.25rem
-			height: 2.25rem
 
 .anime-list--grid, .anime-list--list
 	padding-top: var(--m3e-space-5)
@@ -570,6 +526,7 @@ onMount(() => {
 	display: grid
 	grid-template-columns: 1fr
 
+	/* 1408px 双列列表阈值：设计专用，非 Tailwind 断点 */
 	@media (min-width: 88rem)
 		grid-template-columns: repeat(2, minmax(0, 1fr))
 
@@ -583,7 +540,7 @@ onMount(() => {
 		border-radius: var(--shape-corner-m)
 		margin: var(--m3e-space-2) 0 var(--m3e-space-2) var(--m3e-space-2)
 
-		@media (min-width: 48rem)
+		@media (min-width: bp-md)
 			width: 11rem
 
 	:global(.anime-card__body)

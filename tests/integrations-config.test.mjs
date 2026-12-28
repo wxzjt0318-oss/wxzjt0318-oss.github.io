@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
 	expressiveCodeShared,
 	IMAGE_ENDPOINT_ROUTE,
+	isDisabledCommentBundleFile,
 	isMusicBundleFile,
 	MUSIC_SIDEBAR_VIRTUAL_ID,
 	svelteCompilerOptions,
@@ -17,7 +18,7 @@ import {
  *
  * 共享模块只是把重复收敛到一处；如果收敛后的值本身是错的（比如尾斜杠配对
  * 写歪、图标集漏了一个），两份配置会**一致地**错下去，而
- * `shirones` 仓 `scripts/validate.mjs` 里的配置一致性检查只比形状、不比值，
+ * `shirone` 仓 `scripts/validate.mjs` 里的配置一致性检查只比形状、不比值，
  * 抓不到这类问题。所以值本身要在这里钉住。
  */
 describe("shared integrations config", () => {
@@ -53,6 +54,11 @@ describe("shared integrations config", () => {
 		// function；裸字符串只是运行时碰巧能用。
 		assert.ok(Array.isArray(swupOptions.ignore));
 		assert.deepEqual(swupOptions.ignore, ['a[href="#"]']);
+	});
+
+	it("initializes swup even if idle callbacks are starved by page animations", () => {
+		assert.equal(swupOptions.loadOnIdle, false);
+		assert.equal(swupOptions.globalInstance, true);
 	});
 
 	it("keeps the forward-compat swup options separate", () => {
@@ -140,6 +146,37 @@ describe("shared integrations config", () => {
 
 		onwarn(other, warn);
 		assert.deepEqual(forwarded, [other], "every other warning is forwarded");
+	});
+
+	it("prunes comment provider chunks that the active provider cannot reach", () => {
+		assert.equal(
+			isDisabledCommentBundleFile("_astro/Twikoo.astro_x.js", null),
+			true,
+		);
+		assert.equal(
+			isDisabledCommentBundleFile("_astro/Twikoo.astro_x.js", "twikoo"),
+			false,
+		);
+		assert.equal(
+			isDisabledCommentBundleFile("_astro/Waline.astro_x.js", "twikoo"),
+			true,
+		);
+		assert.equal(
+			isDisabledCommentBundleFile("_astro/waline-emoji.x.js", "waline"),
+			false,
+		);
+		assert.equal(
+			isDisabledCommentBundleFile("_astro/waline-emoji.x.js", "giscus"),
+			true,
+		);
+		assert.equal(
+			isDisabledCommentBundleFile("_astro/Giscus.x.js", "giscus"),
+			false,
+		);
+		assert.equal(
+			isDisabledCommentBundleFile("_astro/header.x.js", null),
+			false,
+		);
 	});
 
 	it("matches the music bundle files both modes prune", () => {

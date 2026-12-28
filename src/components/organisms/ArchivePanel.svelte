@@ -12,6 +12,7 @@ import ArchiveList, {
 import Card from "@components/atoms/display/Card.svelte";
 import Icon from "@components/atoms/display/Icon.svelte";
 import SegmentedButton from "@components/atoms/selection/SegmentedButton.svelte";
+import EmptyState from "@components/molecules/EmptyState.svelte";
 import PageHeader from "@components/molecules/PageHeader.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
@@ -218,7 +219,7 @@ $effect(() => {
 			<nav class="archive-panel__crumb" aria-label={i18n(I18nKey.breadcrumb)}>
 				<ol class="archive-panel__crumb-list">
 					<li class="archive-panel__crumb-item">
-						<a class="archive-panel__crumb-link m3-state-layer" href={filterCrumb.href}>
+						<a class="archive-panel__crumb-link m3-state-layer m3-hit-target" href={filterCrumb.href}>
 							{filterCrumb.label}
 						</a>
 					</li>
@@ -245,9 +246,7 @@ $effect(() => {
 			onCollapsedChange={persistCollapsedState}
 		/>
 	{:else}
-		<div class="archive-panel__empty">
-			<span>{i18n(I18nKey.noData)}</span>
-		</div>
+		<EmptyState label={i18n(I18nKey.noData)} />
 	{/if}
 </Card>
 
@@ -279,14 +278,6 @@ $effect(() => {
 
 	&__crumb
 		min-width: 0
-
-	:global(&__empty)
-		display: flex
-		align-items: center
-		justify-content: center
-		min-height: 11rem
-		color: var(--on-surface-variant)
-		font: var(--m3e-type-body-large)
 
 	&__crumb-list
 		display: flex
