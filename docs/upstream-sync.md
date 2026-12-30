@@ -81,3 +81,5 @@ Claude Code 的定时任务每天执行一次本流程，也可以手动让 Clau
 - 2026-11-30：同步到 `97d62800`（主题 2.0.5：未列出文章、文章规范链接、Meting 歌单文本缓存、Mermaid 改为发布自带浏览器构建、生产构建只打入本站词典、开发服务器才预构建依赖）。6 处冲突：Umami 保留本站开关与分享链接；文章 schema 保留 `author` / `sourceLink` / `licenseName`（同步进包模式 schema），去掉已被导航映射表取代的 `prev*` / `next*`；文章路由接入未列出文章的两条链，推荐仍用正式 alias 地址，有 alias 时仍只发布 alias；标签与分类改走列出版，草稿和资料稿过滤留在 `getRawSortedPosts`；字体子集按本站多个 Meting API 依次尝试，全部失败才用上次成功的缓存。未加回浏览器测试任务与 `shirones-pipeline-tests`。`package.json` 有变化，`pnpm-lock.yaml` 重新生成后无差异。见 PR #140。
 
 - 2026-12-28：同步到 2.2.2（`15242f73`）：桌面搜索定位、封面交互、触控目标、歌词格式兼容、相邻文章导航、统一对话框与可选 Memos。保留本站番剧统计与彩色筛选、独立游戏页、原站点 Logo、仅 alias 发布、音源回退/字体文本收集、独有页面使用的静态 PageHeader 及原 CI/部署；不启用 Memos 外部接口、不改变源码安装方式、不加回演示站和发包 CI。包模式渠道、源码内部命名及相应单元测试随上游一致更新。依赖版本未变，锁文件原样保留。实测新滚动层启用后 Swup 空闲初始化会超时，改为直接初始化以保留站内导航与播放器状态。
+
+- 2026-12-30：同步到 `c71431d2`（中文全角标点旁的 Markdown 加粗、斜体、删除线解析及依赖刷新）。保留本站 Markdown 插件链和所有自定义配置；新增 12 项 CJK 解析回归测试。锁文件重生成时 Astro 检查器的旧 `@astrojs/astro2tsx@0.1.3` 曾错误解析到 `@emnapi/runtime@2.0.0-beta.3`，导致 `setLastError is not a function`；将已验证兼容的 `@emnapi/runtime@1.11.3` 明确列为开发依赖，保持新版编译器自身的 2.x runtime 不变。
