@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-29T18:30:57.045Z",
+  "generatedAt": "2026-12-30T18:16:40.840Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 445905,
+    "subject_id": 604826,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-01-03",
+    "updated_at": "2026-01-22",
     "subject": {
-      "id": 445905,
-      "name": "判处勇者刑 惩罚勇者9004队刑务纪录",
-      "name_cn": "判处勇者刑 惩罚勇者9004队刑务纪录",
-      "date": "2026-01-03",
-      "eps": 12,
-      "short_summary": "勇者，是这世上最残酷的刑罚。犯下大罪之人，将被判处成为「勇者」，被迫投入与魔王的战争之中。即便被杀，也会被强制复活，连死亡都不被允许。 被施以勇者刑的前圣骑士团长赛罗．佛鲁巴兹，率领着一支由性格扭曲的罪人所组成的勇者惩罚部队，奔驰于战场最前线。在这残酷环境之中，赛罗遇见了最强的生物兵器之一剑之《女神》泰奥莉塔。 「等你歼灭所有敌人之后，要好好赞美我…然后摸摸我的头。」 为了活下去，也为了向陷害自己的人复仇── 与《女神》缔结契约的赛罗，毅然投身于这绝望世界中的激烈战火与阴谋漩涡之中！ [简介原文] 勇者とは、この世で最悪の刑罰である。大罪を犯した者が「勇者」となり、魔王と戦う刑罰を科されるのだ。殺されようとも蘇生され、死ぬことすら許されない。勇者刑に処された元聖騎士団長のザイロ・フォルバーツは、性格破綻者たちで構成された懲罰勇者部隊を率い、戦いの最前線を駆け抜けていた。過酷な状況の中、ザイロは最強の生体兵器の一人、《剣の女神》テオリッタに出会う。「敵を殲滅した暁には、この私を褒め讃え……そして頭を撫でなさい」生き抜くため、自らを陥れた者へ復讐を果たすため──。《女神》と契約を交わしたザ…",
+      "id": 604826,
+      "name": "超辉夜姬！",
+      "name_cn": "超辉夜姬！",
+      "date": "2026-01-22",
+      "eps": 1,
+      "short_summary": "在梦想与希望汇聚的虚拟空间，少女们相遇，以及离别的舞台，就此拉开帷幕—— 在近未来的时代，酒寄彩叶是就读于东京重点高中的17岁女高中生，她同时兼顾打工与学业，每天忙得不可开交。月见八千代是互联网虚拟空间的管理员兼超人气主播，彩叶平日透过观看八千代的直播放松身心。在这个任何人都能创造自己的分身，自由进行创作活动的里，彩叶一边支持着自己的偶像八千代，一边靠对战游戏零零散散赚点零用钱。 某天放学回家的路上，彩叶发现了一根发出七彩光芒的RGB电线杆，在那里面竟然有一个可爱的婴儿。她放心不下把婴儿带回家，没想到对方转眼间迅速长大，长成了与彩叶年纪相仿的少女。 「你……该不会是辉夜姬吧？」 长大后的辉夜姬十分任性。在辉夜的请求（任性）下，彩叶开始帮她在月夜见开展主播活动。彩叶作为制作人创作音乐，辉夜作为主播负责演唱，两人也在合作中一点点拉近了距离。然而她们并不知道，一道不祥的阴影已经逼近了她们眼前，要将辉夜带回月亮—— 这是一个，还从未有人见过的「辉夜姬」的故事。 [简介原文] 夢と希望の集まる仮想空間、＜ツクヨミ＞。 少女たちの出会い、 そして別れのためのステージが、幕を開ける―― 今より少しだ…",
       "tags": [
         {
-          "name": "战斗"
+          "name": "百合"
+        },
+        {
+          "name": "剧场版"
+        },
+        {
+          "name": "原创"
+        },
+        {
+          "name": "音乐"
+        },
+        {
+          "name": "科幻"
         },
         {
           "name": "奇幻"
-        },
-        {
-          "name": "2026年1月"
-        },
-        {
-          "name": "StudioKAI"
-        },
-        {
-          "name": "TV"
-        },
-        {
-          "name": "异世界"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/7f/9b/445905_M0j2M.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/7f/9b/445905_M0j2M.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/7f/9b/445905_M0j2M.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/f6/0f/604826_2XWRN.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/f6/0f/604826_2XWRN.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/f6/0f/604826_2XWRN.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/7f/9b/445905_M0j2M.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/f6/0f/604826_2XWRN.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "判处勇者刑 惩罚勇者9004队刑务纪录",
+      "title": "超辉夜姬！",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/7f/9b/445905_M0j2M.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/f6/0f/604826_2XWRN.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "判处勇者刑 惩罚勇者9004队刑务纪录",
+      "title": "超辉夜姬！",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/7f/9b/445905_M0j2M.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/f6/0f/604826_2XWRN.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "判处勇者刑 惩罚勇者9004队刑务纪录",
+      "title": "超辉夜姬！",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-445905.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-604826.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
