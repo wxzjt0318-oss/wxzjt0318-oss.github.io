@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-30T18:16:40.840Z",
+  "generatedAt": "2026-12-31T18:24:23.172Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 604826,
+    "subject_id": 27364,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2026-01-22",
+    "updated_at": "2012-04-22",
     "subject": {
-      "id": 604826,
-      "name": "超辉夜姬！",
-      "name_cn": "超辉夜姬！",
-      "date": "2026-01-22",
-      "eps": 1,
-      "short_summary": "在梦想与希望汇聚的虚拟空间，少女们相遇，以及离别的舞台，就此拉开帷幕—— 在近未来的时代，酒寄彩叶是就读于东京重点高中的17岁女高中生，她同时兼顾打工与学业，每天忙得不可开交。月见八千代是互联网虚拟空间的管理员兼超人气主播，彩叶平日透过观看八千代的直播放松身心。在这个任何人都能创造自己的分身，自由进行创作活动的里，彩叶一边支持着自己的偶像八千代，一边靠对战游戏零零散散赚点零用钱。 某天放学回家的路上，彩叶发现了一根发出七彩光芒的RGB电线杆，在那里面竟然有一个可爱的婴儿。她放心不下把婴儿带回家，没想到对方转眼间迅速长大，长成了与彩叶年纪相仿的少女。 「你……该不会是辉夜姬吧？」 长大后的辉夜姬十分任性。在辉夜的请求（任性）下，彩叶开始帮她在月夜见开展主播活动。彩叶作为制作人创作音乐，辉夜作为主播负责演唱，两人也在合作中一点点拉近了距离。然而她们并不知道，一道不祥的阴影已经逼近了她们眼前，要将辉夜带回月亮—— 这是一个，还从未有人见过的「辉夜姬」的故事。 [简介原文] 夢と希望の集まる仮想空間、＜ツクヨミ＞。 少女たちの出会い、 そして別れのためのステージが、幕を開ける―― 今より少しだ…",
+      "id": 27364,
+      "name": "冰菓",
+      "name_cn": "冰菓",
+      "date": "2012-04-22",
+      "eps": 22,
+      "short_summary": "以节能为座右铭的高中生折木奉太郎， 为一个小小的原因而加入了濒临废社的“古典文学部”。古典文学部的社员，包括他在社里认识的好奇宝宝，也就是女主角千反田爱瑠，还有他从国中就认识的伊原摩耶花和福部里志。这是他们四人以神山高中为舞台，对一桩桩事件展开推理的青春学园推理剧。“我很好奇！”奉太郎平静的灰色高中生活，因为千反田的这一句话而为之一变！",
       "tags": [
         {
-          "name": "百合"
+          "name": "京阿尼"
         },
         {
-          "name": "剧场版"
+          "name": "校园"
         },
         {
-          "name": "原创"
+          "name": "青春"
         },
         {
-          "name": "音乐"
+          "name": "氷菓"
         },
         {
-          "name": "科幻"
+          "name": "推理"
         },
         {
-          "name": "奇幻"
+          "name": "推理系"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/f6/0f/604826_2XWRN.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/f6/0f/604826_2XWRN.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/f6/0f/604826_2XWRN.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/f6/0f/604826_2XWRN.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/cd/38/27364_1ZFmr.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "超辉夜姬！",
+      "title": "冰菓",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/f6/0f/604826_2XWRN.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "超辉夜姬！",
+      "title": "冰菓",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/f6/0f/604826_2XWRN.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/cd/38/27364_1ZFmr.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "超辉夜姬！",
+      "title": "冰菓",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-604826.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-27364.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
