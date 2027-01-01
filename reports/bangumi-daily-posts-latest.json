@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2026-12-31T18:24:23.172Z",
+  "generatedAt": "2027-01-01T18:44:50.313Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 27364,
+    "subject_id": 566600,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2012-04-22",
+    "updated_at": "2025-09-25",
     "subject": {
-      "id": 27364,
-      "name": "冰菓",
-      "name_cn": "冰菓",
-      "date": "2012-04-22",
-      "eps": 22,
-      "short_summary": "以节能为座右铭的高中生折木奉太郎， 为一个小小的原因而加入了濒临废社的“古典文学部”。古典文学部的社员，包括他在社里认识的好奇宝宝，也就是女主角千反田爱瑠，还有他从国中就认识的伊原摩耶花和福部里志。这是他们四人以神山高中为舞台，对一桩桩事件展开推理的青春学园推理剧。“我很好奇！”奉太郎平静的灰色高中生活，因为千反田的这一句话而为之一变！",
+      "id": 566600,
+      "name": "永远的黄昏",
+      "name_cn": "永远的黄昏",
+      "date": "2025-09-25",
+      "eps": 13,
+      "short_summary": "遵守了200年的约定，然而眼前的你却不是你。 P.A.WORKS的原创正统恋爱故事！！ 从长远的沉眠中苏醒后，与心爱的女友如出一辙的机器人竟然向自己求婚……。 男高中生姬神晃从冷冻睡眠中醒来后，眼前是一片难以置信的光景。城镇因战争而荒废。国家已经没落，人们改由名为OWEL的统一机关管理。大家遵循着与结婚不同，名为”ELSI”的新兴制度。与自己过去生活的世界相比，人们的样貌已经改变了许多。正当晃因为跟不上未来感到错愕时，她出现了。 「永远！？」他会不假思索地如此喊道，是因为他见到了与他心爱的女友容貌相似的机器人．黄昏。她一边笑着，一边像是请求般地将自己的想法说出口。 「晃……。请跟我结婚」 突然被机器人求婚让他感到很困惑，但晃还是相信着能够与位于世上某处的永远重逢，并决定与黄昏一起踏上旅程……。 这是活在新时代的OO与OO寻找爱的故事 [简介原文] 約束は200年越し。けれど相手は、君じゃない君だった。 P.A.WORKSのオリジナル本格ラブストーリー！！ 悠久の眠りから目覚めた世界で求婚してきたのは、最愛の彼女にそっくりのアンドロイドだった……。 コールドスリープから目覚めた男子高校生…",
       "tags": [
         {
-          "name": "京阿尼"
+          "name": "原创"
         },
         {
-          "name": "校园"
+          "name": "P.A.WORKS"
         },
         {
-          "name": "青春"
+          "name": "科幻"
         },
         {
-          "name": "氷菓"
+          "name": "2025年10月"
         },
         {
-          "name": "推理"
+          "name": "恋爱"
         },
         {
-          "name": "推理系"
+          "name": "TV"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/10/27/566600_cQ0oQ.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/10/27/566600_cQ0oQ.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/10/27/566600_cQ0oQ.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/10/27/566600_cQ0oQ.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "冰菓",
+      "title": "永远的黄昏",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/10/27/566600_cQ0oQ.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "冰菓",
+      "title": "永远的黄昏",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/cd/38/27364_1ZFmr.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/10/27/566600_cQ0oQ.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "冰菓",
+      "title": "永远的黄昏",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-27364.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-566600.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
