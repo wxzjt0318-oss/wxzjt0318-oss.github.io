@@ -1,71 +1,71 @@
 {
-  "generatedAt": "2027-01-01T18:44:50.313Z",
+  "generatedAt": "2027-01-02T17:16:11.535Z",
   "reviewMode": true,
   "selectedAnime": {
-    "subject_id": 566600,
+    "subject_id": 420628,
     "type": 1,
     "ep_status": 0,
-    "updated_at": "2025-09-25",
+    "updated_at": "2023-10-21",
     "subject": {
-      "id": 566600,
-      "name": "永远的黄昏",
-      "name_cn": "永远的黄昏",
-      "date": "2025-09-25",
-      "eps": 13,
-      "short_summary": "遵守了200年的约定，然而眼前的你却不是你。 P.A.WORKS的原创正统恋爱故事！！ 从长远的沉眠中苏醒后，与心爱的女友如出一辙的机器人竟然向自己求婚……。 男高中生姬神晃从冷冻睡眠中醒来后，眼前是一片难以置信的光景。城镇因战争而荒废。国家已经没落，人们改由名为OWEL的统一机关管理。大家遵循着与结婚不同，名为”ELSI”的新兴制度。与自己过去生活的世界相比，人们的样貌已经改变了许多。正当晃因为跟不上未来感到错愕时，她出现了。 「永远！？」他会不假思索地如此喊道，是因为他见到了与他心爱的女友容貌相似的机器人．黄昏。她一边笑着，一边像是请求般地将自己的想法说出口。 「晃……。请跟我结婚」 突然被机器人求婚让他感到很困惑，但晃还是相信着能够与位于世上某处的永远重逢，并决定与黄昏一起踏上旅程……。 这是活在新时代的OO与OO寻找爱的故事 [简介原文] 約束は200年越し。けれど相手は、君じゃない君だった。 P.A.WORKSのオリジナル本格ラブストーリー！！ 悠久の眠りから目覚めた世界で求婚してきたのは、最愛の彼女にそっくりのアンドロイドだった……。 コールドスリープから目覚めた男子高校生…",
+      "id": 420628,
+      "name": "药屋少女的呢喃",
+      "name_cn": "药屋少女的呢喃",
+      "date": "2023-10-21",
+      "eps": 24,
+      "short_summary": "大陆的中央有个大国，在那个国家的后宫之中有一位少女，其名为“猫猫”。她以前在花街做药师，现在在后宫做事。某天，她得知皇子们皆早夭，而现在的两个皇子都因为生病而逐渐衰弱。于是，在好奇心的驱使下，她开始调查事情的真相，就好像在说世上不可能存在诅咒。壬氏是一位外表俊美的宦官，他让猫猫当皇帝宠妃的试毒人。猫猫对人没有兴趣，却异常钟情毒和药，就是这样一位在花街长大的药师，被卷入了宫中的传闻事件。美丽的玫瑰长有刺，女人的庭院里到处都是毒，流言和阴谋更是不缺。虽然不断地被壬氏委托麻烦事，但猫猫还是照常处理。罕见的嗜毒姑娘今天也在后宫里奔走。",
       "tags": [
         {
-          "name": "原创"
+          "name": "推理"
         },
         {
-          "name": "P.A.WORKS"
+          "name": "2023年10月"
         },
         {
-          "name": "科幻"
-        },
-        {
-          "name": "2025年10月"
-        },
-        {
-          "name": "恋爱"
+          "name": "轻小说改"
         },
         {
           "name": "TV"
+        },
+        {
+          "name": "中国风"
+        },
+        {
+          "name": "悠木碧"
         }
       ],
       "images": {
-        "large": "https://lain.bgm.tv/r/800/pic/cover/l/10/27/566600_cQ0oQ.jpg",
-        "common": "https://lain.bgm.tv/r/800/pic/cover/l/10/27/566600_cQ0oQ.jpg",
-        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/10/27/566600_cQ0oQ.jpg"
+        "large": "https://lain.bgm.tv/r/800/pic/cover/l/fe/31/420628_2ZEz0.jpg",
+        "common": "https://lain.bgm.tv/r/800/pic/cover/l/fe/31/420628_2ZEz0.jpg",
+        "medium": "https://lain.bgm.tv/r/800/pic/cover/l/fe/31/420628_2ZEz0.jpg"
       }
     }
   },
   "coverCandidates": [
     {
-      "url": "https://lain.bgm.tv/pic/cover/l/10/27/566600_cQ0oQ.jpg",
+      "url": "https://lain.bgm.tv/pic/cover/l/fe/31/420628_2ZEz0.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "永远的黄昏",
+      "title": "药屋少女的呢喃",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/800/pic/cover/l/10/27/566600_cQ0oQ.jpg",
+      "url": "https://lain.bgm.tv/r/800/pic/cover/l/fe/31/420628_2ZEz0.jpg",
       "source": "bangumi-large",
       "width": 1200,
       "height": 1700,
-      "title": "永远的黄昏",
+      "title": "药屋少女的呢喃",
       "score": 100
     },
     {
-      "url": "https://lain.bgm.tv/r/400/pic/cover/l/10/27/566600_cQ0oQ.jpg",
+      "url": "https://lain.bgm.tv/r/400/pic/cover/l/fe/31/420628_2ZEz0.jpg",
       "source": "bangumi-common",
       "width": 900,
       "height": 1280,
-      "title": "永远的黄昏",
+      "title": "药屋少女的呢喃",
       "score": 80
     }
   ],
-  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-566600.md",
+  "outputPath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/content/posts/bangumi-420628.md",
   "statePath": "/home/runner/work/wxzjt0318-oss.github.io/wxzjt0318-oss.github.io/src/data/bangumi-posts-state.json"
 }
