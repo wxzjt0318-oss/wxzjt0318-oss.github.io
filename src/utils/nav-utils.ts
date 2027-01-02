@@ -1,4 +1,55 @@
 import type { NavBarLink } from "@/types/navBarConfig";
+import { getActiveLocaleCode, getSiteLocalization } from "../i18n/current.ts";
+import type I18nKey from "../i18n/i18nKey.ts";
+import { matchLocalePrefix } from "../i18n/localization.ts";
+import { i18n } from "../i18n/translation.ts";
+import { localizedUrl, url } from "./url-utils.ts";
+
+/** Pages that have explicit localized routes when localization is enabled. */
+export const LOCALIZED_PAGE_KEYS: ReadonlySet<string> = new Set([
+	"home",
+	"archive",
+	"categories",
+	"tags",
+	"series",
+	"about",
+	"rss",
+	"atom",
+	"friends",
+	"moments",
+	"anime",
+	"compass",
+	"skills",
+	"projects",
+	"devices",
+	"games",
+	"timeline",
+	"albums",
+]);
+
+export function navHrefForPath(
+	path: string | undefined,
+	pageKey: string | undefined,
+	external?: boolean,
+	availableAboutLocales?: readonly string[],
+): string | undefined {
+	if (!path) return undefined;
+	if (external) return path;
+	const localization = getSiteLocalization();
+	if (localization.enabled && pageKey && LOCALIZED_PAGE_KEYS.has(pageKey)) {
+		if (pageKey === "about" && availableAboutLocales) {
+			const active = getActiveLocaleCode();
+			if (
+				!availableAboutLocales.includes(active) &&
+				availableAboutLocales.includes(localization.defaultLocale)
+			) {
+				return localizedUrl(path, localization.defaultLocale);
+			}
+		}
+		return localizedUrl(path);
+	}
+	return url(path);
+}
 
 export type ResolvedNavBarLink = Omit<NavBarLink, "children"> & {
 	children?: ResolvedNavBarLink[];
@@ -74,6 +125,11 @@ export function resolvePageKey(
 		pathname = pathname.slice(rawBase.replace(/\/+$/, "").length);
 		pathname = pathname.replace(/\/+$/, "") || "/";
 	}
+	const localization = getSiteLocalization();
+	if (localization.enabled) {
+		pathname = matchLocalePrefix(localization, pathname).rest;
+	}
+	pathname = pathname.replace(/\/+$/, "") || "/";
 
 	if (pathname === "/") return "home";
 	if (url.searchParams.has("category")) return "categories";
@@ -94,4 +150,18 @@ export function resolvePageKey(
 		return "series";
 	if (pathname === "/about") return "about";
 	return "";
+}
+
+/** Resolve navigation labels for the active or explicit locale. */
+export function localizeNavBarLinks(
+	links: readonly NavBarLink[],
+	locale?: string,
+): ResolvedNavBarLink[] {
+	return links.map((link) => ({
+		...link,
+		name: link.nameKey ? i18n(link.nameKey as I18nKey, locale) : link.name,
+		children: link.children
+			? localizeNavBarLinks(link.children, locale)
+			: undefined,
+	}));
 }

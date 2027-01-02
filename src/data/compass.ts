@@ -1,3 +1,5 @@
+import { localizeItems } from "../i18n/localized-content.ts";
+import type { LocalizedOverrides } from "../types/localizedContent.ts";
 /**
  * 站点罗盘数据（本地数据源）。
  * 用途：src/pages/compass.astro → organisms/CompassSection → molecules/CompassTile。
@@ -10,6 +12,7 @@
 
 /** 单条站点记录 */
 export interface CompassEntry {
+	i18n?: LocalizedOverrides;
 	/** 站点名（瓷砖标题） */
 	label: string;
 	/** 外链地址 */
@@ -24,6 +27,7 @@ export interface CompassEntry {
 
 /** 分组（Shelf = 罗盘上的收纳格） */
 export interface CompassShelf {
+	i18n?: LocalizedOverrides;
 	/** 锚点 id（字母数字，作分组定位与跳转） */
 	key: string;
 	/** 分组名 */
@@ -117,3 +121,10 @@ export const compassData: CompassShelf[] = [
 		],
 	},
 ];
+
+export function getCompassShelves(locale?: string): CompassShelf[] {
+	return localizeItems(compassData, locale).map((shelf, index) => ({
+		...shelf,
+		entries: localizeItems(compassData[index].entries, locale),
+	}));
+}

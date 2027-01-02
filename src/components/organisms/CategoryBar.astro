@@ -7,11 +7,12 @@
  */
 import Chip from "@components/atoms/action/Chip.astro";
 import Card from "@components/atoms/display/Card.svelte";
+import { getRoutePath } from "@i18n/current";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
 import { getCategoryList } from "@utils/content-utils";
-import { pathsEqual, url } from "@utils/url-utils";
+import { localizedUrl, pathsEqual } from "@utils/url-utils";
 
 interface Props {
 	/** 文章页所属分类名：非首页/归档时对该分类做弱高亮 */
@@ -21,13 +22,14 @@ interface Props {
 const { currentPostCategory } = Astro.props;
 
 const categories = await getCategoryList();
-const homeUrl = url("/");
-const archiveUrl = url("/archive/");
+const homeUrl = localizedUrl("/");
+const archiveUrl = localizedUrl("/archive/");
 
 const pathname = Astro.url.pathname;
 const isHome = pathsEqual(pathname, homeUrl);
 const isArchive = pathsEqual(pathname, archiveUrl);
 const postCategory = (currentPostCategory || "").trim();
+const routePath = getRoutePath(Astro.url.pathname);
 
 // SSR 初始高亮：
 // - 首页 → home 强高亮；归档 → archive 强高亮；
@@ -42,7 +44,7 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 <nav
 	id="category-bar-region"
 	aria-label={i18n(I18nKey.categories)}
-	class:list={{ hidden: Astro.url.pathname.startsWith("/categories") || Astro.url.pathname.startsWith("/tags") }}
+	class:list={{ hidden: routePath.startsWith("/categories") || routePath.startsWith("/tags") }}
 >
 	<Card color="var(--card-bg)" radius="l" class="category-bar onload-animation mb-4 p-2" id="category-bar">
 		<div class="category-bar-inner flex gap-2 items-center">
@@ -139,57 +141,62 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 </style>
 
 <script>
-	// 无限循环滚动：克隆一份分类分组拼到轨道尾部，测量单组宽度换算匀速时长。
-	// 条件生效：溢出才滚动，不溢出移除克隆保持静态；reduced-motion 不启用。
-	// 克隆组 aria-hidden + tabindex=-1，不进入辅助技术树。
+	// 分类滚动保留本地无限循环；语言壳替换或尺寸变化时重新绑定和测量。
 	const MARQUEE_SPEED_PX_PER_S = 30;
+	let marquee: HTMLElement | null = null;
+	let resizeObserver: ResizeObserver | null = null;
+	const bound = new WeakSet<HTMLElement>();
 
 	function setupCategoryMarquee() {
-		const root = document.querySelector<HTMLElement>("[data-category-marquee]");
+		const root = marquee;
 		const track = root?.querySelector<HTMLElement>("[data-category-marquee-track]");
 		if (!root || !track) return;
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
 		const group = track.firstElementChild as HTMLElement | null;
 		if (!group) return;
-
-		const clone = group.cloneNode(true) as HTMLElement;
-		clone.setAttribute("aria-hidden", "true");
-		clone
-			.querySelectorAll("a, button")
-			.forEach((el) => el.setAttribute("tabindex", "-1"));
-		track.appendChild(clone);
-
 		const groupWidth = group.getBoundingClientRect().width;
-		if (groupWidth <= root.getBoundingClientRect().width) {
-			clone.remove();
-			return;
+		const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+			groupWidth > root.getBoundingClientRect().width;
+		const previous = track.querySelector("[data-marquee-clone]");
+		if (animate && !previous) {
+			const clone = group.cloneNode(true) as HTMLElement;
+			clone.dataset.marqueeClone = "true";
+			clone.setAttribute("aria-hidden", "true");
+			clone.querySelectorAll("a, button").forEach((el) => el.setAttribute("tabindex", "-1"));
+			track.appendChild(clone);
+		} else if (!animate) {
+			previous?.remove();
 		}
-
-		root.classList.add("category-marquee--animate");
-		root.style.setProperty(
-			"--category-marquee-duration",
-			`${groupWidth / MARQUEE_SPEED_PX_PER_S}s`,
-		);
+		root.classList.toggle("category-marquee--animate", animate);
+		if (animate) root.style.setProperty("--category-marquee-duration", `${groupWidth / MARQUEE_SPEED_PX_PER_S}s`);
 	}
 
-	setupCategoryMarquee();
-	const marquee = document.querySelector<HTMLElement>("[data-category-marquee]");
-	marquee?.addEventListener("wheel", (event) => {
-		if (marquee.classList.contains("category-marquee--animate") || event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY || !event.cancelable || marquee.scrollWidth <= marquee.clientWidth) return;
-		const before = marquee.scrollLeft;
-		const unit = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? marquee.clientWidth : event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
-		marquee.scrollLeft += event.deltaY * unit;
-		if (marquee.scrollLeft !== before) event.preventDefault();
-	}, { passive: false });
-</script>
-
-<script>
+	function bindCategoryList() {
+		const next = document.querySelector<HTMLElement>("#category-bar [data-category-marquee]");
+		if (next === marquee) return;
+		resizeObserver?.disconnect();
+		marquee = next;
+		if (!next) return;
+		resizeObserver = new ResizeObserver(setupCategoryMarquee);
+		resizeObserver.observe(next);
+		const group = next.querySelector<HTMLElement>(".category-marquee__group");
+		if (group) resizeObserver.observe(group);
+		setupCategoryMarquee();
+		if (bound.has(next)) return;
+		bound.add(next);
+		next.addEventListener("wheel", (event) => {
+			if (next.classList.contains("category-marquee--animate") || event.ctrlKey || event.shiftKey || event.deltaX || !event.deltaY || !event.cancelable || next.scrollWidth <= next.clientWidth) return;
+			const before = next.scrollLeft;
+			const unit = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? next.clientWidth : event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
+			next.scrollLeft += event.deltaY * unit;
+			if (next.scrollLeft !== before) event.preventDefault();
+		}, { passive: false });
+	}
 	// 高亮同步：分类栏静态渲染在 Swup 容器外，导航后不重渲染，
 	// 因此强高亮（首页/归档/分类筛选）与弱高亮（文章页所属分类）都要在这里维护。
 	// 文章页所属分类从 #swup-container 的 data-current-post-category 读取。
 	// 用 pill 的 href 与当前 URL 比对（Chip 原子不透传 data-* 属性）。
 	function syncCategoryBar() {
+		bindCategoryList();
 		const bar = document.getElementById("category-bar");
 		if (!bar) return;
 
@@ -200,16 +207,20 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 			?.classList.toggle("hidden", currentPage === "categories" || currentPage === "tags");
 		const postCategory = (swupContainer?.dataset.currentPostCategory || "").trim();
 
-		const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+		const normalize = (path: string) => path.replace(/\/+$/, "") || "/";
+		const pathname = normalize(window.location.pathname);
+		const primary = bar.querySelectorAll<HTMLAnchorElement>(".category-bar-inner > a.m3-chip");
+		const homePath = primary[0] ? normalize(new URL(primary[0].href).pathname) : "/";
+		const archivePath = primary[1] ? normalize(new URL(primary[1].href).pathname) : "/archive";
 		const params = new URLSearchParams(window.location.search);
 		const categoryParam = params.get("category");
 
 		let active: string;
-		if (pathname === "/") {
+		if (pathname === homePath) {
 			active = "__home__";
 		} else if (categoryParam) {
 			active = `category=${categoryParam}`;
-		} else if (pathname === "/archive") {
+		} else if (pathname === archivePath) {
 			active = "__archive__";
 		} else {
 			active = "";
@@ -217,7 +228,7 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 
 		// 弱高亮只在无强高亮的页面出现（文章页所属分类，与 SSR soft 逻辑一致）
 		const softCategory =
-			active === "" && postCategory && pathname !== "/" && pathname !== "/archive"
+			active === "" && postCategory && pathname !== homePath && pathname !== archivePath
 				? postCategory
 				: "";
 
@@ -227,9 +238,9 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 			const normalizedHref = target.pathname.replace(/\/+$/, "") || "/";
 			const name = target.searchParams.get("category");
 			const isActive = active === "__home__"
-				? normalizedHref === "/" && !name
+				? normalizedHref === homePath && !name
 				: active === "__archive__"
-					? normalizedHref === "/archive" && !name && !target.searchParams.has("tag")
+					? normalizedHref === archivePath && !name && !target.searchParams.has("tag")
 					: Boolean(categoryParam && name === categoryParam);
 			pill.classList.toggle("m3-chip--selected", isActive);
 			pill.classList.toggle("m3-chip--soft", Boolean(!isActive && softCategory && name === softCategory));
@@ -258,4 +269,5 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 			window.swup?.hooks.on("content:replace", syncCategoryBar);
 		}, { once: true });
 	}
+	document.addEventListener("shirone:shell-refresh", syncCategoryBar);
 </script>

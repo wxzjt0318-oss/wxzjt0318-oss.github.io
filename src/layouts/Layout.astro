@@ -6,8 +6,21 @@ import ConfigCarrier from "@components/system/ConfigCarrier.astro";
 import ImageFallback from "@components/system/ImageFallback.astro";
 import UmamiRuntime from "@components/system/UmamiRuntime.astro";
 import MusicPlayer from "@components/widgets/music-player/MusicPlayer.svelte";
+import {
+	getFallbackTranslation,
+	getTranslationForLocale,
+} from "@i18n/active-locale";
+import { getActiveHtmlLang, getActiveLocaleCode } from "@i18n/current";
+import I18nKey from "@i18n/i18nKey";
+import { resolveLocaleName } from "@i18n/locale-aliases";
+import { localizeItem } from "@i18n/localized-content";
+import { i18n } from "@i18n/translation";
 import { resolveAsset } from "@utils/asset-utils";
 import { createDefaultSchemeStyle } from "@utils/default-scheme-style";
+import {
+	absoluteLocalizedUrl,
+	type HreflangAlternate,
+} from "@utils/language-links";
 import { getShellStylesheetHref } from "@utils/shell-stylesheets";
 import {
 	SCHEME_CACHE_KEY,
@@ -18,6 +31,7 @@ import {
 import { pathsEqual, toAbsoluteUrl, url } from "@utils/url-utils";
 import {
 	expressiveCodeConfig,
+	i18nConfig,
 	musicConfig,
 	pioConfig,
 	profileConfig,
@@ -57,6 +71,8 @@ interface Props {
 	setOGTypeArticle?: boolean;
 	page?: SidebarPage;
 	canonical?: string;
+	alternates?: HreflangAlternate[];
+	xDefault?: string;
 }
 
 let {
@@ -68,6 +84,8 @@ let {
 	setOGTypeArticle,
 	page,
 	canonical,
+	alternates = [],
+	xDefault,
 } = Astro.props;
 
 const initialPage =
@@ -128,20 +146,51 @@ const umamiOptions = resolveUmamiOptions(umamiConfig);
 const hasDesktopBanner = hasBannerImages(siteConfig.banner.src.desktop);
 const hasMobileBanner = hasBannerImages(siteConfig.banner.src.mobile);
 
+const activeLocaleCode = getActiveLocaleCode();
+const localizedSiteConfig = localizeItem(siteConfig, activeLocaleCode);
+const localizedProfileConfig = localizeItem(profileConfig, activeLocaleCode);
+const activeTranslation = getTranslationForLocale(
+	resolveLocaleName(activeLocaleCode),
+);
+const hasTranslationOverrides =
+	i18nConfig && Object.keys(i18nConfig).length > 0;
+const dictionaryTranslation: Record<string, string> = { ...activeTranslation };
+for (const key of Object.values(I18nKey)) {
+	if (hasTranslationOverrides) {
+		dictionaryTranslation[key] = i18n(key, activeLocaleCode);
+	} else if (typeof activeTranslation[key] !== "string") {
+		dictionaryTranslation[key] = getFallbackTranslation(key);
+	}
+}
+const dictionaryPayload = JSON.stringify({
+	translation: dictionaryTranslation,
+	fallback: {},
+}).replace(/</g, "\\u003c");
 let pageTitle: string;
 if (title) {
-	pageTitle = `${title} - ${siteConfig.title}`;
+	pageTitle = `${title} - ${localizedSiteConfig.title}`;
 } else {
-	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
+	pageTitle = `${localizedSiteConfig.title} - ${localizedSiteConfig.subtitle}`;
 }
 
 const favicons: Favicon[] =
 	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
 
 if (!lang) {
-	lang = `${siteConfig.lang}`;
+	lang = getActiveHtmlLang();
 }
 const siteLang = lang.replace("_", "-");
+const siteBase = Astro.site ?? new URL(siteConfig.site);
+const rssDiscoveryHref = absoluteLocalizedUrl(
+	activeLocaleCode,
+	"/rss.xml",
+	siteBase,
+);
+const atomDiscoveryHref = absoluteLocalizedUrl(
+	activeLocaleCode,
+	"/atom.xml",
+	siteBase,
+);
 const fontRoleStyle = createFontRoleStyle(resolvedFontOptions);
 const configuredFontRoles = getConfiguredFontRoles(resolvedFontOptions);
 const defaultSchemeStyle = createDefaultSchemeStyle();
@@ -154,12 +203,16 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 
 		<title>{pageTitle}</title>
 		<link rel="canonical" href={canonicalUrl} />
+		{alternates.map((alternate) => (
+			<link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+		))}
+		{xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 
 		<meta charset="UTF-8" />
 		<meta name="description" content={description || pageTitle}>
-		<meta name="author" content={profileConfig.name}>
+		<meta name="author" content={localizedProfileConfig.name}>
 
-		<meta property="og:site_name" content={siteConfig.title}>
+		<meta property="og:site_name" content={localizedSiteConfig.title}>
 		<meta property="og:url" content={canonicalUrl}>
 		<meta property="og:title" content={pageTitle}>
 		<meta property="og:description" content={description || pageTitle}>
@@ -179,6 +232,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<style is:inline set:html={defaultSchemeStyle}></style>
+		<script is:inline type="application/json" data-i18n-dictionary data-locale={activeLocaleCode} data-swup-ignore-script set:html={dictionaryPayload}></script>
 		{fontRoleStyle && <style is:inline set:html={fontRoleStyle}></style>}
 		{textureStylesheetHref && <link rel="stylesheet" href={textureStylesheetHref} />}
 		{configuredFontRoles.map((role) => (
@@ -283,8 +337,8 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		}}></style>
 
 		<slot name="head"></slot>
-		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
-		<link rel="alternate" type="application/atom+xml" title={profileConfig.name} href={`${Astro.site}atom.xml`}/>
+		<link rel="alternate" type="application/rss+xml" title={localizedProfileConfig.name} href={rssDiscoveryHref}/>
+		<link rel="alternate" type="application/atom+xml" title={localizedProfileConfig.name} href={atomDiscoveryHref}/>
 	</head>
 	<body
 		class="min-h-screen transition"

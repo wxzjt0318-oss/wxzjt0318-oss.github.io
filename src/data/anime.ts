@@ -1,3 +1,4 @@
+import type { LocalizedOverrides } from "../types/localizedContent.ts";
 /**
  * 番剧收藏数据（本地数据源）。
  * 用于番剧页：src/pages/anime.astro → organisms/AnimeSection → molecules/AnimeCard。
@@ -20,6 +21,7 @@ export type AnimeStatus =
 	| "dropped";
 
 export interface AnimeItem {
+	i18n?: LocalizedOverrides;
 	title: string;
 	/** 封面图地址（相对 /public 或绝对 URL）；省略 = 渐变占位 */
 	cover?: string;
