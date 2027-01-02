@@ -1,0 +1,71 @@
+---
+import AnimeSection from "@components/organisms/AnimeSection.svelte";
+import { getActiveLocaleCode } from "@i18n/current";
+import I18nKey from "@i18n/i18nKey";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getAnimeList, getAnimeSnapshotMeta } from "@utils/anime-data";
+import { resolveI18nText } from "@utils/i18n-utils";
+import { buildLocalizedPageMeta } from "@utils/localized-page";
+import { animeConfig } from "@/config/animeConfig";
+
+interface Props {
+	locale?: string;
+}
+
+const locale = Astro.props.locale ?? getActiveLocaleCode();
+const pageTitle = resolveI18nText(animeConfig.title, I18nKey.anime, locale);
+const pageDescription = resolveI18nText(
+	animeConfig.description,
+	I18nKey.animeBanner,
+	locale,
+);
+const meta = buildLocalizedPageMeta({ locale, path: "/anime/" });
+const animes = await getAnimeList(undefined, locale);
+
+// 统计条：总数 / 平均评分 / 快照同步时间（格式与 games 页统计条一致）
+const snapshotMeta = getAnimeSnapshotMeta();
+const ratedAnimes = animes.filter((anime) => anime.rating > 0);
+const stats =
+	animes.length > 0
+		? {
+				total: animes.length,
+				avgRating:
+					ratedAnimes.length > 0
+						? (
+								ratedAnimes.reduce((sum, anime) => sum + anime.rating, 0) /
+								ratedAnimes.length
+							).toFixed(1)
+						: "0.0",
+				lastUpdated: snapshotMeta
+					? new Date(snapshotMeta.fetchedAt).toLocaleString("zh-CN", {
+							year: "numeric",
+							month: "2-digit",
+							day: "2-digit",
+							hour: "2-digit",
+							minute: "2-digit",
+							hour12: false,
+							timeZone: "Asia/Shanghai",
+						})
+					: undefined,
+			}
+		: null;
+---
+
+<MainGridLayout
+	title={pageTitle}
+	description={pageDescription}
+	page="anime"
+	canonical={meta.canonical}
+	languageLinks={meta.languageLinks}
+	alternates={meta.alternates}
+	xDefault={meta.xDefault}
+>
+	<AnimeSection
+		animes={animes}
+		{stats}
+		title={pageTitle}
+		subtitle={pageDescription}
+		pageSize={animeConfig.pageSize}
+		client:visible
+	/>
+</MainGridLayout>

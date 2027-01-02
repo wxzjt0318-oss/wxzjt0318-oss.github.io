@@ -28,6 +28,12 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		texture: true, // 是否展示背景纹理选择
 	},
 	lang: "zh_CN", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
+	// 本站保留中文单语及全部现有 URL；仅同步上游可选多语言基础能力。
+	localization: {
+		enable: false,
+		locales: { zh_CN: "/", en: "/en/", ja: "/ja/" },
+		prefixDefaultLocale: false,
+	},
 	// IANA time zone for precise post and moment timestamps. It is independent of lang.
 	timeZone: "Asia/Shanghai",
 	themeColor: {

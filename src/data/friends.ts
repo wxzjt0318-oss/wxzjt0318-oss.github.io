@@ -1,3 +1,5 @@
+import { localizeItems } from "../i18n/localized-content.ts";
+import type { LocalizedOverrides } from "../types/localizedContent.ts";
 /**
  * 友情链接数据配置（结构与 Mizuki 同款，便于互相迁移）。
  * 用于管理友情链接页面的数据：src/pages/friends.astro → organisms/FriendSection。
@@ -6,6 +8,7 @@
  * tags 会聚合为页面顶部的筛选 chip（OR 命中：选中多个标签时命中任一即显示）。
  */
 export interface FriendItem {
+	i18n?: LocalizedOverrides;
 	id: number;
 	title: string;
 	imgurl: string;
@@ -116,13 +119,13 @@ export const friendsData: FriendItem[] = [
 ];
 
 // 获取所有友情链接数据（稳定顺序，测试可复现）
-export function getFriendsList(): FriendItem[] {
-	return friendsData;
+export function getFriendsList(locale?: string): FriendItem[] {
+	return localizeItems(friendsData, locale);
 }
 
 // 获取随机排序的友情链接数据（避免固定排序，按需使用）
-export function getShuffledFriendsList(): FriendItem[] {
-	const shuffled = [...friendsData];
+export function getShuffledFriendsList(locale?: string): FriendItem[] {
+	const shuffled = [...localizeItems(friendsData, locale)];
 	for (let i = shuffled.length - 1; i > 0; i--) {
 		const j = Math.floor(Math.random() * (i + 1));
 		[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
