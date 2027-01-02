@@ -33,8 +33,8 @@ Claude Code 的定时任务每天执行一次本流程，也可以手动让 Clau
    ```bash
    pnpm exec biome ci ./src
    npx astro check                 # 0 errors
-   pnpm type-check                 # 只允许文档记录的 TS9013 例外
-   node --test "tests/**/*.test.mjs"
+   pnpm type-check                 # tsc --noEmit --isolatedDeclarations，0 errors
+   node --test --test-concurrency=1 "tests/**/*.test.mjs"
    pnpm check:manifest
    pnpm check:package-manifest
    pnpm exec svelte-check --threshold error
@@ -85,3 +85,5 @@ Claude Code 的定时任务每天执行一次本流程，也可以手动让 Clau
 - 2026-12-30：同步到 `c71431d2`（中文全角标点旁的 Markdown 加粗、斜体、删除线解析及依赖刷新）。保留本站 Markdown 插件链和所有自定义配置；新增 12 项 CJK 解析回归测试。锁文件重生成时 Astro 检查器的旧 `@astrojs/astro2tsx@0.1.3` 曾错误解析到 `@emnapi/runtime@2.0.0-beta.3`，导致 `setLastError is not a function`；将已验证兼容的 `@emnapi/runtime@1.11.3` 明确列为开发依赖，保持新版编译器自身的 2.x runtime 不变。
 
 - 2027-01-02：同步到 `52c81f5f`（18 个上游提交：SEO robots/sitemap 与可选多语言架构、动态词典及切换壳）。本站仍为中文单语，`localization.enable: false`，保持所有现有根路径、站点配置、内容与数据；不导入上游演示站文章、动态、系列、相册内容、翻译覆盖与演示站 CI。新共用页面组件承接本站 Bangumi 统计/筛选、独立游戏页及缓存回退、照片墙、文章 alias 唯一地址及许可证覆盖；保留生产构建的草稿与资料稿标记双重闸门、原 Logo/音乐播放器与分类循环滚动。多语言数据覆盖测试独立启用测试配置，本站默认关停时明确验证忽略覆盖。依赖版本未改，原锁文件保留；不变更现有 CI/部署/产稿任务。
+
+- 2027-01-03：同步到 2.3.0（`5d2317d5`，6 个上游提交：日语导航与页脚文案补全、刷新时入场动画不再重播、静态构建内复用已渲染订阅内容、按多语言内容对齐浏览器回归用例、清理 Astro/TypeScript/Biome 诊断）。唯一文本冲突是 `src/i18n/languages/ja.ts`：本站的 Live2D 五条文案与上游的 `home`/`about` 日语译法相邻，保留 Live2D 键并采用上游译法。上游删除了 `scripts/type-check.mjs`、改为直接跑 `tsc --noEmit --isolatedDeclarations`（`content.config.ts` 为每个集合写明输出类型，TS9013 例外随之消失），因此需把本站独有的 `author` / `sourceLink` / `licenseName` 三个字段补进 `PostData`，否则 `astro check` 报 `licenseName` 不存在。`CI.yml` 只随上游把类型检查步骤改成直接调用 `tsc`，不加回浏览器测试任务、`changes` 任务与 `shirones-pipeline-tests`。`package.json` 仅版本号变化，锁文件未变。
