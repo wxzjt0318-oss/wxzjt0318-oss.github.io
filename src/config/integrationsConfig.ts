@@ -132,6 +132,7 @@ export const expressiveCodeShared: Omit<
 	NonNullable<Parameters<typeof expressiveCode>[0]>,
 	"themes" | "plugins"
 > = {
+	shiki: { langAlias: { "elixir-heex": "heex" } },
 	defaultProps: {
 		wrap: true,
 		overridesByLang: {

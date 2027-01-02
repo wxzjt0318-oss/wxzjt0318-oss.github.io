@@ -8,10 +8,10 @@ export const ja: Translation = {
 	[Key.live2dUnavailable]: "キャラクターを利用できません",
 	[Key.live2dDrag]: "キャラクターを移動",
 
-	[Key.home]: "Home",
-	[Key.about]: "About",
+	[Key.home]: "ホーム",
+	[Key.about]: "概要",
 	[Key.aboutDescription]: "作者とこのサイトについて",
-	[Key.archive]: "Archive",
+	[Key.archive]: "アーカイブ",
 	[Key.archiveGroup]: "アーカイブのグループ化",
 	[Key.archiveGroupYear]: "年別",
 	[Key.archiveGroupCategory]: "カテゴリ別",
@@ -41,7 +41,7 @@ export const ja: Translation = {
 	[Key.friends]: "フレンド",
 	[Key.friendsNoResults]: "条件に合うフレンドが見つかりません",
 	[Key.friendsBanner]:
-		"リンクの交換を歓迎します。申請方法は About ページをご覧ください。",
+		"リンクの交換を歓迎します。申請方法は概要ページをご覧ください。",
 	[Key.friendsCount]: "件の友達リンク",
 	[Key.friendsCounts]: "件の友達リンク",
 
@@ -492,7 +492,7 @@ export const ja: Translation = {
 	[Key.searchResultsCount]: "{count} 件の結果",
 	[Key.lightDarkMode]: "ライト/ダークモード",
 	[Key.resetToDefault]: "既定に戻す",
-	[Key.goToAboutPage]: "About ページへ",
+	[Key.goToAboutPage]: "概要ページへ",
 	[Key.languageSwitcher]: "言語",
 	[Key.switchToLanguage]: "{language}に切り替える",
 	[Key.switchToLanguageHome]:
@@ -545,5 +545,7 @@ export const ja: Translation = {
 		"代わりに <mark>npm build && npm preview</mark> を実行してください。",
 	[Key.switchToKeyboardInput]: "キーボード入力に切り替え",
 	[Key.switchToClockFace]: "時計盤に切り替え",
-	[Key.poweredBy]: "Powered by",
+	[Key.allRightsReserved]: "無断転載を禁じます。",
+	[Key.sitemap]: "サイトマップ",
+	[Key.poweredBy]: "提供",
 };
